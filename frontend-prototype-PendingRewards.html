@@ -353,6 +353,7 @@ var I18N={
   OTHER:['领取失败，请稍后重试','Falha na coleta. Tente novamente mais tarde.'],
   nVipD:['VIP每日奖励','VIP Bônus Diário'], nVipU:['VIP升级奖励','VIP Recompensa de upgrade'], nReb:['返水','Rebate'],
   nDep:['充值活动','Bônus de Depósito'], nRes:['救援金','Resgate Diário'], nMys:['神秘彩金','Bônus Misterioso'],
+  nReg:['注册彩金','Bônus de Registro'], sReg:['新用户注册','Novo cadastro'],
   sDep:['充值 {v}','Depósito {v}'], sLoss:['亏损 {v}','Perda de {v}']
 };
 function fill(s,v){return v?s.replace(/\{(\w+)\}/g,function(m,k){return v[k]}):s}
@@ -389,6 +390,7 @@ function renderTabs(){
 var SRC=[
   {t:'11/28 11:10', n:'nVipD', a:1.10, s:'VIP7'},
   {t:'11/28 00:10', n:'nReb', a:5.00, s:{k:'nReb'}},
+  {t:'11/27 09:00', n:'nReg', a:2.00, s:{k:'sReg'}, r:'FIRST_DEPOSIT', rv:{p:0,q:1}, dep:1},
   {t:'11/25 21:30', n:'nVipU', a:0.13, s:'VIP1', r:'VIP_AUDIENCE', rv:{p:0,q:1}, dep:1},
   {t:'11/22 11:00', n:'nDep', a:1.63, s:{k:'sDep',v:'156,25'}, r:'DEPOSIT_AMOUNT', rv:{d:3,a:'100,00',p:56.25,q:100}, dep:1},
   {t:'11/21 10:00', n:'nMys', a:3.00, s:{k:'sDep',v:'50,00'}, r:'DEPOSIT_COUNT', rv:{d:7,c:2,p:1,q:2}},
