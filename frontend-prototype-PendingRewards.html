@@ -28,6 +28,11 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .panel .tip{font-size:12px;color:#8d8d8d;line-height:1.75;border-top:1px dashed #3a3a3d;padding-top:12px}
 .panel .tip b{color:#e6e6e6;font-weight:600}
 .tbd{outline:1px dashed #ff9f43;outline-offset:1px;border-radius:2px}
+/* 设计稿清单嵌入用（#frame）：只显示手机画面 */
+body.frame{padding:0;background:var(--bg);overflow:hidden}
+body.frame .hd,body.frame .panel,body.frame .data{display:none}
+body.frame .rail{display:block}
+body.frame .phone{border:0;border-radius:0;box-shadow:none}
 
 /* 手机 */
 .phone{width:390px;height:844px;border-radius:38px;background:var(--bg);border:9px solid #000;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden;position:relative;display:flex;flex-direction:column}
@@ -487,7 +492,7 @@ function claimAll(){
   DATA=DATA.filter(function(x){return succ.indexOf(x)<0});
 }
 function closeDlg(){ document.getElementById('mask').classList.remove('on'); render(); }
-function toast(t){var el=document.getElementById('ftoast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2000);}
+function toast(t){var el=document.getElementById('ftoast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);if(!FR)el._t=setTimeout(function(){el.classList.remove('on')},2000);}
 
 function bindSeg(id,key,cb){
   document.querySelectorAll('#'+id+' button').forEach(function(b){
@@ -502,7 +507,16 @@ bindSeg('seg-data','data',load);
 bindSeg('seg-net','net');
 document.getElementById('flt').onclick=function(e){var f=e.target.closest('[data-f]'); if(f){S.f=f.dataset.f;render();}};
 
+// 设计稿清单嵌入用：#frame&lang=pt&data=mix&f=lock&net=fail&big=1&dep=1&act=claim|claimClose&scroll=300
+var FR=(function(){var h=location.hash.slice(1);if(h.indexOf('frame')!==0)return null;var o={};h.split('&').forEach(function(p){var kv=p.split('=');o[kv[0]]=kv[1]||'1'});return o})();
+if(FR){document.body.classList.add('frame');['lang','data','net','big','dep'].forEach(function(k){if(FR[k])S[k]=FR[k]});LANG=S.lang;}
 load(); applyLang();
+if(FR){
+  if(FR.f){S.f=FR.f;render();}
+  if(FR.act==='claim') claimAll();
+  if(FR.act==='claimClose'){claimAll();closeDlg();}
+  if(FR.scroll) document.querySelector('.pend').scrollTop=+FR.scroll;
+}
 </script>
 </body>
 </html>
