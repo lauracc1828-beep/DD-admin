@@ -112,6 +112,11 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .why p{margin:0;display:flex;gap:4px;align-items:flex-start;font-size:11px;line-height:16px}
 .why p i{flex:none;font-style:normal;width:12px;height:12px;margin-top:2px;border-radius:50%;font-size:10px;font-weight:600;line-height:12px;text-align:center}
 .why.lock p{color:var(--warn)} .why.lock p i{background:none;color:var(--warn)} .why.lock p i svg{width:12px;height:12px;display:block}
+.prog{margin-top:6px;display:flex;align-items:center;gap:8px;padding-left:16px}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:2px;background:var(--warn)}
+.prog span{flex:none;font-size:11px;line-height:14px;color:var(--t2);font-variant-numeric:tabular-nums}
+.prog span b{font-weight:600;color:var(--warn)}
 .why.no p{color:var(--reason)} .why.no p i{background:var(--reason);color:#fff}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px 0}
 .empty .ic{width:72px;height:72px;border-radius:50%;background:var(--tabs);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
@@ -241,9 +246,10 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
         <tr><td>列表</td><td>表格改为按分类分组的卡片列表，分组顺序：可领取 → 待解锁 → 受限</td></tr>
         <tr><td>分组标题</td><td>分类名 +「N 笔」；右侧：可领取、受限显示「共 R$ 合计」；待解锁在有可领取时显示「去充值」，无可领取时显示「共 R$ 合计」</td></tr>
         <tr><td>待解锁说明行</td><td>有可领取时，待解锁分组标题下显示「待解锁金额 R$ 合计，满足下方充值条件即可领取」</td></tr>
-        <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
+        <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
+        <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「当前进度 已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
         <tr><td>无记录</td><td>列表区显示空状态：图标、「暂无记录」、说明、「去看看活动」（切到「活动」页签）</td></tr>
-        <tr><td>接口 · 待领取列表</td><td>每条奖励返回分类、原因类型及原因中的配置值（天数、次数、金额、申领终端）</td></tr>
+        <tr><td>接口 · 待领取列表</td><td>每条奖励返回分类、原因类型及原因中的配置值（天数、次数、金额、申领终端）；待解锁另返回当前已充值金额或次数</td></tr>
       </tbody>
     </table>
     <p class="d">其余标签页、到账弹框、底部导航保持不变。</p>
@@ -252,6 +258,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <ol>
       <li>分组内按奖励时间倒序。一条奖励有多项条件不满足时，按后台配置顺序取第一项，按这一项归类并显示。</li>
       <li>VIP 只有受众用户 1 的升级奖励校验受众条件，不满足归入待解锁；VIP 每日、每周、每月奖励，受众用户 2 的升级奖励，以及返水，归入可领取。</li>
+      <li>当前进度取值：累计金额条件为最近 {P} 天（含当天）成功充值金额合计；充值次数条件为最近 {M} 天（含当天）成功充值次数；首充、VIP 受众条件目标为 1 次，已充值为 0。进度条按 已充值 ÷ 目标 计算，最多 100%。</li>
       <li>条件和原因在进入页面时显示；充值到账、状态变化后，重新进入或刷新页面按最新状态分类。已领取、作废、回收的奖励从列表移出。</li>
       <li>待领取总金额为三类合计；可直接领取金额为可领取分组合计。总金额超过 9 位字符时字号 22px，超过 12 位时 20px。</li>
       <li>一键领取领取列表内全部奖励：成功部分到账并移出列表；部分成功时到账弹框金额下方显示「有 {N} 项奖励暂不可领取，原因见列表」；全部失败时显示轻提示「奖励暂不可领取，原因见列表」；系统异常的奖励在卡片下方显示「领取失败，请稍后重试」。</li>
@@ -302,6 +309,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
         <tr><td>分组标题</td><td>{n} 笔</td><td>{n} bônus</td></tr>
         <tr><td>分组标题</td><td>共 R$ {金额}</td><td>Total R$ {valor}</td></tr>
         <tr><td>待解锁说明行</td><td>待解锁金额 R$ {金额}，满足下方充值条件即可领取</td><td>Valor a desbloquear R$ {valor}: cumpra a condição de depósito abaixo para coletar</td></tr>
+        <tr><td>待解锁卡片 · 金额条件进度</td><td>当前进度 R$ {已充值} / R$ {目标}</td><td>Progresso atual R$ {depositado} / R$ {meta}</td></tr>
+        <tr><td>待解锁卡片 · 次数条件进度</td><td>当前进度 {已充值} / {目标} 次</td><td>Progresso atual {depositado} / {meta} depósitos</td></tr>
         <tr><td>空状态</td><td>暂无记录</td><td>Sem Registros</td></tr>
         <tr><td>空状态</td><td>活动、VIP、返水的待领取奖励会显示在这里</td><td>Os bônus pendentes de eventos, VIP e rebate aparecem aqui</td></tr>
         <tr><td>空状态</td><td>去看看活动</td><td>Ver eventos</td></tr>
@@ -331,6 +340,8 @@ var I18N={
   DEPOSIT_AMOUNT:['最近 {d} 天（含当天）累计充值需达到 R$ {a}','Requer depósito total de R$ {a} nos últimos {d} dias (incluindo hoje)'],
   lockS:['待解锁金额 {v}，满足下方充值条件即可领取','Valor a desbloquear {v}: cumpra a condição de depósito abaixo para coletar'],
   VIP_AUDIENCE:['只需充值一笔任意金额，即可领取','Basta fazer um depósito de qualquer valor para resgatar'],
+  progAmt:['当前进度 {p} / R$ {q}','Progresso atual {p} / R$ {q}'],
+  progCnt:['当前进度 {p} / {q} 次','Progresso atual {p} / {q} depósitos'],
   LOGIN_IP:['同一登录IP仅可申领1次','Cada IP de login pode resgatar apenas 1 vez'],
   REGISTER_IP:['同一注册IP仅可申领1次','Cada IP de cadastro pode resgatar apenas 1 vez'],
   TERMINAL:['请通过 {t} 申领','Por favor, resgate usando o {tp}'],
@@ -373,9 +384,9 @@ function renderTabs(){
 var SRC=[
   {t:'11/28 11:10', n:'nVipD', a:1.10, s:'VIP7'},
   {t:'11/28 00:10', n:'nReb', a:5.00, s:{k:'nReb'}},
-  {t:'11/25 21:30', n:'nVipU', a:0.13, s:'VIP1', r:'VIP_AUDIENCE', dep:1},
-  {t:'11/22 11:00', n:'nDep', a:1.63, s:{k:'sDep',v:'156,25'}, r:'DEPOSIT_AMOUNT', rv:{d:3,a:'100,00'}, dep:1},
-  {t:'11/21 10:00', n:'nMys', a:3.00, s:{k:'sDep',v:'50,00'}, r:'DEPOSIT_COUNT', rv:{d:7,c:2}},
+  {t:'11/25 21:30', n:'nVipU', a:0.13, s:'VIP1', r:'VIP_AUDIENCE', rv:{p:0,q:1}, dep:1},
+  {t:'11/22 11:00', n:'nDep', a:1.63, s:{k:'sDep',v:'156,25'}, r:'DEPOSIT_AMOUNT', rv:{d:3,a:'100,00',p:56.25,q:100}, dep:1},
+  {t:'11/21 10:00', n:'nMys', a:3.00, s:{k:'sDep',v:'50,00'}, r:'DEPOSIT_COUNT', rv:{d:7,c:2,p:1,q:2}},
   {t:'11/25 10:59', n:'nRes', a:1.00, s:{k:'sLoss',v:'2,22'}, r:'LOGIN_IP'},
   {t:'11/20 09:12', n:'nDep', a:2.00, s:{k:'sDep',v:'20,00'}, r:'TERMINAL', rv:{t:'APK、iOS App',tp:'APK,iOSApp'}}
 ];
@@ -416,8 +427,14 @@ function render(){
       var r=reasonOf(x), err=r==='OTHER';
       var src=typeof x.s==='string'?x.s:trTxt(x.s.k,{v:x.s.v});
       var why=r?'<div class="why '+(err?'no':c)+'"><p><i>'+(c==='lock'&&!err?LOCK_IC:'!')+'</i><span>'+tr(r,x.rv)+'</span></p></div>':'';
+      // 待解锁：条件下方显示当前进度（金额条件显示金额，其余显示次数）
+      var prog='';
+      if(c==='lock'&&!err&&x.rv&&x.rv.q!=null){
+        var amtT=r==='DEPOSIT_AMOUNT', pct=Math.min(100,x.rv.p/x.rv.q*100);
+        prog='<div class="prog"><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+tr(amtT?'progAmt':'progCnt',{p:'<b>'+(amtT?'R$ '+money(x.rv.p):x.rv.p)+'</b>',q:amtT?money(x.rv.q):x.rv.q})+'</span></div>';
+      }
       return '<div class="card '+c+'"><div class="c-top"><div class="c-tt"><span class="nm">'+tr(x.n)+'</span></div><div class="c-amt">'+money(x.a)+'</div></div>'+
-        '<div class="c-sub">'+src+'<span class="sep"></span>'+x.t+'</div>'+why+'</div>';
+        '<div class="c-sub">'+src+'<span class="sep"></span>'+x.t+'</div>'+why+prog+'</div>';
     }).join('');
     // 三个分类同一层级：分组标题 + 卡片；待解锁只多一个「去充值」和一行说明
     html+='<div class="grp-hd '+c+'"><span><i></i>'+tr(GRP[c])+'<em class="gc">'+tr('nItems',{n:list.length})+'</em></span>'+
