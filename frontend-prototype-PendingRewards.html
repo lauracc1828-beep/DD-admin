@@ -253,6 +253,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>分组标题</td><td>分类名 +「N 笔」；右侧：可领取、受限显示「共 R$ 合计」；待解锁在有可领取时显示「去充值」，无可领取时显示「共 R$ 合计」</td></tr>
         <tr><td>待解锁说明行</td><td>有可领取时，待解锁分组标题下显示「待解锁金额 R$ 合计，满足下方充值条件即可领取」</td></tr>
         <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
+        <tr><td>待解锁条件文案</td><td>待解锁 4 条原因改为条件描述，只用于待领取页，见三、分类与条件 / 原因</td></tr>
         <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「当前进度 已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
         <tr><td>无记录</td><td>列表区显示空状态：图标、「暂无记录」、说明、「去看看活动」（切到「活动」页签）</td></tr>
         <tr><td>加载失败</td><td>新增：列表接口请求失败时，列表区显示图标 +「加载失败，点击重试」，点击重新请求</td></tr>
@@ -302,6 +303,16 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       </tbody>
     </table>
     <p class="d">占位符替换为后台配置值；申领终端名称沿用现有活动申领终端提示。</p>
+    <p class="d">待解锁 4 条文案只用于待领取页，替换《待领取奖励失败提示优化》中的对应原因文案（见下表）；受限、领取时原因文案不变。活动详情页申领时的申领限制悬浮提示（《申领限制提示文案》）不变。</p>
+    <table>
+      <thead><tr><th style="width:22%">原因类型</th><th style="width:39%">原文案（待领取页）</th><th>本次文案</th></tr></thead>
+      <tbody>
+        <tr><td><code>FIRST_DEPOSIT</code></td><td>请完成首次充值后申领<br>Por favor, conclua seu primeiro depósito para resgatar</td><td>需完成首次充值<br>Requer o primeiro depósito</td></tr>
+        <tr><td><code>DEPOSIT_COUNT</code></td><td>请在最近[天数]天内累计充值[次数]次后申领<br>Por favor, conclua [vezes] depósitos nos últimos [dias] dias para resgatar</td><td>最近 {M} 天（含当天）充值需达到 {N} 次<br>Requer {N} depósitos nos últimos {M} dias (incluindo hoje)</td></tr>
+        <tr><td><code>DEPOSIT_AMOUNT</code></td><td>请在最近[天数]天内累计充值满[金额]后申领<br>Por favor, deposite um total de R$[valor] nos últimos [dias] dias para resgatar</td><td>最近 {P} 天（含当天）累计充值需达到 R$ {Q}<br>Requer depósito total de R$ {Q} nos últimos {P} dias (incluindo hoje)</td></tr>
+        <tr><td><code>VIP_AUDIENCE</code></td><td>只需充值一笔，即可领取<br>Basta fazer um depósito para resgatar</td><td>只需充值一笔任意金额，即可领取<br>Basta fazer um depósito de qualquer valor para resgatar</td></tr>
+      </tbody>
+    </table>
 
     <h3>四、卡片字段</h3>
     <table>
@@ -332,8 +343,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     <table>
       <thead><tr><th style="width:24%">位置</th><th>规则</th></tr></thead>
       <tbody>
-        <tr><td>首页待领取横条</td><td>显示条件和金额改为只统计可领取奖励：可直接领取金额 &gt; 最低展示金额时显示，文案中的金额为可直接领取金额；只有待解锁或受限奖励时不显示</td></tr>
-        <tr><td>「待领取」页签红点</td><td>有可领取奖励时显示，只有待解锁或受限奖励时不显示</td></tr>
+        <tr><td>首页待领取横条、「待领取」页签红点</td><td>沿用现有：按待领取页全部奖励（可领取、待解锁、受限）统计</td></tr>
         <tr><td>VIP 页、返水页、活动详情页</td><td>沿用现有：在这些页面领取后，待领取页对应奖励移出；在待领取页领取后，这些页面同步为已领取</td></tr>
         <tr><td>「去充值」</td><td>进入充值页（Depósito）；返回待领取页时重新请求列表</td></tr>
       </tbody>
