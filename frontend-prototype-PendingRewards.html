@@ -302,7 +302,21 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>领取时</td><td><code>OTHER</code></td><td>领取失败，请稍后重试</td><td>Falha na coleta. Tente novamente mais tarde.</td></tr>
       </tbody>
     </table>
-    <p class="d">占位符替换为后台配置值；申领终端名称沿用现有活动申领终端提示。</p>
+    <p class="d">占位符替换为后台配置值。{终端} 为该活动「申领终端」勾选的全部终端，按下表名称替换，沿用现有活动申领终端提示：中文用「、」连接；葡语用「,」连接、不加空格，「o」固定不变。</p>
+    <table>
+      <thead><tr><th style="width:30%">后台申领终端</th><th style="width:35%">中文提示</th><th>葡语提示</th></tr></thead>
+      <tbody>
+        <tr><td>苹果H5</td><td>iOS H5</td><td>iOSH5</td></tr>
+        <tr><td>安卓H5</td><td>Android H5</td><td>AndroidH5</td></tr>
+        <tr><td>PWA</td><td>PWA</td><td>PWA</td></tr>
+        <tr><td>APK</td><td>APK</td><td>APK</td></tr>
+        <tr><td>苹果包</td><td>iOS App</td><td>iOSApp</td></tr>
+        <tr><td>苹果书签</td><td>iOS Bookmark</td><td>iOSBookmark</td></tr>
+        <tr><td>APK上架包</td><td>APK Release</td><td>APKRelease</td></tr>
+        <tr><td>电脑系统</td><td>Desktop OS</td><td>DesktopOS</td></tr>
+      </tbody>
+    </table>
+    <p class="d">示例：请通过 iOS H5、Android H5、PWA 申领 / Por favor, resgate usando o iOSH5,AndroidH5,PWA</p>
     <p class="d">待解锁 4 条文案只用于待领取页，替换《待领取奖励失败提示优化》中的对应原因文案（见下表）；受限、领取时原因文案不变。活动详情页申领时的申领限制悬浮提示（《申领限制提示文案》）不变。</p>
     <table>
       <thead><tr><th style="width:22%">原因类型</th><th style="width:39%">原文案（待领取页）</th><th>本次文案</th></tr></thead>
