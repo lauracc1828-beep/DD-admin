@@ -196,6 +196,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <button data-v="nook">无可领取（有待解锁）</button>
         <button data-v="onlyno">仅有受限</button>
         <button data-v="empty">无记录</button>
+        <button data-v="err">加载失败</button>
       </div></div>
     <div class="grp"><div class="lb">一键领取接口返回</div>
       <div class="seg" id="seg-net">
@@ -254,6 +255,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
         <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「当前进度 已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
         <tr><td>无记录</td><td>列表区显示空状态：图标、「暂无记录」、说明、「去看看活动」（切到「活动」页签）</td></tr>
+        <tr><td>加载失败</td><td>新增：列表接口请求失败时，列表区显示图标 +「加载失败，点击重试」，点击重新请求</td></tr>
         <tr><td>接口 · 待领取列表</td><td>每条奖励返回分类、原因类型及原因中的配置值（天数、次数、金额、申领终端）；待解锁另返回当前已充值金额或次数</td></tr>
       </tbody>
     </table>
@@ -268,6 +270,9 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <li>待领取总金额为三类合计；可直接领取金额为可领取分组合计。总金额超过 9 位字符时字号 22px，超过 12 位时 20px。</li>
       <li>一键领取领取列表内全部奖励：成功部分到账并移出列表；部分成功时到账弹框金额下方显示「有 {N} 项奖励暂不可领取，原因见列表」；全部失败时显示轻提示「奖励暂不可领取，原因见列表」；系统异常的奖励在卡片下方显示「领取失败，请稍后重试」。</li>
       <li>「一键领取」置灰时点击，轻提示「暂无可直接领取的奖励」。</li>
+      <li>一键领取点击后按钮显示加载中、不可再次点击，接口返回后恢复。</li>
+      <li>卡片不可点击；领取统一通过「一键领取」，待解锁通过「去充值」。</li>
+      <li>分类筛选每次进入页面默认「全部」；当前筛选的分类条数变为 0 时回到「全部」。</li>
     </ol>
 
     <h3>二、页面状态</h3>
@@ -278,6 +283,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>无可领取、有待解锁</td><td>橙色提示条「暂无可直接领取，满足充值条件可解锁 R$ 合计」；「去充值」</td><td>待解锁分组不显示「去充值」和说明行</td></tr>
         <tr><td>仅有受限</td><td>「暂无可直接领取的奖励」；「一键领取」置灰</td><td>只有受限分组</td></tr>
         <tr><td>无记录</td><td>总金额 R$ 0,00，「暂无可直接领取的奖励」，「一键领取」置灰，筛选只有「全部 (0)」</td><td>空状态</td></tr>
+        <tr><td>加载失败</td><td>总金额 R$ 0,00，「暂无可直接领取的奖励」，「一键领取」置灰，不显示筛选</td><td>「加载失败，点击重试」</td></tr>
       </tbody>
     </table>
 
@@ -297,7 +303,53 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     </table>
     <p class="d">占位符替换为后台配置值；申领终端名称沿用现有活动申领终端提示。</p>
 
-    <h3>四、文案中葡对照</h3>
+    <h3>四、卡片字段</h3>
+    <table>
+      <thead><tr><th style="width:18%">字段</th><th>取值</th></tr></thead>
+      <tbody>
+        <tr><td>名称</td><td>活动奖励：活动名称；VIP：VIP 升级 / 每日 / 每周 / 每月奖励；返水：返水（Rebate）</td></tr>
+        <tr><td>来源</td><td>活动奖励：获奖条件（如「充值 156,25」「亏损 2,22」）；VIP：VIP{等级}；返水：返水（Rebate）</td></tr>
+        <tr><td>时间</td><td>奖励生成时间，格式 MM/DD HH:mm；返水取最近一笔未领取返水的发放时间</td></tr>
+        <tr><td>金额</td><td>两位小数，千分位「.」、小数位「,」，卡片不带 R$</td></tr>
+      </tbody>
+    </table>
+    <p class="d">奖励范围沿用《待领取奖励优化》：活动奖励（救援金、神秘彩金、充值，领取方式为手动领取）、VIP 未领取奖励、返水（未领取返水合并为 1 条）。</p>
+
+    <h3>五、数据与接口</h3>
+    <table>
+      <thead><tr><th style="width:24%">接口</th><th>返回内容</th></tr></thead>
+      <tbody>
+        <tr><td>待领取列表</td><td>汇总：待领取总金额、可直接领取金额、待解锁金额，各分类条数<br>每条奖励：奖励 ID、名称、来源、时间、金额、分类（可领取 / 待解锁 / 受限）、原因类型、原因配置值（天数、次数、金额、申领终端）；待解锁另返回当前进度（已充值金额或次数、目标值）</td></tr>
+        <tr><td>一键领取</td><td>沿用现有：成功到账总金额、失败条数、每条失败奖励的 ID 与原因类型</td></tr>
+      </tbody>
+    </table>
+    <ol>
+      <li>请求列表时机：进入待领取页（含切到「待领取」页签、从充值页返回）、一键领取完成后、点击「加载失败，点击重试」。</li>
+      <li>分类和进度由接口按请求时的状态计算，前端不自行判断。</li>
+    </ol>
+
+    <h3>六、与其他页面联动</h3>
+    <table>
+      <thead><tr><th style="width:24%">位置</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>首页待领取横条</td><td>显示条件和金额改为只统计可领取奖励：可直接领取金额 &gt; 最低展示金额时显示，文案中的金额为可直接领取金额；只有待解锁或受限奖励时不显示</td></tr>
+        <tr><td>「待领取」页签红点</td><td>有可领取奖励时显示，只有待解锁或受限奖励时不显示</td></tr>
+        <tr><td>VIP 页、返水页、活动详情页</td><td>沿用现有：在这些页面领取后，待领取页对应奖励移出；在待领取页领取后，这些页面同步为已领取</td></tr>
+        <tr><td>「去充值」</td><td>进入充值页（Depósito）；返回待领取页时重新请求列表</td></tr>
+      </tbody>
+    </table>
+
+    <h3>七、边界与异常</h3>
+    <table>
+      <thead><tr><th style="width:34%">场景</th><th>处理</th></tr></thead>
+      <tbody>
+        <tr><td>列表接口请求失败</td><td>显示加载失败状态（见二、页面状态），点击重试重新请求</td></tr>
+        <tr><td>停留页面期间奖励过期、被回收或在其他页面领取</td><td>一键领取时按最新状态处理：已失效的奖励不计入到账、从列表移出，不计入失败条数</td></tr>
+        <tr><td>停留页面期间充值到账、待解锁条件已满足</td><td>一键领取时该奖励正常领取到账；未领取前列表仍按进入页面时的分类显示</td></tr>
+        <tr><td>一条奖励同时不满足多项条件</td><td>只显示后台配置顺序中的第一项条件及其进度；满足后再进入页面按下一项归类</td></tr>      </tbody>
+    </table>
+
+    <h3>八、文案中葡对照</h3>
     <table>
       <thead><tr><th style="width:24%">位置</th><th style="width:36%">中文</th><th>葡语</th></tr></thead>
       <tbody>
@@ -319,6 +371,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>空状态</td><td>暂无记录</td><td>Sem Registros</td></tr>
         <tr><td>空状态</td><td>活动、VIP、返水的待领取奖励会显示在这里</td><td>Os bônus pendentes de eventos, VIP e rebate aparecem aqui</td></tr>
         <tr><td>空状态</td><td>去看看活动</td><td>Ver eventos</td></tr>
+        <tr><td>加载失败</td><td>加载失败，点击重试</td><td>Falha ao carregar. Toque para tentar novamente.</td></tr>
         <tr><td>到账弹框</td><td>有 {N} 项奖励暂不可领取，原因见列表</td><td>{N} bônus indisponíveis. Veja o motivo na lista.</td></tr>
         <tr><td>轻提示</td><td>奖励暂不可领取，原因见列表</td><td>Bônus indisponível. Veja o motivo na lista.</td></tr>
       </tbody>
@@ -353,6 +406,7 @@ var I18N={
   OTHER:['领取失败，请稍后重试','Falha na coleta. Tente novamente mais tarde.'],
   nVipD:['VIP每日奖励','VIP Bônus Diário'], nVipU:['VIP升级奖励','VIP Recompensa de upgrade'], nReb:['返水','Rebate'],
   nDep:['充值活动','Bônus de Depósito'], nRes:['救援金','Resgate Diário'], nMys:['神秘彩金','Bônus Misterioso'],
+  errT:['加载失败，点击重试','Falha ao carregar. Toque para tentar novamente.'],
   nReg:['注册彩金','Bônus de Registro'], sReg:['新用户注册','Novo cadastro'],
   sDep:['充值 {v}','Depósito {v}'], sLoss:['亏损 {v}','Perda de {v}']
 };
@@ -408,7 +462,7 @@ var ORDER={ok:0,lock:1,no:2};
 function load(){
   FAILED={}; document.getElementById('ftoast').classList.remove('on'); document.getElementById('mask').classList.remove('on');
   DATA=SRC.map(function(x,i){var o=Object.assign({},x);o._i=i;if(S.big==='1')o.a=x.a*123456.7;return o;}).filter(function(x){
-    if(S.data==='empty') return false;
+    if(S.data==='empty'||S.data==='err') return false;
     if(S.data==='ok') return !x.r;
     if(S.data==='nook') return !!x.r;
     if(S.data==='onlyno') return !!x.r&&LOCK.indexOf(x.r)<0;
@@ -451,6 +505,7 @@ function render(){
   });
   var sh=S.f==='all'?DATA:DATA.filter(function(x){return cat(x)===S.f});
   document.getElementById('rows').innerHTML=sh.length?html:emptyHtml();
+  if(S.data==='err'){ flt.style.display='none'; document.getElementById('rows').innerHTML=errHtml(); }
   document.getElementById('total').textContent=money(DATA.reduce(function(s,x){return s+x.a},0));
   document.getElementById('okAmt').textContent=money(amt.ok);
   // 无可领取：不显示 R$ 0,00，改为文字提示；一键领取置灰
@@ -474,6 +529,16 @@ function emptyHtml(){
   return '<div class="empty"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M3 12.5h18M12 8.5v12"/><path d="M8.6 8.5a2.3 2.3 0 1 1 1.7-3.9c1 1 1.7 3.9 1.7 3.9m3.4 0a2.3 2.3 0 1 0-1.7-3.9c-1 1-1.7 3.9-1.7 3.9"/></svg></div>'+
     '<div class="et">'+tr('empty')+'</div><div class="ed">'+tr('emptyD')+'</div>'+
     '<button class="eb" onclick="toast(trTxt(\'toAct\'))">'+tr('emptyB')+'</button></div>';
+}
+// 加载失败：列表接口请求失败，点击重试（原型里重试后回到「三类都有」）
+function errHtml(){
+  return '<div class="empty" style="cursor:pointer" onclick="retryLoad()"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></div>'+
+    '<div class="ed" style="margin-top:0;font-size:13px">'+tr('errT')+'</div></div>';
+}
+function retryLoad(){
+  S.data='mix';
+  document.querySelectorAll('#seg-data button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='mix')});
+  load();
 }
 function applyLang(){
   document.querySelectorAll('[data-i]').forEach(function(el){el.innerHTML=tr(el.dataset.i)});

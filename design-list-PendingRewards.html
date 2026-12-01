@@ -67,9 +67,9 @@ body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacS
     <span class="chip">需出稿 <b id="n-design">-</b></span>
     <span class="chip">沿用不出稿 <b id="n-ref">-</b></span>
     <span class="chip">合计 <b id="n-all">-</b></span>
-    <span class="chip">新增图标 <b>2 个</b></span>
+    <span class="chip">新增图标 <b>3 个</b></span>
     <span class="chip">作者 <b>Laura</b></span>
-    <span class="chip">日期 <b>2026-11-30</b></span>
+    <span class="chip">日期 <b>2026-12-01</b></span>
   </div>
 </div>
 
@@ -79,7 +79,7 @@ body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacS
     <tr><th>帧编号</th><td>A1、C3 等编号为设计稿交付与评审的唯一索引，设计稿文件名请沿用该编号。</td></tr>
     <tr><th>帧画面</th><td>每帧直接嵌入 <a href="frontend-prototype-PendingRewards.html" target="_blank">H5 前台原型</a> 的对应状态，与原型实时一致；点帧下方「打开原型」可单独查看该状态。</td></tr>
     <tr><th>文案语言</th><td>帧内文案<b>为葡语</b>（上线语言），每帧下方给出中文对照。葡语长度明显长于中文，排版请按葡语实际长度预留空间，取值见原型右侧「文案中葡对照」。</td></tr>
-    <tr><th>新增图标</th><td>本次需新出 2 个图标：<b>待解锁条件前的锁图标</b>（A1 起各帧待解锁卡片）、<b>空状态图标</b>（A6）。风格与现网图标一致。</td></tr>
+    <tr><th>新增图标</th><td>本次需新出 3 个图标：<b>待解锁条件前的锁图标</b>（A1 起各帧待解锁卡片）、<b>空状态图标</b>（A6）、<b>加载失败图标</b>（A8）。风格与现网图标一致。</td></tr>
     <tr><th>视觉规格</th><td>原型取色、字号、圆角已按 DESIGN-h5.md 与现网取值，可作为基准；设计可在此基础上优化。可直接领取、待解锁、受限三类的<b>绿 / 橙 / 灰</b>区分需保留。</td></tr>
     <tr><th>需出稿 / 沿用</th><td>标 <b>需出稿</b> 的帧为本次需求真正需要设计输出的部分。标 <b>沿用 · 不出稿</b> 的帧（虚线框、画面置灰）为现网已有或与其他帧仅差数据的状态，列出仅供理解流程衔接，<b>不需重新设计</b>。</td></tr>
   </table>
@@ -110,7 +110,10 @@ var G=[
    k:'汇总区不变：总金额 R$ 0,00、「一键领取」置灰、筛选只有「Todos (0)」；列表区显示<b>空状态</b>：图标（<b>需新出</b>）+「Sem Registros」+ 说明 + 描边按钮「Ver eventos」，点击切到「活动」页签。',
    cp:'暂无记录｜活动、VIP、返水的待领取奖励会显示在这里｜去看看活动',p:'一、页面改动 · 无记录；二、页面状态'},
   {c:'A7',n:'金额超长',h:'data=mix&big=1',t:'金额位数很多（极端值验证）。',
-   k:'总金额超过 9 位字符时字号降到 22px，超过 12 位时 20px，<b>不换行</b>；卡片金额右对齐不换行，名称过长时省略号截断。',cp:'—',p:'补充说明 5'}]},
+   k:'总金额超过 9 位字符时字号降到 22px，超过 12 位时 20px，<b>不换行</b>；卡片金额右对齐不换行，名称过长时省略号截断。',cp:'—',p:'补充说明 5'},
+  {c:'A8',n:'加载失败',h:'data=err',t:'进入页面时列表接口请求失败。',
+   k:'汇总区显示 R$ 0,00、「一键领取」置灰、<b>不显示筛选</b>；列表区显示图标 +「Falha ao carregar. Toque para tentar novamente.」，点击整块重新请求。图标可与空状态图标同一风格。',
+   cp:'加载失败，点击重试',p:'二、页面状态；七、边界与异常'}]},
  {id:'B',name:'分类筛选',cnt:'',gd:'选中样式与 A1「全部」相同，只是列表只显示对应分组，不单独出稿。',f:[
   {c:'B1',n:'筛选 · 待解锁',ref:1,h:'data=mix&f=lock',t:'点击筛选「A desbloquear」。',k:'只显示待解锁分组，分组标题、「去充值」和说明行照常显示。',p:'依据：一、页面改动 · 分类筛选'},
   {c:'B2',n:'筛选 · 受限',ref:1,h:'data=mix&f=no',t:'点击筛选「Indisponível」。',k:'只显示受限分组。',p:'依据：一、页面改动 · 分类筛选'}]},
