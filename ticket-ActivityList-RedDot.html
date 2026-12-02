@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【H5】活动列表-红点提示规则优化</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f0f0f5;line-height:1.7}
+.page{max-width:1200px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.meta{color:#888;font-size:13px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:600;color:#0961BD;margin:26px 0 12px;padding-left:10px;border-left:3px solid #0961BD}
+h3{font-size:14px;font-weight:600;color:#1a1a2e;margin:16px 0 8px}
+.card{background:#fff;border-radius:10px;padding:24px 28px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+p{margin-bottom:8px;color:#333}ol,ul{padding-left:20px;margin-bottom:8px}li{margin-bottom:4px;color:#333}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+thead tr{background:#e8f0fb}
+th{padding:9px 12px;text-align:left;font-weight:600;color:#0961BD;border:1px solid #ddd}
+td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>【H5】活动列表-红点提示规则优化</h1>
+<div class="meta"><span>单号：t106500</span><span>关联：t104657【H5】活动列表-待领取红点提示</span><span>入口：优惠 → 活动（Eventos）活动列表</span></div>
+
+<div class="card">
+<h2>一、红点口径</h2>
+<p>会员进入活动详情页后，如果有「点击后能直接领取奖励或进行一次抽奖」的操作，活动卡片右上角就显示红点；这些操作全部用完后，红点消失。</p>
+<p>只引导充值、提交申请、提示差额、弹出登录框的按钮，不算在内。</p>
+</div>
+
+<div class="card">
+<h2>二、通用条件改动</h2>
+<table>
+<thead><tr><th style="width:18%">位置</th><th style="width:36%">现状</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>领取方式判断</td><td>只有领取方式为手动领取（Manual）的活动才判断红点，助力转盘例外</td><td>例外扩大为助力转盘、幸运转盘、注册引导转盘。这三类不看领取方式，按「三、各活动判断」的条件判断</td></tr>
+<tr><td>申领终端、申领限制校验</td><td>统一校验申领终端和申领限制，不通过就不显示红点</td><td>去掉该校验。会员的申领终端或申领限制不满足时，只要有可领取的奖励或抽奖次数，照样显示红点</td></tr>
+</tbody>
+</table>
+<h3>补充说明</h3>
+<p>以下规则不变：</p>
+<ol>
+<li>会员已登录，且 playerId &gt; 0。</li>
+<li>活动状态为 Release、Timing 或 End。</li>
+<li>活动结束后，已有奖励是否仍有效由具体活动判断。</li>
+<li>出现异常时记录日志，返回 false。</li>
+<li>没有判断逻辑的活动不显示红点。</li>
+<li>刷新时机：进入列表页、下拉刷新、领取成功回调后。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>三、各活动判断</h2>
+<p>充值、救援金、神秘彩金、会员答谢、助力转盘 5 类沿用现有判断规则。</p>
+<h3>新增</h3>
+<table>
+<thead><tr><th style="width:14%">活动</th><th style="width:50%">显示红点</th><th>红点消失</th></tr></thead>
+<tbody>
+<tr><td>签到</td><td>当天还没签到，且会员签到等级在 V1 及以上（当天有可签到的奖励）</td><td>当天签到后；第二天重新判断</td></tr>
+<tr><td>红包雨</td><td>当前时间在某一波的开放时段内，会员满足「派奖用户」资格，且这一波还没领取</td><td>这一波领取后，或这一波结束</td></tr>
+<tr><td>幸运转盘</td><td>剩余 Spins &gt; 0，或者当前可兑换套数（集齐 H·A·P·P·Y）≥ 1</td><td>次数用完，且没有可兑换的套数</td></tr>
+<tr><td>注册引导转盘</td><td>会员在活动有效期（倒计时）内，且剩余转动次数 &gt; 0</td><td>次数用完，或倒计时结束</td></tr>
+</tbody>
+</table>
+<p>注册引导转盘的后台「活动列表入口」关闭时，活动列表里不显示它的卡片，也就没有红点。</p>
+<h3>不显示红点</h3>
+<p>自定义；救援金、神秘彩金中领取方式为自动领取的活动。</p>
+</div>
+
+<div class="card">
+<h2>四、示例</h2>
+<table>
+<thead><tr><th>场景</th><th style="width:16%">红点</th></tr></thead>
+<tbody>
+<tr><td>充值活动有待领取奖励，当前客户端不在申领终端范围内</td><td>显示</td></tr>
+<tr><td>签到当天可签到，会员没有绑定收款方式（申领限制）</td><td>显示</td></tr>
+<tr><td>助力转盘次数用完、进度已满额，当前客户端不在申领终端范围内</td><td>显示</td></tr>
+<tr><td>签到会员为 V0</td><td>不显示</td></tr>
+<tr><td>红包雨这一波开放中，会员没达到充值或投注门槛</td><td>不显示</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>
