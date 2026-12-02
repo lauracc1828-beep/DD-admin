@@ -254,7 +254,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>待解锁说明行</td><td>有可领取时，待解锁分组标题下显示「待解锁金额 R$ 合计，满足下方充值条件即可领取」</td></tr>
         <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
         <tr><td>待解锁条件文案</td><td>待解锁 4 条原因改为条件描述，只用于待领取页，见三、分类与条件 / 原因</td></tr>
-        <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「当前进度 已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
+        <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
         <tr><td>无记录</td><td>列表区显示空状态：图标、「暂无记录」、说明、「去看看活动」（切到「活动」页签）</td></tr>
         <tr><td>加载失败</td><td>新增：列表接口请求失败时，列表区显示图标 +「加载失败，点击重试」，点击重新请求</td></tr>
         <tr><td>接口 · 待领取列表</td><td>每条奖励返回分类、原因类型及原因中的配置值（天数、次数、金额、申领终端）；待解锁另返回当前已充值金额或次数</td></tr>
@@ -293,8 +293,8 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <thead><tr><th style="width:15%">分类</th><th style="width:25%">原因类型</th><th style="width:30%">中文</th><th>葡语</th></tr></thead>
       <tbody>
         <tr><td rowspan="4">待解锁</td><td><code>FIRST_DEPOSIT</code></td><td>需完成首次充值</td><td>Requer o primeiro depósito</td></tr>
-        <tr><td><code>DEPOSIT_COUNT</code></td><td>最近 {M} 天（含当天）充值需达到 {N} 次</td><td>Requer {N} depósitos nos últimos {M} dias (incluindo hoje)</td></tr>
-        <tr><td><code>DEPOSIT_AMOUNT</code></td><td>最近 {P} 天（含当天）累计充值需达到 R$ {Q}</td><td>Requer depósito total de R$ {Q} nos últimos {P} dias (incluindo hoje)</td></tr>
+        <tr><td><code>DEPOSIT_COUNT</code></td><td>最近 {M} 天充值需达到 {N} 次</td><td>Requer {N} depósitos nos últimos {M} dias</td></tr>
+        <tr><td><code>DEPOSIT_AMOUNT</code></td><td>最近 {P} 天累计充值需达到 R$ {Q}</td><td>Requer depósito total de R$ {Q} nos últimos {P} dias</td></tr>
         <tr><td><code>VIP_AUDIENCE</code></td><td>只需充值一笔任意金额，即可领取</td><td>Basta fazer um depósito de qualquer valor para resgatar</td></tr>
         <tr><td rowspan="3">受限</td><td><code>LOGIN_IP</code></td><td>同一登录IP仅可申领1次</td><td>Cada IP de login pode resgatar apenas 1 vez</td></tr>
         <tr><td><code>REGISTER_IP</code></td><td>同一注册IP仅可申领1次</td><td>Cada IP de cadastro pode resgatar apenas 1 vez</td></tr>
@@ -322,8 +322,8 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <thead><tr><th style="width:22%">原因类型</th><th style="width:39%">原文案（待领取页）</th><th>本次文案</th></tr></thead>
       <tbody>
         <tr><td><code>FIRST_DEPOSIT</code></td><td>请完成首次充值后申领<br>Por favor, conclua seu primeiro depósito para resgatar</td><td>需完成首次充值<br>Requer o primeiro depósito</td></tr>
-        <tr><td><code>DEPOSIT_COUNT</code></td><td>请在最近[天数]天内累计充值[次数]次后申领<br>Por favor, conclua [vezes] depósitos nos últimos [dias] dias para resgatar</td><td>最近 {M} 天（含当天）充值需达到 {N} 次<br>Requer {N} depósitos nos últimos {M} dias (incluindo hoje)</td></tr>
-        <tr><td><code>DEPOSIT_AMOUNT</code></td><td>请在最近[天数]天内累计充值满[金额]后申领<br>Por favor, deposite um total de R$[valor] nos últimos [dias] dias para resgatar</td><td>最近 {P} 天（含当天）累计充值需达到 R$ {Q}<br>Requer depósito total de R$ {Q} nos últimos {P} dias (incluindo hoje)</td></tr>
+        <tr><td><code>DEPOSIT_COUNT</code></td><td>请在最近[天数]天内累计充值[次数]次后申领<br>Por favor, conclua [vezes] depósitos nos últimos [dias] dias para resgatar</td><td>最近 {M} 天充值需达到 {N} 次<br>Requer {N} depósitos nos últimos {M} dias</td></tr>
+        <tr><td><code>DEPOSIT_AMOUNT</code></td><td>请在最近[天数]天内累计充值满[金额]后申领<br>Por favor, deposite um total de R$[valor] nos últimos [dias] dias para resgatar</td><td>最近 {P} 天累计充值需达到 R$ {Q}<br>Requer depósito total de R$ {Q} nos últimos {P} dias</td></tr>
         <tr><td><code>VIP_AUDIENCE</code></td><td>只需充值一笔，即可领取<br>Basta fazer um depósito para resgatar</td><td>只需充值一笔任意金额，即可领取<br>Basta fazer um depósito de qualquer valor para resgatar</td></tr>
       </tbody>
     </table>
@@ -390,8 +390,8 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>分组标题</td><td>{n} 笔</td><td>{n} bônus</td></tr>
         <tr><td>分组标题</td><td>共 R$ {金额}</td><td>Total R$ {valor}</td></tr>
         <tr><td>待解锁说明行</td><td>待解锁金额 R$ {金额}，满足下方充值条件即可领取</td><td>Valor a desbloquear R$ {valor}: cumpra a condição de depósito abaixo para coletar</td></tr>
-        <tr><td>待解锁卡片 · 金额条件进度</td><td>当前进度 R$ {已充值} / R$ {目标}</td><td>Progresso atual R$ {depositado} / R$ {meta}</td></tr>
-        <tr><td>待解锁卡片 · 次数条件进度</td><td>当前进度 {已充值} / {目标} 次</td><td>Progresso atual {depositado} / {meta} depósitos</td></tr>
+        <tr><td>待解锁卡片 · 金额条件进度</td><td>R$ {已充值} / R$ {目标}</td><td>R$ {depositado} / R$ {meta}</td></tr>
+        <tr><td>待解锁卡片 · 次数条件进度</td><td>{已充值} / {目标} 次</td><td>{depositado} / {meta} depósitos</td></tr>
         <tr><td>空状态</td><td>暂无记录</td><td>Sem Registros</td></tr>
         <tr><td>空状态</td><td>活动、VIP、返水的待领取奖励会显示在这里</td><td>Os bônus pendentes de eventos, VIP e rebate aparecem aqui</td></tr>
         <tr><td>空状态</td><td>去看看活动</td><td>Ver eventos</td></tr>
@@ -418,12 +418,12 @@ var I18N={
   toDep:['（原型）进入充值页','（原型）进入充值页'], toAct:['（原型）切到「活动」页签','（原型）切到「活动」页签'],
   navHome:['首页','Início'], navPromo:['优惠','Promoção'], navInvite:['邀请','Convidar'], navWallet:['钱包','Carteira'], navMine:['我的','Perfil'],
   FIRST_DEPOSIT:['需完成首次充值','Requer o primeiro depósito'],
-  DEPOSIT_COUNT:['最近 {d} 天（含当天）充值需达到 {c} 次','Requer {c} depósitos nos últimos {d} dias (incluindo hoje)'],
-  DEPOSIT_AMOUNT:['最近 {d} 天（含当天）累计充值需达到 R$ {a}','Requer depósito total de R$ {a} nos últimos {d} dias (incluindo hoje)'],
+  DEPOSIT_COUNT:['最近 {d} 天充值需达到 {c} 次','Requer {c} depósitos nos últimos {d} dias'],
+  DEPOSIT_AMOUNT:['最近 {d} 天累计充值需达到 R$ {a}','Requer depósito total de R$ {a} nos últimos {d} dias'],
   lockS:['待解锁金额 {v}，满足下方充值条件即可领取','Valor a desbloquear {v}: cumpra a condição de depósito abaixo para coletar'],
   VIP_AUDIENCE:['只需充值一笔任意金额，即可领取','Basta fazer um depósito de qualquer valor para resgatar'],
-  progAmt:['当前进度 {p} / R$ {q}','Progresso atual {p} / R$ {q}'],
-  progCnt:['当前进度 {p} / {q} 次','Progresso atual {p} / {q} depósitos'],
+  progAmt:['{p} / R$ {q}','{p} / R$ {q}'],
+  progCnt:['{p} / {q} 次','{p} / {q} depósitos'],
   LOGIN_IP:['同一登录IP仅可申领1次','Cada IP de login pode resgatar apenas 1 vez'],
   REGISTER_IP:['同一注册IP仅可申领1次','Cada IP de cadastro pode resgatar apenas 1 vez'],
   TERMINAL:['请通过 {t} 申领','Por favor, resgate usando o {tp}'],
