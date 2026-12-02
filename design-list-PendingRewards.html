@@ -54,6 +54,19 @@ body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacS
 .ann .prd{margin-top:7px;font-size:11.5px;color:#6f6f79}
 .ann .op{margin-top:5px;font-size:11.5px}
 .ann .op a{color:#8fb4ff;text-decoration:none}
+.chg{border:1px solid rgba(255,140,60,.55);background:#1d1612;border-radius:14px;padding:20px 30px;margin-bottom:18px}
+.chg h3{font-size:15px;margin-bottom:4px;color:#ffb07a}
+.chg .sub{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+.chg table{border-collapse:collapse;font-size:13px;width:100%}
+.chg th,.chg td{border:1px solid #3a2c22;padding:7px 12px;text-align:left;vertical-align:top}
+.chg th{background:#261c15;color:#e9c7ae;font-weight:600;white-space:nowrap}
+.chg del{color:#9a7f70}
+.chg ins{text-decoration:none;color:#ffd27a;font-weight:600}
+.chg .fr{white-space:nowrap;color:#ffb07a;font-weight:600}
+.card.upd{border-color:rgba(255,140,60,.7);box-shadow:0 0 0 1px rgba(255,140,60,.25)}
+.card .up{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid rgba(255,140,60,.6);color:#ffb07a;background:rgba(255,140,60,.12);white-space:nowrap}
+.ann .uc{margin-top:9px;padding:7px 9px;border-radius:8px;background:#261c15;border:1px solid #3a2c22;color:#ffd2b0;font-size:12px;line-height:1.55}
+.ann .uc b{color:#ffb07a}
 @media print{body{background:#fff}}
 </style>
 </head>
@@ -69,8 +82,36 @@ body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacS
     <span class="chip">合计 <b id="n-all">-</b></span>
     <span class="chip">新增图标 <b>3 个</b></span>
     <span class="chip">作者 <b>Laura</b></span>
-    <span class="chip">日期 <b>2026-12-01</b></span>
+    <span class="chip">日期 <b>2026-12-02</b></span>
   </div>
+</div>
+
+<div class="chg">
+  <h3>本轮修改（2026-12-02）· 设计稿需同步</h3>
+  <p class="sub">以下修改在已交付设计稿（Figma「待领取奖励 · Pending Rewards」）之后确定。帧画面已按最新原型更新，受影响的帧带橙色「本轮更新」标记，帧下方列出该帧要改的内容。</p>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:18%">修改</th><th>原文案</th><th>新文案</th><th style="width:20%">影响帧</th></tr>
+    <tr><td>1</td><td>进度文字去掉「当前进度」</td>
+      <td><del>当前进度 0 / 1 次</del><br><del>Progresso atual R$ 56,25 / R$ 100,00</del></td>
+      <td><ins>0 / 1 次</ins> · <ins>0 / 1 depósitos</ins><br><ins>R$ 56,25 / R$ 100,00</ins></td>
+      <td class="fr">A1 A2 A3 A7 B1 C1 C2 C3 D1</td></tr>
+    <tr><td>2</td><td>充值条件去掉「含当天」</td>
+      <td><del>Requer 2 depósitos nos últimos 7 dias (incluindo hoje)</del><br><del>Requer depósito total de R$ 100,00 nos últimos 3 dias (incluindo hoje)</del></td>
+      <td><ins>Requer 2 depósitos nos últimos 7 dias</ins><br><ins>Requer depósito total de R$ 100,00 nos últimos 3 dias</ins><br>中文：最近 {M} 天充值需达到 {N} 次｜最近 {P} 天累计充值需达到 R$ {Q}</td>
+      <td class="fr">A1 A2 A3 A7 B1 C1 C2 C3 D1</td></tr>
+    <tr><td>3</td><td>示例数据：VIP 奖励按领取规则归类</td>
+      <td>VIP Bônus Diário 在「可领取」；Total pendente R$ 15,86；待解锁 4 bônus，R$ 6,76；Todos (8)</td>
+      <td>受众用户1 下全部 VIP 奖励都校验充值：<ins>VIP Bônus Diário 移到「待解锁」</ins>（VIP1，Basta fazer um depósito de qualquer valor para resgatar，0 / 1 depósitos）；可领取原位置换成 <ins>Resgate Diário 1,10</ins>（Perda de 18,30）<br><ins>Total pendente R$ 16,96</ins>；<ins>待解锁 5 bônus，R$ 7,86</ins>；<ins>Todos (9)</ins>、A desbloquear (5)</td>
+      <td class="fr">A1 A2 A3 A5 A7 B1 C1 C2 C3 C4 D1</td></tr>
+    <tr><td>4</td><td>设计稿缺帧（核对 Figma 发现）</td>
+      <td>Figma 共 14 帧，「新增图标 · 2 个」</td>
+      <td>补 <ins>A8 加载失败</ins> 一帧，补 <ins>加载失败图标</ins>（新增图标共 3 个）</td>
+      <td class="fr">A8</td></tr>
+    <tr><td>5</td><td>加载样式</td>
+      <td>—</td>
+      <td>不做按钮加载中样式，进入页面、点击重试、点击「一键领取」时使用<ins>平台统一加载样式</ins>，无需出稿</td>
+      <td class="fr">—</td></tr>
+  </table>
 </div>
 
 <div class="legend">
@@ -90,11 +131,14 @@ body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacS
 
 <script>
 var P='frontend-prototype-PendingRewards.html';
+// 本轮修改（2026-12-02）影响的帧：编号对应页面顶部「本轮修改」表
+var UT={1:'进度去掉「Progresso atual」，只留「已充值 / 目标」',2:'充值条件去掉「(incluindo hoje)」',3:'VIP Bônus Diário 移到待解锁，可领取换成 Resgate Diário 1,10，总额、待解锁金额与条数随之更新',4:'Figma 缺这一帧，需补帧并补加载失败图标'};
+var U={A1:[1,2,3],A2:[1,2,3],A3:[1,2,3],A5:[3],A7:[1,2,3],A8:[4],B1:[1,2,3],C1:[1,2,3],C2:[1,2,3],C3:[1,2,3],C4:[3],D1:[1,2,3]};
 var G=[
  {id:'A',name:'待领取页 · 页面状态',cnt:'',gd:'页签「Pendente」整页改版：表格改为顶部汇总区 + 分组卡片列表。A1 为主稿，其余帧在 A1 基础上变化。',f:[
   {c:'A1',n:'三类都有（主稿）',h:'data=mix',t:'进入「优惠 → 待领取」，同时有可领取、待解锁、受限三类奖励。',
-   k:'① <b>顶部汇总区</b>固定在页签下方：待领取总金额（主色大号）、可直接领取金额（绿）、「一键领取」、分类筛选（括号内为条数，条数 0 不显示）；② 列表按 <b>可领取 → 待解锁 → 受限</b> 分组，组标题为分类名 +「N bônus」，右侧「Total R$」；③ 待解锁组标题右侧为描边「去充值」，下方一行说明；④ 卡片左侧色条 <b>绿 / 橙 / 灰</b>；待解锁卡片显示<b>锁图标 + 充值条件 + 进度条「当前进度」</b>；受限卡片文字置灰、红色原因。',
-   cp:'待领取总金额｜可直接领取｜一键领取｜全部 / 可领取 / 待解锁 / 受限｜N 笔｜共 R$｜去充值｜待解锁金额 R$ X，满足下方充值条件即可领取｜需完成首次充值｜当前进度 0 / 1 次｜当前进度 R$ 56,25 / R$ 100,00｜当前进度 1 / 2 次｜同一登录IP仅可申领1次',
+   k:'① <b>顶部汇总区</b>固定在页签下方：待领取总金额（主色大号）、可直接领取金额（绿）、「一键领取」、分类筛选（括号内为条数，条数 0 不显示）；② 列表按 <b>可领取 → 待解锁 → 受限</b> 分组，组标题为分类名 +「N bônus」，右侧「Total R$」；③ 待解锁组标题右侧为描边「去充值」，下方一行说明；④ 卡片左侧色条 <b>绿 / 橙 / 灰</b>；待解锁卡片显示<b>锁图标 + 充值条件 + 进度条「已充值 / 目标」</b>；受限卡片文字置灰、红色原因。',
+   cp:'待领取总金额｜可直接领取｜一键领取｜全部 / 可领取 / 待解锁 / 受限｜N 笔｜共 R$｜去充值｜待解锁金额 R$ X，满足下方充值条件即可领取｜需完成首次充值｜0 / 1 次｜R$ 56,25 / R$ 100,00｜1 / 2 次｜同一登录IP仅可申领1次',
    p:'一、页面改动；补充说明 1、2、3'},
   {c:'A2',n:'列表滚动 · 汇总区吸顶',h:'data=mix&scroll=330',t:'列表较长，向上滚动。',
    k:'汇总区（含分类筛选）<b>固定不动</b>，下沿分隔线 + 阴影与列表区分；页签和底部导航不动。',cp:'—',p:'一、页面改动 · 顶部汇总区'},
@@ -128,7 +172,7 @@ var G=[
   {c:'C4',n:'全部成功 · 到账弹框',ref:1,h:'data=ok&act=claim',t:'全部为可领取奖励，点击「一键领取」。',k:'现网到账弹框，无新增提示行。',p:'依据：现网沿用'}]},
  {id:'D',name:'充值到账后',cnt:'',gd:'没有新样式，只是重新进入或刷新页面后按最新状态归类。',f:[
   {c:'D1',n:'充值到账 · 刷新后',ref:1,h:'data=mix&dep=1',t:'充值到账后重新进入或刷新待领取页。',
-   k:'已满足条件的待解锁奖励（示例：注册彩金、VIP 升级奖励、充值活动）归入可领取；未满足的继续留在待解锁，进度按最新充值更新。',p:'依据：补充说明 4'}]}
+   k:'已满足条件的待解锁奖励（示例：注册彩金、VIP 每日奖励、VIP 升级奖励、充值活动）归入可领取；未满足的继续留在待解锁，进度按最新充值更新。',p:'依据：补充说明 4'}]}
 ];
 
 var out='', nd=0, nr=0;
@@ -138,9 +182,10 @@ G.forEach(function(g){
   out+='<div class="grp"><div class="grp-hd"><span class="gid">'+g.id+'</span><h2>'+g.name+'</h2><span class="cnt">'+cnt+'</span><span class="gd">'+g.gd+'</span></div><div class="row">';
   g.f.forEach(function(f){
     var url=P+'#frame&lang=pt&'+f.h;
-    out+='<div class="card'+(f.ref?' ref':'')+'"><div class="ct"><span class="code">'+f.c+'</span><span class="nm">'+f.n+'</span><span class="tg '+(f.ref?'ref">沿用 · 不出稿':'design">需出稿')+'</span></div>'+
+    var u=U[f.c]||[];
+    out+='<div class="card'+(f.ref?' ref':'')+(u.length?' upd':'')+'"><div class="ct"><span class="code">'+f.c+'</span><span class="nm">'+f.n+'</span>'+(u.length?'<span class="up">本轮更新</span>':'')+'<span class="tg '+(f.ref?'ref">沿用 · 不出稿':'design">需出稿')+'</span></div>'+
       '<div class="shot"><iframe loading="lazy" src="'+url+'" title="'+f.c+'"></iframe></div>'+
-      '<div class="ann"><dl><dt>触发</dt><dd>'+f.t+'</dd><dt>要点</dt><dd>'+f.k+'</dd></dl>'+(f.cp?'<div class="cp">中文对照：'+f.cp+'</div>':'')+
+      '<div class="ann">'+(u.length?'<div class="uc"><b>本轮需改：</b>'+u.map(function(i){return i+'. '+UT[i]}).join('；')+'</div>':'')+'<dl><dt>触发</dt><dd>'+f.t+'</dd><dt>要点</dt><dd>'+f.k+'</dd></dl>'+(f.cp?'<div class="cp">中文对照：'+f.cp+'</div>':'')+
       '<div class="prd">'+(f.p.indexOf('依据')===0?f.p:'依据：'+f.p)+'</div><div class="op"><a href="'+url.replace('&lang=pt','&lang=zh')+'" target="_blank">打开原型（中文）</a> · <a href="'+url+'" target="_blank">葡语</a></div></div></div>';
   });
   out+='</div></div>';
