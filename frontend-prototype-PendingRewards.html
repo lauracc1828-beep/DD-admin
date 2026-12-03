@@ -299,7 +299,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td rowspan="3">受限</td><td><code>LOGIN_IP</code></td><td>同一登录IP仅可申领1次</td><td>Cada IP de login pode resgatar apenas 1 vez</td></tr>
         <tr><td><code>REGISTER_IP</code></td><td>同一注册IP仅可申领1次</td><td>Cada IP de cadastro pode resgatar apenas 1 vez</td></tr>
         <tr><td><code>TERMINAL</code></td><td>请通过 {终端} 申领</td><td>Por favor, resgate usando o {terminais}</td></tr>
-        <tr><td>领取时</td><td><code>OTHER</code></td><td>领取失败，请稍后重试</td><td>Falha na coleta. Tente novamente mais tarde.</td></tr>
+        <tr><td>领取时</td><td><code>OTHER</code></td><td>领取失败，请稍后重试</td><td>Falha no resgate. Tente novamente mais tarde.</td></tr>
       </tbody>
     </table>
     <p class="d">占位符替换为后台配置值。{终端} 为该活动「申领终端」勾选的全部终端，按下表名称替换，沿用现有活动申领终端提示：中文用「、」连接；葡语用「,」连接、不加空格，「o」固定不变。</p>
@@ -378,18 +378,18 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <thead><tr><th style="width:24%">位置</th><th style="width:36%">中文</th><th>葡语</th></tr></thead>
       <tbody>
         <tr><td>顶部</td><td>待领取总金额</td><td>Total pendente</td></tr>
-        <tr><td>顶部</td><td>可直接领取</td><td>Coletável agora</td></tr>
-        <tr><td>顶部 · 无可领取有待解锁</td><td>暂无可直接领取，满足充值条件可解锁 R$ {金额}</td><td>Nada para coletar agora. Cumpra as condições de depósito e libere R$ {valor}</td></tr>
-        <tr><td>顶部 / 置灰按钮提示</td><td>暂无可直接领取的奖励</td><td>Nenhum bônus disponível para coletar agora</td></tr>
-        <tr><td>主按钮</td><td>一键领取</td><td>Coletar Tudo</td></tr>
+        <tr><td>顶部</td><td>可直接领取</td><td>Resgatável agora</td></tr>
+        <tr><td>顶部 · 无可领取有待解锁</td><td>暂无可直接领取，满足充值条件可解锁 R$ {金额}</td><td>Nada para resgatar agora. Cumpra as condições de depósito e libere R$ {valor}</td></tr>
+        <tr><td>顶部 / 置灰按钮提示</td><td>暂无可直接领取的奖励</td><td>Nenhum bônus disponível para resgatar agora</td></tr>
+        <tr><td>主按钮</td><td>一键领取</td><td>Resgatar Tudo</td></tr>
         <tr><td>主按钮 / 分组按钮</td><td>去充值</td><td>Depositar</td></tr>
         <tr><td>筛选</td><td>全部</td><td>Todos</td></tr>
-        <tr><td>筛选 · 分组</td><td>可领取</td><td>Coletável</td></tr>
+        <tr><td>筛选 · 分组</td><td>可领取</td><td>Resgatável</td></tr>
         <tr><td>筛选 · 分组</td><td>待解锁</td><td>A desbloquear</td></tr>
         <tr><td>筛选 · 分组</td><td>受限</td><td>Indisponível</td></tr>
         <tr><td>分组标题</td><td>{n} 笔</td><td>{n} bônus</td></tr>
         <tr><td>分组标题</td><td>共 R$ {金额}</td><td>Total R$ {valor}</td></tr>
-        <tr><td>待解锁说明行</td><td>待解锁金额 R$ {金额}，满足下方充值条件即可领取</td><td>Valor a desbloquear R$ {valor}: cumpra a condição de depósito abaixo para coletar</td></tr>
+        <tr><td>待解锁说明行</td><td>待解锁金额 R$ {金额}，满足下方充值条件即可领取</td><td>Valor a desbloquear R$ {valor}: cumpra a condição de depósito abaixo para resgatar</td></tr>
         <tr><td>待解锁卡片 · 金额条件进度</td><td>R$ {已充值} / R$ {目标}</td><td>R$ {depositado} / R$ {meta}</td></tr>
         <tr><td>待解锁卡片 · 次数条件进度</td><td>{已充值} / {目标} 次</td><td>{depositado} / {meta} depósitos</td></tr>
         <tr><td>空状态</td><td>暂无记录</td><td>Sem Registros</td></tr>
@@ -410,8 +410,8 @@ var I18N={
   tAct:['活动','Eventos'], tReb:['返利','Rebate'], tVip:['VIP','VIP'], tCode:['兑换码','código'], tRol:['转盘','Roleta'], tHis:['历史记录','Histórico'], tPend:['待领取','Pendente'],
   total:['奖励：','Bônus:'],
   cTime:['时间','Tempo'], cName:['活动名称','Nome do Evento'], cBonus:['奖励','Bônus'], cSrc:['来源','Fonte'],
-  fAll:['全部','Todos'], fOk:['可领取','Coletável'], fLock:['待解锁','A desbloquear'], fNo:['受限','Indisponível'],
-  go:['去充值','Depositar'], nItems:['{n} 笔','{n} bônus'], gTotal:['共','Total'], emptyD:['活动、VIP、返水的待领取奖励会显示在这里','Os bônus pendentes de eventos, VIP e rebate aparecem aqui'], emptyB:['去看看活动','Ver eventos'], noOk:['暂无可直接领取的奖励','Nenhum bônus disponível para coletar agora'], noOkLock:['暂无可直接领取，满足充值条件可解锁 {v}','Nada para coletar agora. Cumpra as condições de depósito e libere {v}'], noOkTip:['暂无可直接领取的奖励，满足充值条件后即可领取','Nenhum bônus disponível agora. Cumpra as condições de depósito para coletar.'], sumTitle:['待领取总金额','Total pendente'], sumOk:['可直接领取','Coletável agora'], lockChip:['{n} 笔待解锁 (R$ {v})','{n} a desbloquear (R$ {v})'], claimAll:['一键领取','Coletar Tudo'], empty:['暂无记录','Sem Registros'],
+  fAll:['全部','Todos'], fOk:['可领取','Resgatável'], fLock:['待解锁','A desbloquear'], fNo:['受限','Indisponível'],
+  go:['去充值','Depositar'], nItems:['{n} 笔','{n} bônus'], gTotal:['共','Total'], emptyD:['活动、VIP、返水的待领取奖励会显示在这里','Os bônus pendentes de eventos, VIP e rebate aparecem aqui'], emptyB:['去看看活动','Ver eventos'], noOk:['暂无可直接领取的奖励','Nenhum bônus disponível para resgatar agora'], noOkLock:['暂无可直接领取，满足充值条件可解锁 {v}','Nada para resgatar agora. Cumpra as condições de depósito e libere {v}'], noOkTip:['暂无可直接领取的奖励，满足充值条件后即可领取','Nenhum bônus disponível agora. Cumpra as condições de depósito para resgatar.'], sumTitle:['待领取总金额','Total pendente'], sumOk:['可直接领取','Resgatável agora'], lockChip:['{n} 笔待解锁 (R$ {v})','{n} a desbloquear (R$ {v})'], claimAll:['一键领取','Resgatar Tudo'], empty:['暂无记录','Sem Registros'],
   win:['恭喜您获得 {v} 奖金','Parabéns por ganhar {v} em fichas de bônus'], confirm:['确认','Confirmar'],
   part:['有 {n} 项奖励暂不可领取，原因见列表','{n} bônus indisponíveis. Veja o motivo na lista.'],
   allFail:['奖励暂不可领取，原因见列表','Bônus indisponível. Veja o motivo na lista.'],
@@ -420,14 +420,14 @@ var I18N={
   FIRST_DEPOSIT:['需完成首次充值','Requer o primeiro depósito'],
   DEPOSIT_COUNT:['最近 {d} 天充值需达到 {c} 次','Requer {c} depósitos nos últimos {d} dias'],
   DEPOSIT_AMOUNT:['最近 {d} 天累计充值需达到 R$ {a}','Requer depósito total de R$ {a} nos últimos {d} dias'],
-  lockS:['待解锁金额 {v}，满足下方充值条件即可领取','Valor a desbloquear {v}: cumpra a condição de depósito abaixo para coletar'],
+  lockS:['待解锁金额 {v}，满足下方充值条件即可领取','Valor a desbloquear {v}: cumpra a condição de depósito abaixo para resgatar'],
   VIP_AUDIENCE:['只需充值一笔任意金额，即可领取','Basta fazer um depósito de qualquer valor para resgatar'],
   progAmt:['{p} / R$ {q}','{p} / R$ {q}'],
   progCnt:['{p} / {q} 次','{p} / {q} depósitos'],
   LOGIN_IP:['同一登录IP仅可申领1次','Cada IP de login pode resgatar apenas 1 vez'],
   REGISTER_IP:['同一注册IP仅可申领1次','Cada IP de cadastro pode resgatar apenas 1 vez'],
   TERMINAL:['请通过 {t} 申领','Por favor, resgate usando o {tp}'],
-  OTHER:['领取失败，请稍后重试','Falha na coleta. Tente novamente mais tarde.'],
+  OTHER:['领取失败，请稍后重试','Falha no resgate. Tente novamente mais tarde.'],
   nVipD:['VIP每日奖励','VIP Bônus Diário'], nVipU:['VIP升级奖励','VIP Recompensa de upgrade'], nReb:['返水','Rebate'],
   nDep:['充值活动','Bônus de Depósito'], nRes:['救援金','Resgate Diário'], nMys:['神秘彩金','Bônus Misterioso'],
   errT:['加载失败，点击重试','Falha ao carregar. Toque para tentar novamente.'],
