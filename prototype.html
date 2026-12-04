@@ -1326,9 +1326,6 @@ select.fs.ph{color:#bfbfbf}
     <!-- PAGE: 域名管理(新)（系统管理）· 马甲包管理二期：新增「封装马甲包域名池」页签 -->
     <div id="pg-domain" style="display:none">
       <style>
-        #pg-domain .dm-tabs{display:flex;gap:0;border-bottom:1px solid #e8e8e8;margin-bottom:14px;background:#fff;padding:0 12px;border-radius:6px 6px 0 0}
-        #pg-domain .dm-tab{padding:11px 18px;cursor:pointer;font-size:13px;color:#595959;border-bottom:2px solid transparent;margin-bottom:-1px}
-        #pg-domain .dm-tab.active{color:#0961BD;border-bottom-color:#0961BD;font-weight:500}
         #pg-domain .dm-op{color:#0961BD;cursor:pointer;margin-right:10px;font-size:12px}
         #pg-domain .dm-op.del{color:#ff4d4f}
         #pg-domain .dm-st-on{color:#52c41a}
@@ -1340,11 +1337,8 @@ select.fs.ph{color:#bfbfbf}
         #pg-domain .dm-tip-pop{display:none;position:absolute;right:0;top:26px;width:420px;background:rgba(0,0,0,.85);color:#fff;font-size:12px;line-height:1.8;padding:10px 12px;border-radius:4px;z-index:60;text-align:left}
         #pg-domain .dm-tip-wrap:hover .dm-tip-pop{display:block}
       </style>
-      <div class="dm-tabs">
-        <span class="dm-tab active" data-p="dm-list" onclick="dmTab('list')">域名管理</span>
-        <span class="dm-tab" data-p="dm-pool" onclick="dmTab('pool')">封装马甲包域名池</span>
-      </div>
-      <!-- 页签一：域名管理（照 UAT 域名管理(新) 完整结构） -->
+
+      <!-- 域名管理(新)：照 UAT 完整结构，层级不变；快捷页签选「马甲包」时工具栏出现「封装马甲包域名池」入口 -->
       <div id="dm-panel-list">
         <style>
           #pg-domain .dm-quick{display:flex;flex-wrap:wrap;margin-bottom:14px}
@@ -1397,6 +1391,7 @@ select.fs.ph{color:#bfbfbf}
           </div>
         </div>
         <div class="dm-tools">
+          <button class="btn btn-blue" id="dm-pool-entry" style="display:none" onclick="dmOpenPool()">封装马甲包域名池</button>
           <button class="btn btn-blue" onclick="toast('下载中...')">下载域名</button>
           <button class="btn btn-blue" onclick="openM('m-dm-guide')">操作说明</button>
           <button class="btn btn-blue" onclick="dmOpenAdd()">添加域名</button>
@@ -1411,8 +1406,12 @@ select.fs.ph{color:#bfbfbf}
         <div class="pagination"><div class="pg-info">共 <b id="dm-list-total">0</b> 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
         </div>
       </div>
-      <!-- 页签二：封装马甲包域名池（新增） -->
-      <div id="dm-panel-pool" style="display:none">
+      <!-- 封装马甲包域名池（新增）：弹窗形式，入口在快捷页签「马甲包」下的工具栏 -->
+      <div class="overlay" id="m-dm-pool">
+      <div class="modal" style="width:980px;max-width:94vw">
+      <div class="mh"><span class="mt">封装马甲包域名池</span><span class="mc" onclick="closeM('m-dm-pool')">×</span></div>
+      <div class="mb" style="max-height:72vh;overflow-y:auto">
+      <div id="dm-panel-pool">
         <div class="filter-area">
           <div class="filter-row">
             <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select"><option>巴西</option></select></div>
@@ -1436,6 +1435,9 @@ select.fs.ph{color:#bfbfbf}
         </div>
         <div class="pagination"><div class="pg-info">共 <b id="dm-pool-total">0</b> 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
         </div>
+      </div>
+      </div>
+      </div>
       </div>
     </div>
 
@@ -5942,7 +5944,7 @@ function mafiaConfirmBuild(){
   if(!mafiaBuildRow){return;}
   const row=mafiaBuildRow;mafiaBuildRow=null;
   if(!mafiaPoolReady(row.children[1].textContent.trim())){
-    toast('封装马甲包域名池暂无已加入的域名，请先前往 系统管理-域名管理(新) 加入后再打包',true);return;
+    toast('封装马甲包域名池暂无已加入的域名，请先前往 系统管理-域名管理(新)-马甲包-封装马甲包域名池 加入后再打包',true);return;
   }
   const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.className='';progCell.style.color='#fa8c16';progCell.style.fontWeight='500';progCell.textContent='打包中';
@@ -6223,15 +6225,15 @@ var dmData=[
 ];
 var dmEditId=null, dmConfirmFn=null;
 function dmNow(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());}
-function dmTab(k){
-  document.querySelectorAll('#pg-domain .dm-tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-p')==='dm-'+k);});
-  document.getElementById('dm-panel-list').style.display=k==='list'?'':'none';
-  document.getElementById('dm-panel-pool').style.display=k==='pool'?'':'none';
-  dmRenderAll();
+// 封装马甲包域名池入口：仅快捷页签「马甲包」下显示；打开时商户沿用列表当前商户
+function dmOpenPool(){
+  document.getElementById('dm-p-merchant').value=document.getElementById('dm-f-merchant').value;
+  dmRenderPool();openM('m-dm-pool');
 }
 function dmRenderAll(){dmRenderQuick();dmRenderList();dmRenderPool();}
 function dmRenderQuick(){
   document.getElementById('dm-quick').innerHTML=DM_QUICK.map(function(q){return '<span class="dm-qk'+(q.k===dmQuick?' on':'')+'" onclick="dmSetQuick(\''+q.k+'\')">'+q.t+'</span>';}).join('');
+  document.getElementById('dm-pool-entry').style.display=dmQuick==='C:马甲包域名'?'':'none';
 }
 function dmSetQuick(k){dmQuick=k;dmRenderQuick();dmRenderList();}
 function dmToggleFold(){
