@@ -1344,21 +1344,68 @@ select.fs.ph{color:#bfbfbf}
         <span class="dm-tab active" data-p="dm-list" onclick="dmTab('list')">域名管理</span>
         <span class="dm-tab" data-p="dm-pool" onclick="dmTab('pool')">封装马甲包域名池</span>
       </div>
-      <!-- 页签一：域名管理（现有列表，原型仅保留与本需求相关的字段） -->
+      <!-- 页签一：域名管理（照 UAT 域名管理(新) 完整结构） -->
       <div id="dm-panel-list">
+        <style>
+          #pg-domain .dm-quick{display:flex;flex-wrap:wrap;margin-bottom:14px}
+          #pg-domain .dm-qk{padding:5px 12px;border:1px solid #d9d9d9;margin-left:-1px;font-size:12px;color:#595959;cursor:pointer;background:#fff}
+          #pg-domain .dm-qk:first-child{margin-left:0;border-radius:3px 0 0 3px}
+          #pg-domain .dm-qk:last-child{border-radius:0 3px 3px 0}
+          #pg-domain .dm-qk.on{background:#1c6fe0;border-color:#1c6fe0;color:#fff;position:relative;z-index:1}
+          #pg-domain .dm-fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+          #pg-domain .dm-fgrid .filter-item{display:flex;align-items:center;margin:0}
+          #pg-domain .dm-fgrid .filter-label{width:78px;text-align:right;flex-shrink:0;padding-right:8px}
+          #pg-domain .dm-fgrid .f-select,#pg-domain .dm-fgrid .f-input{flex:1;width:auto;min-width:0}
+          #pg-domain .dm-fbtns{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px}
+          #pg-domain .dm-fold{color:#1c6fe0;font-size:13px;cursor:pointer}
+          #pg-domain .dm-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:12px}
+          #pg-domain .dm-tools .ic{font-size:16px;color:#595959;cursor:pointer;margin-left:6px}
+          #pg-domain .dm-lt-scroll{overflow-x:auto}
+          #pg-domain #dm-list-table{min-width:1700px;font-size:12px;border-collapse:collapse}
+          #pg-domain #dm-list-table th,#pg-domain #dm-list-table td{text-align:center;padding:10px 6px;white-space:normal;word-break:break-all;line-height:1.5}
+          #pg-domain #dm-list-table .dm-fix{position:sticky;right:0;background:#fff;box-shadow:-4px 0 6px rgba(0,0,0,.06);z-index:2;white-space:nowrap;min-width:170px}
+          #pg-domain #dm-list-table th.dm-fix{background:#fafafa}
+          #pg-domain .dm-b{height:24px;padding:0 8px;border:none;border-radius:3px;color:#fff;font-size:12px;cursor:pointer;margin:0 2px}
+          #pg-domain .dm-b-blue{background:#1c6fe0}
+          #pg-domain .dm-b-green{background:#52c41a}
+          #pg-domain .dm-b-red{background:#ff4d4f}
+          #pg-domain .dm-cp{color:#1c6fe0;cursor:pointer;font-size:12px}
+          #pg-domain .dm-link{color:#1c6fe0;cursor:pointer}
+          #pg-domain .dm-tg{display:inline-block;padding:0 6px;border-radius:3px;font-size:11px;line-height:18px;border:1px solid}
+          #pg-domain .dm-tg-ok{color:#52c41a;background:#f6ffed;border-color:#b7eb8f}
+          #pg-domain .dm-tg-ing{color:#fa8c16;background:#fff7e6;border-color:#ffd591}
+          #pg-domain .dm-tg-bad{color:#ff4d4f;background:#fff1f0;border-color:#ffa39e}
+        </style>
         <div class="filter-area">
-          <div class="filter-row">
-            <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select"><option>巴西</option></select></div>
-            <div class="filter-item"><span class="filter-label">商户：</span><select class="f-select" id="dm-f-merchant" onchange="dmRenderList()"><option>762</option><option>888</option></select></div>
-            <div class="filter-item"><span class="filter-label">域名分类：</span><select class="f-select" id="dm-f-cls" onchange="dmRenderList()"><option value="">全部</option><option>普通域名</option><option>马甲包域名</option></select></div>
-            <button class="btn btn-blue" onclick="dmRenderList()">查询</button>
+          <div class="dm-quick" id="dm-quick"></div>
+          <div class="dm-fgrid">
+            <div class="filter-item"><span class="filter-label">地区</span><select class="f-select"><option>巴西</option></select></div>
+            <div class="filter-item"><span class="filter-label">商户</span><select class="f-select" id="dm-f-merchant" onchange="dmRenderList()"><option>762</option><option>888</option></select></div>
+            <div class="filter-item"><span class="filter-label">域名</span><input class="f-input" id="dm-f-kw" placeholder="模糊搜索"></div>
+            <div class="filter-item"><span class="filter-label">域名分类</span><select class="f-select" id="dm-f-cls"><option value="">全部</option><option>普通域名</option><option>马甲包域名</option></select></div>
+          </div>
+          <div class="dm-fgrid" id="dm-f-row2" style="margin-top:10px">
+            <div class="filter-item"><span class="filter-label">域名类型</span><select class="f-select" id="dm-f-type"><option value="">全部</option><option>主域名</option><option>推广域名</option><option>防封谷歌页域名</option><option>防封苹果页域名</option><option>防封主域名</option></select></div>
+            <div class="filter-item"><span class="filter-label">跳转域名</span><input class="f-input" id="dm-f-jump" placeholder="请输入"></div>
+            <div class="filter-item"><span class="filter-label">有效性</span><select class="f-select" id="dm-f-valid"><option value="">全部</option><option>检测中</option><option>有效</option><option>失效</option></select></div>
+            <div class="filter-item"><span class="filter-label">访问有效性</span><select class="f-select" id="dm-f-access"><option value="">全部</option><option>正常</option><option>异常</option><option>失效</option></select></div>
+          </div>
+          <div class="dm-fbtns">
+            <button class="btn btn-white" onclick="dmResetFilter()">重 置</button>
+            <button class="btn btn-blue" onclick="dmRenderList()">查 询</button>
+            <span class="dm-fold" id="dm-fold" onclick="dmToggleFold()">收起 ∧</span>
           </div>
         </div>
-        <div class="action-bar" style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px">
+        <div class="dm-tools">
+          <button class="btn btn-blue" onclick="toast('下载中...')">下载域名</button>
+          <button class="btn btn-blue" onclick="openM('m-dm-guide')">操作说明</button>
           <button class="btn btn-blue" onclick="dmOpenAdd()">添加域名</button>
+          <button class="btn btn-blue" onclick="toast('已提交有效性验证')">验证有效性</button>
+          <button class="btn btn-blue" onclick="toast('SEO默认配置（原型不展开）')">SEO默认配置</button>
+          <span class="ic" title="刷新" onclick="dmRenderList();toast('已刷新')">⟳</span><span class="ic" title="密度">⇕</span><span class="ic" title="列设置">⚙</span>
         </div>
-        <div class="table-wrap"><div class="table-scroll">
-          <table><thead><tr><th>序号</th><th>地区</th><th>商户</th><th>域名</th><th>域名分类</th><th>域名类型</th><th>最后操作时间</th><th>操作</th></tr></thead>
+        <div class="table-wrap"><div class="dm-lt-scroll">
+          <table id="dm-list-table"><thead><tr><th>序号</th><th>地区</th><th>商户</th><th>域名分类</th><th>域名类型</th><th>域名</th><th>跳转域名</th><th>落地指向</th><th>节点名称</th><th>解析值</th><th>有效性</th><th>访问有效性</th><th>最后操作时间</th><th>最后操作人</th><th class="dm-fix">操作</th></tr></thead>
           <tbody id="dm-list-tbody"></tbody></table>
         </div>
         <div class="pagination"><div class="pg-info">共 <b id="dm-list-total">0</b> 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
@@ -4155,21 +4202,89 @@ select.fs.ph{color:#bfbfbf}
   </div>
 </div>
 
-<!-- 域名管理(新)：添加 / 编辑域名 -->
+<!-- 域名管理(新)：添加域名（照 UAT，字段随域名类型切换） -->
 <div class="overlay" id="m-dm-add">
-  <div class="modal" style="width:520px">
-    <div class="mh"><span class="mt" id="dm-add-title">添加域名</span><span class="mc" onclick="closeM('m-dm-add')">×</span></div>
-    <div class="mb">
+  <div class="modal" style="width:560px">
+    <div class="mh"><span class="mt">添加域名</span><span class="mc" onclick="closeM('m-dm-add')">×</span></div>
+    <div class="mb" style="max-height:66vh;overflow-y:auto">
+      <style>
+        #m-dm-add .fl,#m-dm-detail .fl{width:118px}
+        .dm-info{display:flex;justify-content:space-between;align-items:center;background:#fff1f0;border:1px solid #ffccc7;border-radius:3px;padding:8px 12px;font-size:12px;color:#262626;margin:0 0 16px 0}
+        .dm-info a{color:#1c6fe0;cursor:pointer}
+        .dm-ro{display:flex;align-items:center;min-height:32px;padding:0 11px;background:#f5f5f5;border:1px solid #d9d9d9;border-radius:4px;color:#8c8c8c;font-size:13px;word-break:break-all}
+      </style>
       <div class="fi"><span class="fl req">地区：</span><div class="fc"><select class="fs" id="dm-a-region"><option>巴西</option></select></div></div>
       <div class="fi"><span class="fl req">商户：</span><div class="fc"><select class="fs" id="dm-a-merchant"><option>762</option><option>888</option></select></div></div>
       <div class="fi"><span class="fl req">域名分类：</span><div class="fc"><div class="radio-g">
-        <label class="radio-item"><input type="radio" name="dm-a-cls" value="普通域名" checked onchange="dmClsChange()"> 普通域名</label>
+        <label class="radio-item"><input type="radio" name="dm-a-cls" value="普通域名" onchange="dmClsChange()"> 普通域名</label>
         <label class="radio-item"><input type="radio" name="dm-a-cls" value="马甲包域名" onchange="dmClsChange()"> 马甲包域名</label>
       </div></div></div>
-      <div class="fi"><span class="fl req">域名类型：</span><div class="fc"><select class="fs" id="dm-a-type"></select></div></div>
-      <div class="fi" style="align-items:flex-start"><span class="fl req">域名：</span><div class="fc"><textarea class="fin" id="dm-a-domain" style="height:80px;padding:8px 12px;font-family:inherit" placeholder="至少添加一行域名，支持批量添加，最多20个，多个域名用英文逗号分割。例如：abc.com,abc.net,abc.xyz"></textarea></div></div>
+      <div class="fi"><span class="fl req">域名类型：</span><div class="fc"><select class="fs" id="dm-a-type" onchange="dmTypeChange()"><option value="">请选择域名类型</option></select></div></div>
+      <div class="fi" id="dm-a-landtype-row"><span class="fl req">落地指向类型：</span><div class="fc"><div class="radio-g">
+        <label class="radio-item"><input type="radio" name="dm-a-landtype" value="H5首页" checked> H5首页</label>
+        <label class="radio-item"><input type="radio" name="dm-a-landtype" value="落地页首页"> 落地页首页</label>
+      </div></div></div>
+      <div class="dm-info" id="dm-a-info"><span id="dm-a-info-txt"></span><a onclick="dmCopy()">复制</a></div>
+      <div class="fi" id="dm-a-node-row"><span class="fl req">节点名称：</span><div class="fc"><select class="fs"><option>Cloudflare</option></select></div></div>
+      <div class="fi" style="align-items:flex-start"><span class="fl req">域名：</span><div class="fc"><textarea class="fin" id="dm-a-domain" style="height:76px;padding:8px 12px;font-family:inherit" placeholder="至少添加一行域名，支持批量添加，最多20个，多个域名用英文逗号分割。例如：abc.com,abc.net,abc.xyz"></textarea></div></div>
+      <div id="dm-a-promo">
+        <div class="fi"><span class="fl req">跳转域名(来源)：</span><div class="fc"><div class="radio-g">
+          <label class="radio-item"><input type="radio" name="dm-a-jsrc" checked> 主域名</label>
+          <label class="radio-item"><input type="radio" name="dm-a-jsrc"> 防封下载页</label>
+          <label class="radio-item"><input type="radio" name="dm-a-jsrc"> 其他</label>
+          <label class="radio-item"><input type="radio" name="dm-a-jsrc"> 防封主域名</label>
+        </div></div></div>
+        <div class="dm-info"><span>推广域名: tz-762-98uk93.demo-cname.com</span><a onclick="dmCopy()">复制</a></div>
+        <div class="fi"><span class="fl req">跳转域名(目标)：</span><div class="fc"><select class="fs" id="dm-a-jump"><option value="">请选择跳转域名（可多选）</option><option>h501.demo.cc</option><option>app01.demo.cc</option></select></div></div>
+        <div class="fi"><span class="fl req">落地指向：</span><div class="fc"><div class="radio-g">
+          <label class="radio-item"><input type="radio" name="dm-a-landing" value="仿谷歌页" checked> 仿谷歌页</label>
+          <label class="radio-item"><input type="radio" name="dm-a-landing" value="官网首页"> 官网首页</label>
+          <label class="radio-item"><input type="radio" name="dm-a-landing" value="官网注册页"> 官网注册页</label>
+        </div></div></div>
+      </div>
+      <div id="dm-a-anti">
+        <div class="fi" id="dm-a-tpl-row"><span class="fl req">仿谷歌模板：</span><div class="fc"><select class="fs"><option value="">请选择仿谷歌模板</option><option>模板一</option></select></div></div>
+        <div class="fi"><span class="fl req">落地主域名：</span><div class="fc"><select class="fs"><option value="">请选择落地主域名</option><option>h501.demo.cc</option></select></div></div>
+      </div>
     </div>
-    <div class="mf"><button class="btn btn-white" onclick="closeM('m-dm-add')">取消</button><button class="btn btn-blue" onclick="dmSaveAdd()">确定</button></div>
+    <div class="mf"><button class="btn btn-white" onclick="closeM('m-dm-add')">取 消</button><button class="btn btn-blue" onclick="dmSaveAdd()">确 定</button></div>
+  </div>
+</div>
+<!-- 域名管理(新)：域名详情（照 UAT；主域名仅支持查看） -->
+<div class="overlay" id="m-dm-detail">
+  <div class="modal" style="width:560px">
+    <div class="mh"><span class="mt">域名详情</span><span class="mc" onclick="closeM('m-dm-detail')">×</span></div>
+    <div class="mb" id="dm-detail-body" style="max-height:66vh;overflow-y:auto"></div>
+    <div class="mf"><button class="btn btn-white" onclick="closeM('m-dm-detail')">取 消</button><button class="btn btn-blue" id="dm-detail-save" onclick="dmSaveDetail()">保 存</button></div>
+  </div>
+</div>
+<!-- 域名管理(新)：操作说明（照 UAT：DNS记录解析指南） -->
+<div class="overlay" id="m-dm-guide">
+  <div class="modal" style="width:620px">
+    <div class="mh"><span class="mt">操作说明</span><span class="mc" onclick="closeM('m-dm-guide')">×</span></div>
+    <div class="mb" style="max-height:66vh;overflow-y:auto;font-size:13px;line-height:1.8;color:#262626">
+      <style>#m-dm-guide table{width:100%;border-collapse:collapse;margin:6px 0}#m-dm-guide th,#m-dm-guide td{border-bottom:1px solid #f0f0f0;padding:6px 8px;text-align:left;font-size:12px}#m-dm-guide th{background:#fafafa}#m-dm-guide .v{color:#1c6fe0;font-family:monospace}#m-dm-guide .tg{color:#1c6fe0;background:#e6f4ff;padding:0 6px;border-radius:3px}#m-dm-guide .nt{color:#8c8c8c;font-size:12px}</style>
+      <div style="font-size:16px;font-weight:600;margin-bottom:6px">DNS记录解析指南</div>
+      <div>目前我司支持的网站托管节点是 <span class="tg">Cloudflare</span> 。您需要根据不同的域名类型，选择解析DNS记录到不同的值。</div>
+      <div style="font-weight:600;margin-top:10px">域名类型</div><div style="padding-left:12px">主域名<br>推广域名</div>
+      <div style="font-weight:600;margin-top:10px">1. 如果域名类型是 <span class="tg">主域名</span></div>
+      <div>主机记录的解析方式如下表所示：</div>
+      <table><tr><th>记录类型</th><th>记录名</th><th>记录值</th></tr><tr><td>CNAME</td><td>@</td><td class="v">zhu-762.demo-cname.com</td></tr><tr><td>CNAME</td><td>www</td><td class="v">zhu-762.demo-cname.com</td></tr></table>
+      <div class="nt">假设您的主机记录名是www。如果不是，请改成您自己的主机记录名。</div>
+      <div style="font-weight:600;margin-top:10px">2. 如果域名类型是 <span class="tg">推广域名</span></div>
+      <div>主机记录的解析方式如下表所示：</div>
+      <table><tr><th>记录类型</th><th>记录名</th><th>记录值</th></tr><tr><td>CNAME</td><td>@</td><td class="v">tiaozhuan-762.demo-cname.com</td></tr><tr><td>CNAME</td><td>www</td><td class="v">tiaozhuan-762.demo-cname.com</td></tr></table>
+      <div class="nt">假设您的主机记录名是www。如果不是，请改成您自己的主机记录名。</div>
+      <div style="font-weight:600;margin-top:10px">3. 如果域名类型是 <span class="tg">防封谷歌页域名</span> 或 <span class="tg">防封苹果页域名</span></div>
+      <div>主机记录的解析方式如下表所示：</div>
+      <table><tr><th>记录类型</th><th>记录名</th><th>记录值</th></tr><tr><td>CNAME</td><td>@</td><td class="v">zhu-762.demo-cname.com</td></tr><tr><td>CNAME</td><td>www</td><td class="v">zhu-762.demo-cname.com</td></tr></table>
+      <div class="nt">假设您的主机记录名是www。如果不是，请改成您自己的主机记录名。</div>
+      <div style="font-weight:600;margin-top:10px">注意</div>
+      <div style="font-weight:600">Name (主机记录) 字段说明</div>
+      <div>Name 即主机记录，就是域名前缀，常见用法有：<br>www ：解析后的域名为 www.yourdomain.com<br>@ ：直接解析主域名 yourdomain.com<br>二级域名：如 abc.yourdomain.com，则 Name 字段填写 abc<br>多级域名：如 ab.cd.ef.yourdomain.com，则 Name 字段填写 ab.cd.ef</div>
+      <div style="font-weight:600;margin-top:6px">域名解析生效时间</div>
+      <div>基于您的DNS服务提供商，DNS记录生效时间可能需要等待几分钟到数小时不等。</div>
+    </div>
   </div>
 </div>
 <!-- 域名管理(新)：封装马甲包域名池 批量操作（对标熊猫：单选 加入/撤销 + 确定） -->
@@ -6089,15 +6204,22 @@ function saveMafiaAdd(){
 
 // ─── 域名管理(新)：域名列表 + 封装马甲包域名池（马甲包管理二期）───
 // 马甲包域名：域名类型仅「主域名」；新添加默认「未加入」域名池；删除域名同步移出域名池。
-var DM_TYPES=['主域名','推广域名','防封谷歌页域名','防封苹果页域名','防封主域名'];
-var dmSeq=6;
+// 页面结构照 UAT 域名管理(新)：快捷页签 + 8 个筛选项 + 工具栏 + 15 列（操作列右侧固定：详情/刷新/删除）
+var DM_TYPES=['主域名','推广域名','防封谷歌页域名','防封苹果页域名'];
+var DM_QUICK=[{k:'',t:'全部'},{k:'L:仿谷歌页',t:'仿谷歌页'},{k:'L:官网首页',t:'官网首页'},{k:'L:官网注册页',t:'官网注册页'},{k:'T:主域名',t:'主域名'},{k:'C:马甲包域名',t:'马甲包'},{k:'T:推广域名',t:'推广域名'},{k:'T:防封谷歌页域名',t:'防封谷歌页域名'},{k:'T:防封苹果页域名',t:'防封苹果页域名'},{k:'T:防封主域名',t:'防封主域名'}];
+var dmQuick='', dmSeq=10;
+function dmRow(o){return Object.assign({region:'巴西',merchant:'762',cls:'普通域名',jump:'-',landing:'-',landType:'',node:'cloudflare',valid:'有效',access:'正常',op:'admin001',joined:false},o);}
 var dmData=[
-  {id:1,region:'巴西',merchant:'762',domain:'https://mjb1-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-20 10:21:05',joined:true},
-  {id:2,region:'巴西',merchant:'762',domain:'https://mjb2-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-20 10:21:05',joined:true},
-  {id:3,region:'巴西',merchant:'762',domain:'https://mjb3-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-28 15:02:44',joined:false},
-  {id:4,region:'巴西',merchant:'762',domain:'https://h501.demo.cc',cls:'普通域名',type:'主域名',time:'2026-07-31 00:28:09',joined:false},
-  {id:5,region:'巴西',merchant:'762',domain:'https://h5.demo.cc',cls:'普通域名',type:'推广域名',time:'2026-07-31 00:35:21',joined:false},
-  {id:6,region:'巴西',merchant:'762',domain:'https://app-google.demo.cc',cls:'普通域名',type:'防封谷歌页域名',time:'2026-07-31 00:44:31',joined:false}
+  dmRow({id:1,domain:'https://mjb1-demo.cc',cls:'马甲包域名',type:'主域名',landType:'H5首页',cname:'h5-762-k3d9qa.demo-cname.com',time:'2026-11-20 10:21:05',joined:true}),
+  dmRow({id:2,domain:'https://mjb2-demo.cc',cls:'马甲包域名',type:'主域名',landType:'H5首页',cname:'h5-762-k3d9qa.demo-cname.com',time:'2026-11-20 10:21:05',joined:true}),
+  dmRow({id:3,domain:'https://mjb3-demo.cc',cls:'马甲包域名',type:'主域名',landType:'H5首页',cname:'h5-762-k3d9qa.demo-cname.com',time:'2026-11-28 15:02:44',valid:'检测中',access:'异常'}),
+  dmRow({id:4,domain:'https://app-fang.demo.cc',type:'推广域名',jump:'app-google.demo.cc',landing:'仿谷歌页',cname:'tz-762-ndkcog.demo-cname.com',time:'2026-10-13 05:45:00'}),
+  dmRow({id:5,domain:'https://app-google1.demo.cc',type:'防封谷歌页域名',cname:'762-74jk1u.app-demo-cname.com',time:'2026-10-01 10:40:27',access:'失效'}),
+  dmRow({id:6,domain:'https://app-ios1.demo.cc',type:'防封苹果页域名',cname:'762-zr2mv2.app-demo-cname.com',time:'2026-10-01 07:17:17',access:'失效'}),
+  dmRow({id:7,domain:'https://h5-register.demo.cc',type:'推广域名',jump:'h501.demo.cc',landing:'官网注册页',cname:'tz-762-2w91m7.demo-cname.com',time:'2026-07-31 00:38:19'}),
+  dmRow({id:8,domain:'https://h5.demo.cc',type:'推广域名',jump:'h501.demo.cc',landing:'官网首页',cname:'tz-762-fky56o.demo-cname.com',time:'2026-07-31 00:35:21'}),
+  dmRow({id:9,domain:'https://app01.demo.cc',type:'主域名',landType:'落地页首页',cname:'landing-762-ehorhx.app-demo-cname.com',time:'2026-07-31 00:30:29'}),
+  dmRow({id:10,domain:'https://h501.demo.cc',type:'主域名',landType:'H5首页',cname:'h5-762-mzs11s.demo-cname.com',time:'2026-07-31 00:28:09'})
 ];
 var dmEditId=null, dmConfirmFn=null;
 function dmNow(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());}
@@ -6107,15 +6229,42 @@ function dmTab(k){
   document.getElementById('dm-panel-pool').style.display=k==='pool'?'':'none';
   dmRenderAll();
 }
-function dmRenderAll(){dmRenderList();dmRenderPool();}
+function dmRenderAll(){dmRenderQuick();dmRenderList();dmRenderPool();}
+function dmRenderQuick(){
+  document.getElementById('dm-quick').innerHTML=DM_QUICK.map(function(q){return '<span class="dm-qk'+(q.k===dmQuick?' on':'')+'" onclick="dmSetQuick(\''+q.k+'\')">'+q.t+'</span>';}).join('');
+}
+function dmSetQuick(k){dmQuick=k;dmRenderQuick();dmRenderList();}
+function dmToggleFold(){
+  var r=document.getElementById('dm-f-row2'),b=document.getElementById('dm-fold');
+  var hide=r.style.display!=='none';r.style.display=hide?'none':'';b.textContent=hide?'展开 ∨':'收起 ∧';
+}
+function dmResetFilter(){
+  ['dm-f-kw','dm-f-jump'].forEach(function(id){document.getElementById(id).value='';});
+  ['dm-f-cls','dm-f-type','dm-f-valid','dm-f-access'].forEach(function(id){document.getElementById(id).value='';});
+  dmQuick='';dmRenderAll();
+}
+function dmCopy(){toast('复制成功');}
+var DM_VALID_CLS={'有效':'dm-tg-ok','检测中':'dm-tg-ing','失效':'dm-tg-bad'};
+var DM_ACCESS_CLS={'正常':'dm-tg-ok','异常':'dm-tg-ing','失效':'dm-tg-bad'};
 function dmRenderList(){
-  var m=document.getElementById('dm-f-merchant').value, c=document.getElementById('dm-f-cls').value;
-  var rows=dmData.filter(function(d){return d.merchant===m&&(!c||d.cls===c);});
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var m=g('dm-f-merchant'),kw=g('dm-f-kw'),c=g('dm-f-cls'),t=g('dm-f-type'),j=g('dm-f-jump'),v=g('dm-f-valid'),a=g('dm-f-access');
+  var rows=dmData.filter(function(d){
+    if(d.merchant!==m) return false;
+    if(kw&&d.domain.indexOf(kw)<0) return false;
+    if(c&&d.cls!==c) return false; if(t&&d.type!==t) return false;
+    if(j&&d.jump.indexOf(j)<0) return false; if(v&&d.valid!==v) return false; if(a&&d.access!==a) return false;
+    if(dmQuick){var p=dmQuick.split(':');if(p[0]==='L'&&d.landing!==p[1])return false;if(p[0]==='T'&&d.type!==p[1])return false;if(p[0]==='C'&&d.cls!==p[1])return false;}
+    return true;
+  });
+  var cp='<span class="dm-cp" title="复制" onclick="dmCopy()">❐</span>';
   document.getElementById('dm-list-tbody').innerHTML=rows.map(function(d,i){
-    var cls=d.cls==='马甲包域名'?'<span class="dm-cls-mjb">马甲包域名</span>':'普通域名';
-    return '<tr><td>'+(i+1)+'</td><td>'+d.region+'</td><td>'+d.merchant+'</td><td>'+d.domain+'</td><td>'+cls+'</td><td>'+d.type+'</td><td>'+d.time.replace(' ','<br>')+'</td>'+
-      '<td><span class="dm-op" onclick="dmOpenEdit('+d.id+')">编辑</span><span class="dm-op del" onclick="dmAskDel('+d.id+')">删除</span></td></tr>';
-  }).join('')||'<tr><td colspan="8" style="text-align:center;color:#bbb">暂无数据</td></tr>';
+    var acc='<span class="dm-tg '+DM_ACCESS_CLS[d.access]+'">'+d.access+'</span> <span class="dm-link" onclick="toast(\'访问检测详情（原型不展开）\')">查看</span>';
+    return '<tr><td>'+(i+1)+'</td><td>'+d.region+'</td><td>'+d.merchant+'</td><td>'+d.cls+'</td><td>'+d.type+'</td><td>'+d.domain+' '+cp+'</td>'+
+      '<td>'+(d.jump==='-'?'-':d.jump+' '+cp)+'</td><td>'+d.landing+'</td><td>'+d.node+'</td><td>'+d.cname+' '+cp+'</td>'+
+      '<td><span class="dm-tg '+DM_VALID_CLS[d.valid]+'">'+d.valid+'</span></td><td>'+acc+'</td><td>'+d.time+'</td><td>'+d.op+'</td>'+
+      '<td class="dm-fix"><button class="dm-b dm-b-blue" onclick="dmOpenDetail('+d.id+')">详 情</button><button class="dm-b dm-b-green" onclick="toast(\'刷新成功\')">刷 新</button><button class="dm-b dm-b-red" onclick="dmAskDel('+d.id+')">删 除</button></td></tr>';
+  }).join('')||'<tr><td colspan="15" style="text-align:center;color:#bbb">暂无数据</td></tr>';
   document.getElementById('dm-list-total').textContent=rows.length;
 }
 function dmPoolRows(){
@@ -6160,50 +6309,73 @@ function dmAskDel(id){
   openM('m-dm-confirm');
 }
 function dmConfirmOk(){closeM('m-dm-confirm');if(dmConfirmFn){var f=dmConfirmFn;dmConfirmFn=null;f();}}
-// 域名分类=马甲包域名 → 域名类型仅「主域名」并自动选中；普通域名 → 全部类型
-function dmClsChange(keepType){
+// 添加域名：域名分类=马甲包域名 → 域名类型仅「主域名」并自动选中；普通域名 → 4 种类型。字段随域名类型切换（照 UAT）
+function dmClsChange(){
   var cls=document.querySelector('input[name="dm-a-cls"]:checked').value;
   var sel=document.getElementById('dm-a-type');
   if(cls==='马甲包域名'){sel.innerHTML='<option>主域名</option>';sel.value='主域名';}
-  else{sel.innerHTML='<option value="">请选择域名类型</option>'+DM_TYPES.map(function(t){return '<option>'+t+'</option>';}).join('');sel.value=keepType||'';}
+  else{sel.innerHTML='<option value="">请选择域名类型</option>'+DM_TYPES.map(function(t){return '<option>'+t+'</option>';}).join('');sel.value='';}
+  dmTypeChange();
+}
+function dmTypeChange(){
+  var t=document.getElementById('dm-a-type').value;
+  var show=function(id,on){document.getElementById(id).style.display=on?'':'none';};
+  show('dm-a-landtype-row',t==='主域名');
+  show('dm-a-info',t==='主域名'||t==='防封谷歌页域名'||t==='防封苹果页域名');
+  show('dm-a-node-row',!!t);
+  show('dm-a-promo',t==='推广域名');
+  show('dm-a-anti',t==='防封谷歌页域名'||t==='防封苹果页域名');
+  show('dm-a-tpl-row',t==='防封谷歌页域名');
+  var info={'主域名':'主域名: -','防封谷歌页域名':'防封谷歌页域名: 762-vpvwm5.app-demo-cname.com','防封苹果页域名':'防封苹果页域名: 762-q8n2xd.app-demo-cname.com'}[t]||'';
+  document.getElementById('dm-a-info-txt').textContent=info;
 }
 function dmOpenAdd(){
   dmEditId=null;
-  document.getElementById('dm-add-title').textContent='添加域名';
   document.getElementById('dm-a-merchant').value=document.getElementById('dm-f-merchant').value;
-  document.querySelector('input[name="dm-a-cls"][value="普通域名"]').checked=true;
-  dmClsChange();
-  var ta=document.getElementById('dm-a-domain');ta.value='';ta.disabled=false;
-  openM('m-dm-add');
-}
-function dmOpenEdit(id){
-  var d=dmData.find(function(x){return x.id===id;}); if(!d) return;
-  dmEditId=id;
-  document.getElementById('dm-add-title').textContent='编辑域名';
-  document.getElementById('dm-a-merchant').value=d.merchant;
-  document.querySelector('input[name="dm-a-cls"][value="'+d.cls+'"]').checked=true;
-  dmClsChange(d.type);
-  var ta=document.getElementById('dm-a-domain');ta.value=d.domain.replace(/^https?:\/\//,'');ta.disabled=true;
+  document.querySelectorAll('input[name="dm-a-cls"]').forEach(function(r){r.checked=false;});
+  document.getElementById('dm-a-type').innerHTML='<option value="">请选择域名类型</option>';
+  document.getElementById('dm-a-domain').value='';
+  dmTypeChange();
   openM('m-dm-add');
 }
 function dmSaveAdd(){
-  var cls=document.querySelector('input[name="dm-a-cls"]:checked').value;
-  var type=document.getElementById('dm-a-type').value;
-  var merchant=document.getElementById('dm-a-merchant').value;
+  var clsEl=document.querySelector('input[name="dm-a-cls"]:checked');
+  if(!clsEl){toast('请选择域名分类',true);return;}
+  var cls=clsEl.value, type=document.getElementById('dm-a-type').value, merchant=document.getElementById('dm-a-merchant').value;
   if(!type){toast('请选择域名类型',true);return;}
-  if(dmEditId!==null){
-    var d=dmData.find(function(x){return x.id===dmEditId;});
-    var wasMjb=d.cls==='马甲包域名';
-    d.cls=cls;d.type=type;d.merchant=merchant;d.time=dmNow();
-    if(cls!=='马甲包域名'){d.joined=false;} else if(!wasMjb){d.joined=false;}
-    closeM('m-dm-add');dmRenderAll();toast('保存成功');return;
-  }
   var list=document.getElementById('dm-a-domain').value.split(/[,\n]/).map(function(s){return s.trim();}).filter(Boolean);
   if(!list.length){toast('请输入域名',true);return;}
   if(list.length>20){toast('最多添加20个域名',true);return;}
-  var t=dmNow();
-  list.forEach(function(x){dmData.unshift({id:++dmSeq,region:'巴西',merchant:merchant,domain:'https://'+x.replace(/^https?:\/\//,''),cls:cls,type:type,time:t,joined:false});});
+  var t=dmNow(), extra={};
+  if(type==='主域名'){var lt=document.querySelector('input[name="dm-a-landtype"]:checked');extra.landType=lt?lt.value:'H5首页';extra.cname='h5-762-'+Math.random().toString(36).slice(2,8)+'.demo-cname.com';}
+  else if(type==='推广域名'){var ld=document.querySelector('input[name="dm-a-landing"]:checked');extra.landing=ld?ld.value:'仿谷歌页';extra.jump=document.getElementById('dm-a-jump').value||'-';extra.cname='tz-762-98uk93.demo-cname.com';}
+  else{extra.cname='762-'+Math.random().toString(36).slice(2,8)+'.app-demo-cname.com';}
+  list.forEach(function(x){dmData.unshift(dmRow(Object.assign({id:++dmSeq,merchant:merchant,domain:'https://'+x.replace(/^https?:\/\//,''),cls:cls,type:type,time:t,valid:'检测中',access:'正常'},extra)));});
   closeM('m-dm-add');dmRenderAll();toast('添加成功');
+}
+// 域名详情：主域名（含马甲包域名）仅支持查看，保存置灰；解析值读取自后端不可修改
+function dmOpenDetail(id){
+  var d=dmData.find(function(x){return x.id===id;}); if(!d) return;
+  dmEditId=id;
+  var ro=d.type==='主域名';
+  var dis=function(v){return '<div class="dm-ro">'+v+'</div>';};
+  var row=function(l,v){return '<div class="fi"><span class="fl">'+l+'：</span><div class="fc">'+v+'</div></div>';};
+  var h=(ro?'<div style="text-align:center;color:#fa8c16;font-size:12px;margin-bottom:12px">主域名仅支持查看</div>':'');
+  h+=row('地区',dis(d.region))+row('商户',dis(d.merchant));
+  h+=row('域名分类','<div class="radio-g"><label class="radio-item"><input type="radio" disabled '+(d.cls==='普通域名'?'checked':'')+'> 普通域名</label><label class="radio-item"><input type="radio" disabled '+(d.cls==='马甲包域名'?'checked':'')+'> 马甲包域名</label></div>');
+  h+=row('域名类型',dis(d.type));
+  if(d.type==='主域名') h+=row('落地指向类型','<span style="line-height:32px">'+(d.landType||'H5首页')+'</span>');
+  if(d.type==='推广域名') h+=row('跳转域名(目标)',dis(d.jump))+row('落地指向',dis(d.landing));
+  h+=row('节点名称',dis('Cloudflare'));
+  h+='<div class="fi" style="align-items:flex-start"><span class="fl">域名：</span><div class="fc"><div class="dm-ro" style="height:72px;align-items:flex-start;padding-top:6px">'+d.domain.replace(/^https?:\/\//,'')+'</div></div></div>';
+  h+=row('解析值','<div style="display:flex;gap:8px"><div class="dm-ro" style="flex:1">'+d.cname+'</div><button class="btn btn-white" onclick="dmCopy()">复 制</button></div><div style="font-size:12px;color:#8c8c8c;margin-top:4px">解析值读取自后端，不可修改。</div>');
+  document.getElementById('dm-detail-body').innerHTML=h;
+  var sv=document.getElementById('dm-detail-save'); sv.disabled=ro; sv.style.opacity=ro?.45:1; sv.style.cursor=ro?'not-allowed':'pointer';
+  openM('m-dm-detail');
+}
+function dmSaveDetail(){
+  var d=dmData.find(function(x){return x.id===dmEditId;}); if(!d||d.type==='主域名') return;
+  d.time=dmNow();closeM('m-dm-detail');dmRenderAll();toast('保存成功');
 }
 
 // ─── 账号管理：软删除 + 二次确认 + 本人保护 ───
