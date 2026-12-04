@@ -81,10 +81,10 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <p>因推广渠道管理侧（安装类型包含 APK 时的「选择马甲包」）当前急需可供选择的成品 APK 包，功能按两期上线：</p>
 <ul>
   <li><b>一期（本次）：</b>搭建菜单与表单框架，仅上线<b>「上传」</b>功能——本地上传成品 APK 包，上传后进入列表，供推广渠道管理「选择马甲包」调用。</li>
-  <li><b>二期（后续）：</b>完整打包功能（「新增」入口），不在本文档范围内。</li>
+  <li><b>二期：</b>完整打包功能（「新增」入口），见第九节起。</li>
 </ul>
 <div class="info">目标：让运营能把现成的 APK 成品包录入系统，即刻成为推广渠道管理的可选马甲包。</div>
-<div class="note">版本说明：本文档 v1.x 仅覆盖一期（本地上传）；<b>v2.0 起补充二期（自动打包/「新增」）需求</b>，详见第九节起。一期内容保留作为历史记录，未随二期变更。</div>
+<div class="note">版本说明：本文档 v1.x 仅覆盖一期（本地上传）；<b>v2.0 起补充二期（自动打包/「新增」）需求</b>，详见第九节起。一期内容除 v2.4 标注的调整（3.1、3.2）外保持不变。</div>
 <div class="info"><b>v2.4 变更：</b>① 取消「推广渠道」字段：列表筛选项、列表列、「上传马甲包」弹窗、「新增 / 编辑」弹窗均不再设置该字段（3.1、3.2、第十一节）；② 列表页新增红色提示文案（3.1）；③ 打包进度由后台自动推进，「↻ 刷新」用于拉取最新状态，并按状态列清各状态下的信息、操作与提示（第十三节）；④ APK包名称生成规则调整（第十一节）；⑤ 新增「封装马甲包域名池」作为马甲包的访问域名来源，打包前校验域名池（13.5、第十七节）。</div>
 </div>
 
@@ -108,14 +108,14 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <!-- 三 -->
 <div class="section-card" id="s3">
-<h2>三、功能设计</h2>
+<h2>三、一期·功能设计</h2>
 
 <h3>3.1 菜单与入口</h3>
 <p>新建菜单：<b>系统管理 → 马甲包管理</b>。进入为列表页，含筛选区（地区 / 商户 / 打包进度 / 包类型 / 后台显示名称 / 最后操作人 / 创建时间）与数据列表。</p>
 <p><b>列表页提示：</b>操作按钮行（与右侧「操作说明 / 新增 / 上传」同一行）<b>左侧</b>常驻显示一行<b>红色文字</b>：</p>
 <div class="note" style="color:#cf1322">编辑马甲包并重新打包后，已使用该马甲包的推广渠道需重新保存方可生效；如需删除马甲包，请及时将使用该马甲包的推广渠道批量更换为其他马甲包。</div>
 <div class="info"><b>不设「推广渠道」字段：</b>马甲包不区分推广渠道，列表筛选区、列表列、「上传马甲包」弹窗、「新增 / 编辑」弹窗均不含「推广渠道」。推广渠道与马甲包的对应关系只在「推广渠道管理」的「选择马甲包」中建立。</div>
-<p>列表页右上操作区含<b>「上传」</b>按钮，点击弹出「上传马甲包」弹窗；「新增」按钮本期置灰禁用（二期打包功能），「操作说明」按钮隐藏。</p>
+<p>列表页右上操作区含<b>「上传」</b>按钮，点击弹出「上传马甲包」弹窗；「新增」「操作说明」按钮为二期功能，见第十节起。</p>
 
 <h3>3.2 上传表单字段</h3>
 <p>「上传马甲包」弹窗字段如下：</p>
@@ -180,7 +180,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <!-- 四 -->
 <div class="section-card" id="s4">
-<h2>四、系统解析 APK 与校验</h2>
+<h2>四、一期·系统解析 APK 与校验</h2>
 <p>用户选择 APK 文件后，系统对文件进行合法性校验与信息解析：</p>
 <h3>4.1 解析成功</h3>
 <p>校验通过后，系统从 APK <b>解析</b>出包名称、APP名称，并由系统<b>生成</b>包ID、存储生成下载地址，一并回填至记录（表单区提示解析出的包名称 / APP名称，无需人工输入）：</p>
@@ -202,7 +202,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <!-- 五 -->
 <div class="section-card" id="s5">
-<h2>五、保存后列表呈现</h2>
+<h2>五、一期·保存后列表呈现</h2>
 <p>点击「保存」，校验通过后新记录插入列表，字段取值规则：</p>
 <table>
   <thead><tr><th>列表列</th><th>本地上传取值</th></tr></thead>
@@ -239,7 +239,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <!-- 七 -->
 <div class="section-card" id="s7">
-<h2>七、业务流程图</h2>
+<h2>七、一期·业务流程图</h2>
 <div class="flow-wrap">
 <svg width="760" height="470" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
   <defs>
@@ -297,7 +297,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <!-- 八 -->
 <div class="section-card" id="s8">
-<h2>八、异常与边界</h2>
+<h2>八、一期·异常与边界</h2>
 <table>
   <thead><tr><th>场景</th><th>处理</th></tr></thead>
   <tbody>
@@ -327,7 +327,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <ul>
   <li>解除列表操作区「<b>新增</b>」按钮禁用，开放自动打包建档功能；展示「<b>操作说明</b>」按钮（弹窗说明各操作图标含义）。</li>
   <li>新增「新增 / 编辑」弹窗，支持填写马甲包配置信息，含「配置选择」——<b>默认配置</b>与<b>读取配置</b>（复用已有配置的 APP 图标与启动图，见第十二节）。</li>
-  <li>保存后生成「<b>待打包</b>」记录；对「待打包」「打包失败」记录支持点击 <b>🔧 打包</b> 图标触发打包，进入「打包中」后由<b>后台自动推进</b>（正在准备打包素材 → 等待打包 → 打包完成 / 打包失败），运营点击「↻ 刷新」拉取最新状态。各状态下的信息、操作与提示见第十三节。</li>
+  <li>保存后生成「<b>待打包</b>」记录；「待打包」记录点击 <b>🔧 打包</b>、「打包完成」「打包失败」记录点击 <b>🔧 重新打包</b> 触发打包，进入「打包中」后由<b>后台自动推进</b>（正在准备打包素材 → 等待打包 → 打包完成 / 打包失败），运营点击「↻ 刷新」拉取最新状态。各状态下的信息、操作与提示见第十三节。</li>
   <li>自动打包建档记录支持「编辑」（复用新增弹窗预填）与「删除」（二次确认 + 关联校验，规则同一期 3.4）。</li>
   <li>不设「推广渠道」字段（列表筛选、列表列、新增 / 编辑弹窗均不含），见 3.1。</li>
   <li>补充「打包完成」后与「选择马甲包」下拉的联动（见第六节「二期补充」）。</li>
@@ -380,13 +380,13 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <p>表单初始默认选中「默认配置」：APP图标、APP启动图均为空（显示「未上传」及空白占位框），需运营重新上传图标压缩包与启动图。</p>
 <h3>12.2 读取配置</h3>
 <ul>
-  <li>切换为「读取配置」后，右侧出现下拉框，<b>数据源为当前列表中「自动打包」来源的记录</b>（即历史通过「新增」建档的配置，含已打包完成与仍在打包中的记录），下拉默认选中第一项并即时带入。</li>
+  <li>切换为「读取配置」后，右侧出现下拉框，<b>数据源为当前列表中全部「自动打包」来源的记录</b>（即通过「新增」建档的配置），<b>不区分打包进度</b>（待打包 / 打包中 / 打包完成 / 打包失败均列出），下拉默认选中第一项并即时带入。</li>
   <li>选中某一已有配置后，带入该配置的 <b>APP图标</b>（压缩包文件名）与 <b>APP启动图</b>（缩略图 + 可预览）；<b>APK包名称同步静默复用该配置本身的包名</b>（即沿用同一「母包」身份），但界面上 APK包名称文本框保持<b>置灰、空白</b>，不展示具体包名，「随机生成」按钮同时禁用、点击不生效——因包名对该记录而言已由所选母包决定，无需也不允许运营改动。</li>
   <li><b>APP名称</b>不会被带入，仍需运营手动填写——同一母包（图标/启动图/包名一致）可能对应多个不同 APP名称、不同后台显示名称的马甲包实例。</li>
   <li>切回「默认配置」时，已带入的 APP图标、APP启动图将被<b>清空</b>，需重新上传；APK包名称文本框恢复为置灰空白，「随机生成」按钮恢复可用。</li>
   <li>若当前列表尚无任何「自动打包」来源记录，切换「读取配置」时提示「暂无可复用的已有配置」，并自动回退为「默认配置」。</li>
 </ul>
-<div class="note">「编辑」已有自动打包记录时，表单直接预填该记录自身的 APP图标 / APP启动图（无需通过「读取配置」选择），「配置选择」控件此时不影响已预填内容，仅在需要更换素材时可重新上传覆盖。</div>
+<div class="note">「编辑」已有自动打包记录时，表单默认选中「默认配置」，并预填该记录自身的 APP图标 / APP启动图 / APK包名称；不切换「配置选择」时，保存后沿用原包名。编辑时切换为「读取配置」并选中某一配置后，带入该配置的 APP图标 / APP启动图，保存后 <b>APK包名称改用所选配置的包名</b>；切回「默认配置」时规则同新增（清空图标 / 启动图与包名，需重新上传并点击「随机生成」）。</div>
 </div>
 
 <!-- 十三 -->
@@ -425,7 +425,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <tbody>
     <tr><td>✎ 编辑</td><td>待打包、打包完成、打包失败</td><td>无</td><td>打开编辑弹窗（预填该记录），保存后原地更新；打包进度、母包版本、下载地址不变。修改后的配置需重新打包才会进入安装包。</td><td>保存成功</td></tr>
     <tr><td>🔧 打包</td><td>待打包</td><td>确认是否要开始打包？（取消 / 确定）</td><td>先校验域名池（13.5），通过后进入「打包中 · 正在准备打包素材」，操作列切换为 ↻ 刷新、⊗ 取消</td><td>已开始打包</td></tr>
-    <tr><td>🔧 重新打包</td><td>打包完成、打包失败</td><td>确认是否重新打包？（取消 / 确定）</td><td>同「打包」；母包版本、下载地址保持不变，重新打包成功后新安装包替换原下载地址对应的文件</td><td>已开始打包</td></tr>
+    <tr><td>🔧 重新打包</td><td>打包完成、打包失败</td><td>确认是否重新打包？（取消 / 确定）</td><td>同「打包」；母包版本、下载地址已有值时保持不变，重新打包成功后新安装包替换原下载地址对应的文件；为「- -」时在打包完成时首次生成（见 13.4）</td><td>已开始打包</td></tr>
     <tr><td>↻ 刷新</td><td>打包中</td><td>无</td><td>拉取该行最新状态（13.2）</td><td>无</td></tr>
     <tr><td>⊗ 取消</td><td>打包中（任意子阶段）</td><td>确认是否要取消打包？（取消 / 确定）</td><td>终止本次打包：打包进度回到「待打包」，备注显示「已取消打包」，母包版本 / 下载地址保持打包前的值，操作列恢复 ✎ 🔧 🗑</td><td>已取消打包</td></tr>
     <tr><td>🗑 删除</td><td>待打包、打包完成、打包失败</td><td>确认是否要删除该条配置信息？（取消 / 确定）</td><td>关联校验同一期 3.4：未被推广渠道 / 官方渠道关联则删除；已关联则不删除</td><td>删除成功 / 该包已被推广渠道或官方渠道关联，不允许删除</td></tr>
@@ -484,23 +484,23 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <div class="flow-wrap">
 <svg width="100%" viewBox="0 0 1180 1626" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" style="max-width:1180px;height:auto;display:block;margin:0 auto">
   <defs>
-  <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#0961BD"/></marker>
-  <marker id="arwR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#cf1322"/></marker>
+  <marker id="arw2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#0961BD"/></marker>
+  <marker id="arwR2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#cf1322"/></marker>
   <marker id="arwG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#389e0d"/></marker>
   </defs>
   <text x="20" y="26" fill="#0961BD" font-size="14" font-weight="bold" text-anchor="start">一、新增建档流程</text>
   <rect x="380" y="36" width="220" height="36" rx="18.0" fill="#0961BD"/>
   <text x="490" y="58" fill="#fff" font-size="13" text-anchor="middle">运营点击「新增」，弹出新增表单</text>
-  <line x1="490" y1="72" x2="490" y2="90" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="72" x2="490" y2="90" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="260" y="92" width="460" height="40" rx="6" fill="#e6f4ff" stroke="#91caff" stroke-width="1"/>
   <text x="490" y="116" fill="#003a8c" font-size="12" text-anchor="middle">填写：地区 / 商户 / 包类型 / 后台显示名称（均为必填）</text>
-  <line x1="490" y1="132" x2="490" y2="158" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="132" x2="490" y2="158" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <polygon points="490,160.0 600.0,204 490,248.0 380.0,204" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="490" y="196" fill="#7d4f00" font-size="13" text-anchor="middle">配置选择？</text>
   <text x="490" y="216" fill="#7d4f00" font-size="11" text-anchor="middle">默认配置 / 读取配置</text>
-  <path d="M 380 204 L 335.0 204 L 335.0 268" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 380 204 L 335.0 204 L 335.0 268" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <text x="357.5" y="196" fill="#389e0d" font-size="11" text-anchor="middle">默认配置</text>
-  <path d="M 600 204 L 645.0 204 L 645.0 268" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 600 204 L 645.0 204 L 645.0 268" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <text x="622.5" y="196" fill="#389e0d" font-size="11" text-anchor="middle">读取配置</text>
   <rect x="-5.0" y="270" width="340" height="132" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="165" y="290.0" fill="#135200" font-size="11.5" text-anchor="middle">默认配置：</text>
@@ -518,60 +518,60 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <text x="815" y="352.0" fill="#1d39c4" font-size="11.5" text-anchor="middle">· APK包名称框置灰并清空，</text>
   <text x="815" y="367.5" fill="#1d39c4" font-size="11.5" text-anchor="middle">  「随机生成」按钮禁用，</text>
   <text x="815" y="383.0" fill="#1d39c4" font-size="11.5" text-anchor="middle">  系统静默记住所选配置包名</text>
-  <path d="M 165 402 L 165 440 L 490 440 L 490 452" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
-  <path d="M 815 402 L 815 440 L 490 440 L 490 452" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 165 402 L 165 440 L 490 440 L 490 452" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
+  <path d="M 815 402 L 815 440 L 490 440 L 490 452" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="230" y="454" width="520" height="40" rx="6" fill="#e6f4ff" stroke="#91caff" stroke-width="1"/>
   <text x="490" y="478" fill="#003a8c" font-size="12" text-anchor="middle">两分支均需：填写 APP名称（必填，不会被「读取配置」带入）</text>
-  <line x1="490" y1="494" x2="490" y2="520" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="494" x2="490" y2="520" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="400" y="522" width="180" height="34" rx="17.0" fill="#0961BD"/>
   <text x="490" y="543" fill="#fff" font-size="13" text-anchor="middle">点击「保存配置」</text>
-  <line x1="490" y1="556" x2="490" y2="580" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="556" x2="490" y2="580" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <polygon points="490,584.0 600.0,624 490,664.0 380.0,624" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="490" y="620" fill="#7d4f00" font-size="12" text-anchor="middle">各项必填 / 格式</text>
   <text x="490" y="638" fill="#7d4f00" font-size="12" text-anchor="middle">校验是否通过？</text>
-  <path d="M 380 624 L 230 624 L 230 664" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arwR)"/>
+  <path d="M 380 624 L 230 624 L 230 664" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arwR2)"/>
   <text x="160" y="616" fill="#cf1322" font-size="12" text-anchor="middle">否</text>
   <rect x="60" y="666" width="340" height="74" rx="6" fill="#fff2f0" stroke="#ffccc7" stroke-width="1"/>
   <text x="230" y="686" fill="#cf1322" font-size="11" text-anchor="middle">toast 提示对应错误文案，例如：</text>
   <text x="230" y="701" fill="#cf1322" font-size="11" text-anchor="middle">「请填写后台显示名称」</text>
   <text x="230" y="716" fill="#cf1322" font-size="11" text-anchor="middle">「请上传APP图标压缩包」</text>
   <text x="230" y="731" fill="#cf1322" font-size="11" text-anchor="middle">弹窗不关闭，停留原地待修正</text>
-  <path d="M 60 700 L 18 700 L 18 112 L 260 112" fill="none" stroke="#0961BD" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR)"/>
+  <path d="M 60 700 L 18 700 L 18 112 L 260 112" fill="none" stroke="#0961BD" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR2)"/>
   <path d="M 600 624 L 740 624 L 740 664" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arwG)"/>
   <text x="800" y="616" fill="#389e0d" font-size="12" text-anchor="middle">是</text>
   <rect x="650" y="666" width="220" height="50" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="760" y="688" fill="#135200" font-size="12" text-anchor="middle">toast「新增成功」</text>
   <text x="760" y="705" fill="#135200" font-size="12" text-anchor="middle">弹窗关闭</text>
-  <path d="M 490 664 L 490 764" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <path d="M 490 664 L 490 764" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="210" y="766" width="560" height="68" rx="6" fill="#0961BD" stroke="#0961BD" stroke-width="1"/>
   <text x="490" y="788" fill="#fff" font-size="12" text-anchor="middle">记录写入列表：打包进度=待打包 · 备注=「-」</text>
   <text x="490" y="806" fill="#fff" font-size="12" text-anchor="middle">母包版本 / 下载地址 =「- -」· 操作图标 = ✎编辑 🔧打包 🗑删除</text>
   <text x="20" y="880" fill="#0961BD" font-size="14" font-weight="bold" text-anchor="start">二、打包执行流程（作用于「待打包 / 打包完成 / 打包失败」记录）</text>
   <rect x="370" y="898" width="240" height="34" rx="17.0" fill="#0961BD"/>
   <text x="490" y="920" fill="#fff" font-size="13" text-anchor="middle">运营点击 🔧「打包」图标</text>
-  <line x1="490" y1="932" x2="490" y2="958" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="932" x2="490" y2="958" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="230" y="960" width="520" height="44" rx="6" fill="#fff" stroke="#d9d9d9" stroke-width="1"/>
   <text x="490" y="978" fill="#595959" font-size="11.5" text-anchor="middle">二次确认「确认是否要开始打包？」（重新打包为「确认是否重新打包？」）→ 校验域名池</text>
-  <text x="490" y="994" fill="#595959" font-size="11.5" text-anchor="middle">取消 / 确定 —— 点「取消」则弹窗关闭，记录状态不变</text>
-  <line x1="490" y1="1004" x2="490" y2="1028" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text x="490" y="994" fill="#595959" font-size="11.5" text-anchor="middle">点「取消」或域名池无「已加入」域名（Toast 提示）→ 记录状态不变</text>
+  <line x1="490" y1="1004" x2="490" y2="1028" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="230" y="1030" width="520" height="66" rx="6" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="490" y="1052" fill="#7d4f00" font-size="12" text-anchor="middle">打包中 · 备注 =「正在准备打包素材」</text>
   <text x="490" y="1070" fill="#7d4f00" font-size="12" text-anchor="middle">操作图标切换为 ↻刷新 / ⊗取消（编辑/删除不可用），后台自动推进</text>
-  <line x1="490" y1="1096" x2="490" y2="1126" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="490" y1="1096" x2="490" y2="1126" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <text x="506" y="1116" fill="#0961BD" font-size="11" text-anchor="start">后台推进（↻刷新可见）</text>
   <rect x="230" y="1128" width="520" height="54" rx="6" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="490" y="1152" fill="#7d4f00" font-size="12" text-anchor="middle">打包中 · 备注 =「等待打包」（进度不变，仍为打包中）</text>
-  <text x="490" y="1170" fill="#7d4f00" font-size="11" text-anchor="middle">操作图标仍为 ↻刷新 / ⊗取消；如失败→打包失败，备注「打包失败」</text>
-  <line x1="490" y1="1182" x2="490" y2="1212" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text x="490" y="1170" fill="#7d4f00" font-size="11" text-anchor="middle">打包中任一阶段失败→打包失败，备注「打包失败」，图标 ✎ 🔧重新打包 🗑</text>
+  <line x1="490" y1="1182" x2="490" y2="1212" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <text x="506" y="1202" fill="#0961BD" font-size="11" text-anchor="start">后台推进（↻刷新可见）</text>
   <rect x="210" y="1214" width="560" height="96" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="490" y="1236" fill="#135200" font-size="11.5" text-anchor="middle">打包完成（进度变绿）· 备注常驻显示「打包完成」（不会自动恢复为「-」）</text>
   <text x="490" y="1253" fill="#135200" font-size="11.5" text-anchor="middle">若母包版本 / 下载地址此前为「- -」，首次生成对应真实值；</text>
   <text x="490" y="1270" fill="#135200" font-size="11.5" text-anchor="middle">若为「自动打包」来源，下载地址生成后即时加入「选择马甲包」下拉</text>
-  <text x="490" y="1287" fill="#135200" font-size="11.5" text-anchor="middle">操作图标恢复为 ✎编辑 🔧打包 🗑删除</text>
-  <text x="490" y="1330" fill="#8c8c8c" font-size="11" text-anchor="middle">打包完成 / 打包失败的记录可点 🔧 重新打包，回到本节开头</text>
-  <path d="M 750 1063 L 900 1063 L 900 1070" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR)"/>
-  <path d="M 750 1155 L 900 1155 L 900 1110" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR)"/>
+  <text x="490" y="1287" fill="#135200" font-size="11.5" text-anchor="middle">操作图标恢复为 ✎编辑 🔧重新打包 🗑删除</text>
+  <text x="490" y="1303" fill="#135200" font-size="11" text-anchor="middle">打包完成 / 打包失败的记录可点 🔧 重新打包，回到本节开头</text>
+  <path d="M 750 1063 L 900 1063 L 900 1070" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR2)"/>
+  <path d="M 750 1155 L 900 1155 L 900 1110" fill="none" stroke="#ff4d4f" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arwR2)"/>
   <text x="894" y="1056" fill="#ff4d4f" font-size="11" text-anchor="end">点⊗取消</text>
   <text x="894" y="1148" fill="#ff4d4f" font-size="11" text-anchor="end">点⊗取消</text>
   <rect x="810" y="1110" width="180" height="70" rx="6" fill="#fff" stroke="#d9d9d9" stroke-width="1"/>
@@ -579,34 +579,34 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <text x="900" y="1144" fill="#595959" font-size="10.5" text-anchor="middle">「确认是否要</text>
   <text x="900" y="1158" fill="#595959" font-size="10.5" text-anchor="middle">取消打包？」</text>
   <text x="900" y="1172" fill="#595959" font-size="10.5" text-anchor="middle">取消 / 确定</text>
-  <line x1="900" y1="1180" x2="900" y2="1204" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="900" y1="1180" x2="900" y2="1204" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="790" y="1206" width="220" height="60" rx="6" fill="#f5f5f5" stroke="#d9d9d9" stroke-width="1"/>
   <text x="900" y="1226" fill="#595959" font-size="11" text-anchor="middle">进度=待打包</text>
   <text x="900" y="1241" fill="#595959" font-size="11" text-anchor="middle">备注=已取消打包</text>
   <text x="900" y="1256" fill="#595959" font-size="11" text-anchor="middle">图标恢复✎🔧🗑</text>
-  <path d="M 900 1266 L 900 910 L 610 910" fill="none" stroke="#0961BD" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arw)"/>
+  <path d="M 900 1266 L 900 910 L 610 910" fill="none" stroke="#0961BD" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arw2)"/>
   <text x="910" y="1285" fill="#0961BD" font-size="10.5" text-anchor="start">可重新点🔧发起打包</text>
   <text x="20" y="1306" fill="#0961BD" font-size="14" font-weight="bold" text-anchor="start">三、编辑 / 删除（空闲态：待打包 / 打包完成 / 打包失败）</text>
   <rect x="160" y="1324" width="140" height="32" rx="16.0" fill="#0961BD"/>
   <text x="230" y="1345" fill="#fff" font-size="13" text-anchor="middle">点 ✎ 编辑</text>
-  <line x1="230" y1="1356" x2="230" y2="1380" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="230" y1="1356" x2="230" y2="1380" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="60" y="1382" width="340" height="56" rx="6" fill="#e6f4ff" stroke="#91caff" stroke-width="1"/>
   <text x="230" y="1402" fill="#003a8c" font-size="11" text-anchor="middle">打开同款表单弹窗，预填该记录全部字段</text>
   <text x="230" y="1419" fill="#003a8c" font-size="11" text-anchor="middle">（含已上传的图标/启动图缩略图、包名称等）</text>
-  <line x1="230" y1="1438" x2="230" y2="1462" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="230" y1="1438" x2="230" y2="1462" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="60" y="1464" width="340" height="58" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="230" y="1484" fill="#135200" font-size="11" text-anchor="middle">修改后点「保存配置」→ 校验规则同「一、新增」</text>
   <text x="230" y="1501" fill="#135200" font-size="11" text-anchor="middle">通过后 toast「保存成功」，原地更新该行</text>
   <rect x="760" y="1324" width="140" height="32" rx="16.0" fill="#0961BD"/>
   <text x="830" y="1345" fill="#fff" font-size="13" text-anchor="middle">点 🗑 删除</text>
-  <line x1="830" y1="1356" x2="830" y2="1380" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="830" y1="1356" x2="830" y2="1380" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="640" y="1382" width="380" height="44" rx="6" fill="#fff" stroke="#d9d9d9" stroke-width="1"/>
   <text x="830" y="1400" fill="#595959" font-size="11" text-anchor="middle">二次确认「确认是否要删除该条配置信息？」取消/确定</text>
-  <line x1="830" y1="1426" x2="830" y2="1450" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="830" y1="1426" x2="830" y2="1450" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <polygon points="830,1452.0 970.0,1494 830,1536.0 690.0,1494" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="830" y="1490" fill="#7d4f00" font-size="11" text-anchor="middle">该包是否已被推广渠道</text>
   <text x="830" y="1506" fill="#7d4f00" font-size="11" text-anchor="middle">或官方渠道关联？</text>
-  <path d="M 690 1494 L 600 1494 L 600 1536" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arwR)"/>
+  <path d="M 690 1494 L 600 1494 L 600 1536" fill="none" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arwR2)"/>
   <text x="655" y="1486" fill="#cf1322" font-size="11" text-anchor="middle">是</text>
   <rect x="500" y="1538" width="200" height="60" rx="6" fill="#fff2f0" stroke="#ffccc7" stroke-width="1"/>
   <text x="600" y="1558.0" fill="#cf1322" font-size="10.5" text-anchor="middle">toast「该包已被推广渠道</text>
@@ -627,6 +627,9 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <table>
   <thead><tr><th>触发时机</th><th>校验 / 错误场景</th><th>提示文案</th></tr></thead>
   <tbody>
+    <tr><td>保存配置</td><td>地区未选择</td><td>请选择地区</td></tr>
+    <tr><td>保存配置</td><td>商户未选择</td><td>请选择商户</td></tr>
+    <tr><td>保存配置</td><td>包类型未选择</td><td>请选择包类型</td></tr>
     <tr><td>保存配置</td><td>后台显示名称未填写</td><td>请填写后台显示名称</td></tr>
     <tr><td>保存配置</td><td>后台显示名称与已有记录重复</td><td>后台显示名称已存在，请修改</td></tr>
     <tr><td>保存配置</td><td>APP名称未填写</td><td>请填写APP名称</td></tr>
@@ -650,7 +653,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <!-- 十七 -->
 <div class="section-card" id="s17">
 <h2>十七、封装马甲包域名池（域名管理(新)）</h2>
-<p>入口：<b>系统管理 → 域名管理(新) → 快捷页签「马甲包」→「封装马甲包域名池」</b>。马甲包安装后打开站点所用的域名，取自所属商户「封装马甲包域名池」中「已加入」的域名；APK 启动时从中选取可访问的域名加载站点。域名池的增减实时生效，<b>已发出的马甲包无需重新打包</b>。</p>
+<p>入口：<b>系统管理 → 域名管理(新) → 快捷页签「马甲包」→ 工具栏「封装马甲包域名池」按钮</b>。马甲包安装后打开站点所用的域名，取自所属商户「封装马甲包域名池」中「已加入」的域名；APK 启动时从中选取可访问的域名加载站点。域名池的增减实时生效，<b>已发出的马甲包无需重新打包</b>。</p>
 
 <h3>17.1 域名管理(新) 页面改动</h3>
 <table>
