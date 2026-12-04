@@ -335,7 +335,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <h3>本期不做</h3>
 <ul>
   <li>「图标工厂」为外部工具入口，本期仅做<b>跳转示意</b>，不接入真实图标生成器。</li>
-  <li>打包失败原因由打包服务返回，后台原样展示，不做原因分类与处理指引。</li>
+  <li>打包失败时备注只显示「打包失败」，不展示失败原因。</li>
   <li>包类型仍暂仅支持 <code>APK</code>，未扩展其他包类型。</li>
 </ul>
 <div class="note">一期「上传」功能保留不变，与二期「新增」并列为两个独立入口：「上传」录入本地成品包（无需打包，备注「本地上传」）；「新增」建档后由系统打包（备注「-」，区分来源）。</div>
@@ -403,7 +403,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
     <tr><td><b>打包中</b> · 准备素材</td><td><span style="color:#fa8c16">打包中</span>（橙）</td><td><span style="color:#ff4d4f">正在准备打包素材</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>↻ 刷新　⊗ 取消</td></tr>
     <tr><td><b>打包中</b> · 等待打包</td><td><span style="color:#fa8c16">打包中</span>（橙）</td><td><span style="color:#ff4d4f">等待打包</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>↻ 刷新　⊗ 取消</td></tr>
     <tr><td><b>打包完成</b></td><td><span style="color:#52c41a">打包完成</span>（绿）</td><td><span style="color:#ff4d4f">打包完成</span>（红，常驻，直到再次打包或取消）</td><td>首次完成时生成；已有则保持不变（见 13.4）</td><td>是</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
-    <tr><td><b>打包失败</b></td><td><span style="color:#ff4d4f">打包失败</span>（红）</td><td><span style="color:#ff4d4f">打包失败：{失败原因}</span>（红，原因由打包服务返回）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
+    <tr><td><b>打包失败</b></td><td><span style="color:#ff4d4f">打包失败</span>（红）</td><td><span style="color:#ff4d4f">打包失败</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
     <tr><td>本地上传（一期）</td><td><code>- -</code></td><td><span class="tag tag-auto">本地上传</span></td><td><code>- -</code> / 上传即生成</td><td>是</td><td>✎ 编辑　🗑 删除</td></tr>
   </tbody>
 </table>
@@ -415,7 +415,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <li>点击 🔧 并确认后，记录进入「打包中 · 正在准备打包素材」，之后由<b>后台打包服务自动推进</b>：正在准备打包素材 → 等待打包 → 打包完成（或打包失败），运营无需操作。</li>
   <li>列表不自动轮询。运营点击该行 <b>↻ 刷新</b> 拉取该行最新的打包进度、备注、母包版本与下载地址；点击「查询」或重新进入页面同样获取最新状态。刷新无 Toast 提示。</li>
   <li>刷新后状态为「打包完成」或「打包失败」时，操作列切回 ✎ 编辑　🔧 重新打包　🗑 删除。</li>
-  <li>打包失败时，备注显示「打包失败：」+ 打包服务返回的失败原因；运营可 ✎ 编辑修改配置后 🔧 重新打包。</li>
+  <li>打包失败指打包服务执行异常、未生成安装包；备注显示「打包失败」，不展示原因，运营可直接 🔧 重新打包。配置内容（APP图标、APP启动图、APK包名称等）在新增 / 编辑保存时完成校验，不在打包环节校验。</li>
 </ul>
 <div class="tip">原型演示：原型用计时模拟后台推进——确认打包后约 5 秒进入「等待打包」、约 10 秒进入「打包完成」，点击 ↻ 刷新可看到最新状态；列表内置一条「打包失败」示例记录。</div>
 
@@ -470,7 +470,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
     <tr><td>APP图标</td><td>「下载」按钮，对应表单上传的图标压缩包</td></tr>
     <tr><td>母包版本 / 下载地址</td><td><code>- -</code>（首次打包完成后生成，见 13.4）</td></tr>
     <tr><td>打包进度</td><td><code>待打包</code></td></tr>
-    <tr><td>备注</td><td>初始为 <code>-</code>；进入打包流程后按 13.1 规则变化（正在准备打包素材 → 等待打包 → 打包完成 / 打包失败：{失败原因}）；若取消打包则显示 <code>已取消打包</code>。区别于一期「本地上传」备注固定「本地上传」标签。</td></tr>
+    <tr><td>备注</td><td>初始为 <code>-</code>；进入打包流程后按 13.1 规则变化（正在准备打包素材 → 等待打包 → 打包完成 / 打包失败）；若取消打包则显示 <code>已取消打包</code>。区别于一期「本地上传」备注固定「本地上传」标签。</td></tr>
     <tr><td>创建时间 / 最后操作时间 / 操作人</td><td>系统按当前时间与登录账号记录</td></tr>
   </tbody>
 </table>
@@ -561,7 +561,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <text x="506" y="1116" fill="#0961BD" font-size="11" text-anchor="start">后台推进（↻刷新可见）</text>
   <rect x="230" y="1128" width="520" height="54" rx="6" fill="#fff7e6" stroke="#ffd591" stroke-width="1"/>
   <text x="490" y="1152" fill="#7d4f00" font-size="12" text-anchor="middle">打包中 · 备注 =「等待打包」（进度不变，仍为打包中）</text>
-  <text x="490" y="1170" fill="#7d4f00" font-size="11" text-anchor="middle">操作图标仍为 ↻刷新 / ⊗取消；如失败→打包失败，备注「打包失败：原因」</text>
+  <text x="490" y="1170" fill="#7d4f00" font-size="11" text-anchor="middle">操作图标仍为 ↻刷新 / ⊗取消；如失败→打包失败，备注「打包失败」</text>
   <line x1="490" y1="1182" x2="490" y2="1212" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw)"/>
   <text x="506" y="1202" fill="#0961BD" font-size="11" text-anchor="start">后台推进（↻刷新可见）</text>
   <rect x="210" y="1214" width="560" height="96" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
