@@ -733,7 +733,7 @@ select.fs.ph{color:#bfbfbf}
     <div class="submenu-item" id="si-sitecfg" onclick="switchPage('sitecfg',this)">系统设置</div>
     <div class="submenu-item disabled">登录日志</div>
     <div class="submenu-item disabled">谷歌令牌</div>
-    <div class="submenu-item disabled">域名管理(新)</div>
+    <div class="submenu-item" id="si-domain" onclick="switchPage('domain',this)">域名管理(新)</div>
     <div class="submenu-item disabled">安全设置</div>
     <div class="submenu-item disabled">子账号操作日志(新)</div>
     <div class="submenu-item" id="si-mafia" onclick="switchPage('mafia',this)">马甲包管理</div>
@@ -1221,7 +1221,6 @@ select.fs.ph{color:#bfbfbf}
         <div class="filter-row">
           <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select"><option>巴西</option></select></div>
           <div class="filter-item"><span class="filter-label">商户：</span><select class="f-select"><option>762</option></select></div>
-          <div class="filter-item"><span class="filter-label">推广渠道：</span><select class="f-select"><option>全部</option><option>官方渠道</option><option>短信1000</option><option>DALI 5</option><option>DA LI 4</option><option>FB-22</option><option>106-快手</option><option>新kwai-快手</option></select></div>
           <div class="filter-item"><span class="filter-label">打包进度：</span><select class="f-select"><option>全部</option><option>- -</option><option>待打包</option><option>打包中</option><option>打包完成</option><option>打包失败</option></select></div>
           <div class="filter-item"><span class="filter-label">包类型：</span><select class="f-select"><option>全部</option><option>APK</option></select></div>
           <div class="filter-item"><span class="filter-label">后台显示名称：</span><input class="f-input" placeholder="请输入"></div>
@@ -1240,7 +1239,8 @@ select.fs.ph{color:#bfbfbf}
           <button class="btn btn-blue">查询</button>
         </div>
       </div>
-      <div class="action-bar" style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px">
+      <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px">
+        <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包后，已使用该马甲包的推广渠道需重新保存方可生效；删除马甲包前，请先在推广渠道中更换为其他马甲包。</span>
         <button class="btn btn-white" onclick="openM('m-mafia-guide')">操作说明</button>
         <button class="btn btn-blue" onclick="openMafiaAdd()">新增</button>
         <button class="btn btn-blue" style="background:#52c41a;border-color:#52c41a" onclick="openMafiaUpload()">上传</button>
@@ -1289,33 +1289,105 @@ select.fs.ph{color:#bfbfbf}
         <div class="table-scroll">
           <table id="mafia-table">
             <colgroup>
-              <col style="width:3%"><col style="width:4%"><col style="width:5%"><col style="width:6%"><col style="width:8%"><col style="width:9%"><col style="width:6%"><col style="width:5%"><col style="width:4%"><col style="width:5%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:4%"><col style="width:6%">
+              <col style="width:3%"><col style="width:4%"><col style="width:5%"><col style="width:8%"><col style="width:9%"><col style="width:6%"><col style="width:5%"><col style="width:4%"><col style="width:5%"><col style="width:6%"><col style="width:6%"><col style="width:10%"><col style="width:6%"><col style="width:6%"><col style="width:5%"><col style="width:6%">
             </colgroup>
             <thead><tr>
-              <th>地区</th><th>商户</th><th>包ID</th><th>推广渠道</th><th>后台显示名称</th><th>包名称</th><th>APP名称</th><th>APP图标</th><th>包类型</th><th>母包版本</th><th>下载地址</th><th>打包进度</th><th>备注</th><th>创建时间</th><th>最后操作时间</th><th>操作人</th><th>操作</th>
+              <th>地区</th><th>商户</th><th>包ID</th><th>后台显示名称</th><th>包名称</th><th>APP名称</th><th>APP图标</th><th>包类型</th><th>母包版本</th><th>下载地址</th><th>打包进度</th><th>备注</th><th>创建时间</th><th>最后操作时间</th><th>操作人</th><th>操作</th>
             </tr></thead>
             <tbody id="mafia-tbody">
               <tr data-linked="1">
-                <td>巴西</td><td>762</td><td>100001</td><td class="muted">- -</td><td>DEMO本地包A</td><td>com.kk.localone</td><td>DEMO.com</td><td class="muted">- -</td><td>APK</td><td class="muted">- -</td><td><span class="dl-addr" data-full="https://cdn-a.example.com/s4/1000001/DEMO.com_100001.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-a.example.com/s4/1000001/DEMO.com_100001.apk')" title="复制">⧉</span></td><td class="muted">- -</td><td><span class="src-tag">本地上传</span></td><td>2026-08-22<br>09:10:00</td><td>2026-08-22<br>09:10:00</td><td>admin001</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+                <td>巴西</td><td>762</td><td>100001</td><td>DEMO本地包A</td><td>com.kk.localone</td><td>DEMO.com</td><td class="muted">- -</td><td>APK</td><td class="muted">- -</td><td><span class="dl-addr" data-full="https://cdn-a.example.com/s4/1000001/DEMO.com_100001.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-a.example.com/s4/1000001/DEMO.com_100001.apk')" title="复制">⧉</span></td><td class="muted">- -</td><td><span class="src-tag">本地上传</span></td><td>2026-08-22<br>09:10:00</td><td>2026-08-22<br>09:10:00</td><td>admin001</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
               </tr>
               <tr>
-                <td>巴西</td><td>762</td><td>100002</td><td class="muted">- -</td><td>DEMO本地包B</td><td>com.kk.localtwo</td><td>demo.bet</td><td class="muted">- -</td><td>APK</td><td class="muted">- -</td><td><span class="dl-addr" data-full="https://cdn-a.example.com/s4/1000001/demo.bet_100002.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-a.example.com/s4/1000001/demo.bet_100002.apk')" title="复制">⧉</span></td><td class="muted">- -</td><td><span class="src-tag">本地上传</span></td><td>2026-08-22<br>09:32:15</td><td>2026-08-22<br>09:32:15</td><td>admin001</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+                <td>巴西</td><td>762</td><td>100002</td><td>DEMO本地包B</td><td>com.kk.localtwo</td><td>demo.bet</td><td class="muted">- -</td><td>APK</td><td class="muted">- -</td><td><span class="dl-addr" data-full="https://cdn-a.example.com/s4/1000001/demo.bet_100002.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-a.example.com/s4/1000001/demo.bet_100002.apk')" title="复制">⧉</span></td><td class="muted">- -</td><td><span class="src-tag">本地上传</span></td><td>2026-08-22<br>09:32:15</td><td>2026-08-22<br>09:32:15</td><td>admin001</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
               </tr>
               <tr data-src="add" data-splash="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22750%22%20height%3D%221624%22%3E%3Crect%20width%3D%22750%22%20height%3D%221624%22%20fill%3D%22%237c2d12%22/%3E%3Ctext%20x%3D%22375%22%20y%3D%22812%22%20font-size%3D%2296%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%3EDEMO%3C/text%3E%3C/svg%3E">
-                <td>巴西</td><td>762</td><td>400196</td><td>官方渠道</td><td>APK新12.24</td><td>com.ezfnyr.hut2wzl</td><td>DEMO.com</td><td><button class="btn btn-blue btn-sm" data-icon="0da8a3ce-bd89-4e6f-8c4c-3cb1f62f87ea.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.2.3.1</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apk1224/demo.bet_1224.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apk1224/demo.bet_1224.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-12-24<br>08:04:44</td><td>2026-03-20<br>15:12:08</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,'打包')" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+                <td>巴西</td><td>762</td><td>400196</td><td>APK新12.24</td><td>com.ezfnyr.hut2wzl</td><td>DEMO.com</td><td><button class="btn btn-blue btn-sm" data-icon="0da8a3ce-bd89-4e6f-8c4c-3cb1f62f87ea.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.2.3.1</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apk1224/demo.bet_1224.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apk1224/demo.bet_1224.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-12-24<br>08:04:44</td><td>2026-03-20<br>15:12:08</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,mafiaBuildTip(this))" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
               </tr>
               <tr data-src="add" data-splash="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22750%22%20height%3D%221624%22%3E%3Crect%20width%3D%22750%22%20height%3D%221624%22%20fill%3D%22%230f4c81%22/%3E%3Ctext%20x%3D%22375%22%20y%3D%22812%22%20font-size%3D%2296%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%3Edemo.bet%3C/text%3E%3C/svg%3E">
-                <td>巴西</td><td>762</td><td>400185</td><td>官方渠道</td><td>APK新</td><td>com.win.pandaslot</td><td>demo.bet</td><td><button class="btn btn-blue btn-sm" data-icon="a13ff02c-11d1-4aa2-9c3e-5566d0f2a111.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.1.0.0</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apknew/demo.bet_new.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apknew/demo.bet_new.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-12-08<br>08:49:48</td><td>2025-12-10<br>08:53:21</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,'打包')" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+                <td>巴西</td><td>762</td><td>400185</td><td>APK新</td><td>com.win.pandas</td><td>demo.bet</td><td><button class="btn btn-blue btn-sm" data-icon="a13ff02c-11d1-4aa2-9c3e-5566d0f2a111.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.1.0.0</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apknew/demo.bet_new.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apknew/demo.bet_new.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-12-08<br>08:49:48</td><td>2025-12-10<br>08:53:21</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,mafiaBuildTip(this))" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
               </tr>
               <tr data-src="add" data-splash="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22750%22%20height%3D%221624%22%3E%3Crect%20width%3D%22750%22%20height%3D%221624%22%20fill%3D%22%23134e13%22/%3E%3Ctext%20x%3D%22375%22%20y%3D%22812%22%20font-size%3D%2296%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%3EDEMO%3C/text%3E%3C/svg%3E">
-                <td>巴西</td><td>762</td><td>400165</td><td>官方渠道</td><td>apk</td><td>com.lucky.br7pk</td><td>DEMO.com</td><td><button class="btn btn-blue btn-sm" data-icon="77cb4210-8a9e-4d61-9c2b-1f3aa9d0e222.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.0.5.2</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apkbase/demo.bet_400165.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apkbase/demo.bet_400165.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-11-04<br>02:56:07</td><td>2025-11-10<br>03:24:47</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,'打包')" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+                <td>巴西</td><td>762</td><td>400165</td><td>apk</td><td>com.lucky.br7pk</td><td>DEMO.com</td><td><button class="btn btn-blue btn-sm" data-icon="77cb4210-8a9e-4d61-9c2b-1f3aa9d0e222.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td>1.0.5.2</td><td><span class="dl-addr" data-full="https://cdn-b.example.com/s4/apkbase/demo.bet_400165.apk" onmouseenter="showTip(this,this.dataset.full)" onmouseleave="hideTip()"><a style="color:#52c41a;cursor:pointer">https://...</a></span><span class="copy-icon" onclick="copyTxt('https://cdn-b.example.com/s4/apkbase/demo.bet_400165.apk')" title="复制">⧉</span></td><td style="color:#52c41a;font-weight:500">打包完成</td><td style="color:#ff4d4f">打包完成</td><td>2025-11-04<br>02:56:07</td><td>2025-11-10<br>03:24:47</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,mafiaBuildTip(this))" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
+              </tr>
+              <tr data-src="add" data-splash="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22750%22%20height%3D%221624%22%3E%3Crect%20width%3D%22750%22%20height%3D%221624%22%20fill%3D%22%23555%22/%3E%3Ctext%20x%3D%22375%22%20y%3D%22812%22%20font-size%3D%2296%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%3EFAIL%3C/text%3E%3C/svg%3E">
+                <td>巴西</td><td>762</td><td>400197</td><td>失败示例包</td><td>com.qwe7fail.zxc</td><td>DEMO.com</td><td><button class="btn btn-blue btn-sm" data-icon="5b2e7c11-0f3a-4c8e-9d21-7a6b5c4d3e2f.zip" data-href="" onclick="maDownloadIconCell(this)">下载</button></td><td>APK</td><td class="muted">- -</td><td class="muted">- -</td><td style="color:#ff4d4f;font-weight:500">打包失败</td><td style="color:#ff4d4f">打包失败：APP启动图尺寸不符合 750 x 1624</td><td>2026-12-03<br>10:12:30</td><td>2026-12-03<br>10:20:41</td><td>admin555</td><td style="white-space:nowrap"><span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,'编辑')" onmouseleave="hideTip()" style="color:#0961BD">✎</span><span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,mafiaBuildTip(this))" onmouseleave="hideTip()" style="color:#52c41a">🔧</span><span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,'删除')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="pagination">
-          <div class="pg-info">共 <b id="mafia-total">5</b> 条数据</div>
+          <div class="pg-info">共 <b id="mafia-total">6</b> 条数据</div>
           <div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: 域名管理(新)（系统管理）· 马甲包管理二期：新增「封装马甲包域名池」页签 -->
+    <div id="pg-domain" style="display:none">
+      <style>
+        #pg-domain .dm-tabs{display:flex;gap:0;border-bottom:1px solid #e8e8e8;margin-bottom:14px;background:#fff;padding:0 12px;border-radius:6px 6px 0 0}
+        #pg-domain .dm-tab{padding:11px 18px;cursor:pointer;font-size:13px;color:#595959;border-bottom:2px solid transparent;margin-bottom:-1px}
+        #pg-domain .dm-tab.active{color:#0961BD;border-bottom-color:#0961BD;font-weight:500}
+        #pg-domain .dm-op{color:#0961BD;cursor:pointer;margin-right:10px;font-size:12px}
+        #pg-domain .dm-op.del{color:#ff4d4f}
+        #pg-domain .dm-st-on{color:#52c41a}
+        #pg-domain .dm-st-off{color:#8c8c8c}
+        #pg-domain .dm-cls-mjb{display:inline-block;padding:1px 6px;border-radius:10px;font-size:11px;background:#fff7e6;color:#d46b08;border:1px solid #ffd591}
+        #pg-domain .dm-batch{position:relative;display:inline-block}
+        #pg-domain .dm-tip-wrap{position:relative;display:inline-block}
+        #pg-domain .dm-tip-link{color:#ff4d4f;font-size:13px;cursor:default}
+        #pg-domain .dm-tip-pop{display:none;position:absolute;right:0;top:26px;width:420px;background:rgba(0,0,0,.85);color:#fff;font-size:12px;line-height:1.8;padding:10px 12px;border-radius:4px;z-index:60;text-align:left}
+        #pg-domain .dm-tip-wrap:hover .dm-tip-pop{display:block}
+      </style>
+      <div class="dm-tabs">
+        <span class="dm-tab active" data-p="dm-list" onclick="dmTab('list')">域名管理</span>
+        <span class="dm-tab" data-p="dm-pool" onclick="dmTab('pool')">封装马甲包域名池</span>
+      </div>
+      <!-- 页签一：域名管理（现有列表，原型仅保留与本需求相关的字段） -->
+      <div id="dm-panel-list">
+        <div class="filter-area">
+          <div class="filter-row">
+            <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select"><option>巴西</option></select></div>
+            <div class="filter-item"><span class="filter-label">商户：</span><select class="f-select" id="dm-f-merchant" onchange="dmRenderList()"><option>762</option><option>888</option></select></div>
+            <div class="filter-item"><span class="filter-label">域名分类：</span><select class="f-select" id="dm-f-cls" onchange="dmRenderList()"><option value="">全部</option><option>普通域名</option><option>马甲包域名</option></select></div>
+            <button class="btn btn-blue" onclick="dmRenderList()">查询</button>
+          </div>
+        </div>
+        <div class="action-bar" style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px">
+          <button class="btn btn-blue" onclick="dmOpenAdd()">添加域名</button>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr><th>序号</th><th>地区</th><th>商户</th><th>域名</th><th>域名分类</th><th>域名类型</th><th>最后操作时间</th><th>操作</th></tr></thead>
+          <tbody id="dm-list-tbody"></tbody></table>
+        </div>
+        <div class="pagination"><div class="pg-info">共 <b id="dm-list-total">0</b> 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
+        </div>
+      </div>
+      <!-- 页签二：封装马甲包域名池（新增） -->
+      <div id="dm-panel-pool" style="display:none">
+        <div class="filter-area">
+          <div class="filter-row">
+            <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select"><option>巴西</option></select></div>
+            <div class="filter-item"><span class="filter-label">商户：</span><select class="f-select" id="dm-p-merchant"><option>762</option><option>888</option></select></div>
+            <div class="filter-item"><span class="filter-label">状态：</span><select class="f-select" id="dm-p-status"><option value="">全部</option><option value="1">已加入</option><option value="0">未加入</option></select></div>
+            <div class="filter-item"><span class="filter-label">域名：</span><input class="f-input" id="dm-p-kw" placeholder="请输入"></div>
+            <button class="btn btn-blue" onclick="dmRenderPool()">查询</button>
+          </div>
+        </div>
+        <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-bottom:12px">
+          <span class="dm-tip-wrap"><span class="dm-tip-link">说明提示</span>
+            <div class="dm-tip-pop">1. 域名池与马甲包：域名池是马甲包可用的访问域名列表。将域名加入域名池后，马甲包启动时会自动从池内读取一个可用域名打开站点，更换域名无需重新打包。<br>2. 防封：只要池内有可正常访问的域名，即使部分域名被封，马甲包仍可继续使用；发现域名被封后请及时补充新域名。<br>3. 建议数量：建议至少加入 5 条域名，多个域名可提高可用性和稳定性。域名建议随机注册（如 qwe.com、asd.com、zxc.com），只解析一个前缀，不建议使用 www 或 @。</div>
+          </span>
+          <span class="dm-batch">
+            <button class="btn btn-blue" onclick="dmOpenBatch()">批量操作</button>
+          </span>
+        </div>
+        <div class="table-wrap"><div class="table-scroll">
+          <table><thead><tr><th style="width:40px"><input type="checkbox" id="dm-p-all" onchange="dmCheckAll(this)"></th><th>地区</th><th>商户</th><th>域名</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="dm-pool-tbody"></tbody></table>
+        </div>
+        <div class="pagination"><div class="pg-info">共 <b id="dm-pool-total">0</b> 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
         </div>
       </div>
     </div>
@@ -3890,7 +3962,7 @@ select.fs.ph{color:#bfbfbf}
     <div class="mb">
       <div class="fi"><span class="fl req">地区：</span><div class="fc"><select class="fs" id="mu-region"><option>巴西</option></select></div></div>
       <div class="fi"><span class="fl req">商户：</span><div class="fc"><select class="fs" id="mu-merchant"><option>762</option></select></div></div>
-      <div class="fi"><span class="fl">推广渠道：</span><div class="fc"><select class="fs" id="mu-channel"><option>全部</option></select></div></div>
+
       <div class="fi"><span class="fl req">包类型：</span><div class="fc"><select class="fs"><option>APK</option></select></div></div>
       <div class="fi"><span class="fl req">后台显示名称：</span><div class="fc"><input class="fin" id="mu-name" placeholder="请输入"></div></div>
       <div class="fi"><span class="fl req">上传APK包：</span><div class="fc">
@@ -3957,7 +4029,7 @@ select.fs.ph{color:#bfbfbf}
         <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1c6fe0;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700">i</span>
         <div>
           <div style="font-size:15px;font-weight:600;color:#262626;margin-bottom:8px">温馨提示</div>
-          <div style="font-size:13px;color:#8c8c8c">确认是否要开始打包？</div>
+          <div style="font-size:13px;color:#8c8c8c" id="mafia-build-msg">确认是否要开始打包？</div>
         </div>
       </div>
     </div>
@@ -4015,9 +4087,7 @@ select.fs.ph{color:#bfbfbf}
     <div class="mb" style="max-height:calc(90vh - 130px);overflow-y:auto">
       <div class="fi"><span class="fl req">地区：</span><div class="fc"><select class="fs" id="ma-region"><option>巴西</option></select></div></div>
       <div class="fi"><span class="fl req">商户：</span><div class="fc"><select class="fs" id="ma-merchant"><option>762</option></select></div></div>
-      <div class="fi"><span class="fl req">推广渠道：</span><div class="fc"><select class="fs" id="ma-channel">
-        <option>官方渠道</option><option>短信1000</option><option>DALI 5</option><option>DA LI 4</option><option>FB-22</option><option>106-快手</option><option>新kwai-快手</option>
-      </select></div></div>
+
       <div class="fi"><span class="fl req">包类型：</span><div class="fc"><select class="fs" id="ma-pkgtype"><option>APK</option></select></div></div>
       <div class="fi"><span class="fl req">后台显示名称：</span><div class="fc"><input class="fin" id="ma-name" placeholder="请输入"></div></div>
       <div class="fi"><span class="fl">配置选择：</span><div class="fc ma-cfg-wrap">
@@ -4029,7 +4099,7 @@ select.fs.ph{color:#bfbfbf}
       </div></div>
       <div class="fi"><span class="fl req">APP名称：</span><div class="fc"><input class="fin" id="ma-appname" placeholder="请输入"></div></div>
       <div class="fi"><span class="fl req">APK包名称：</span><div class="fc" style="gap:10px;flex-wrap:nowrap;align-items:flex-start">
-        <textarea class="fin" id="ma-pkgname" disabled placeholder="点击右侧「随机生成」自动生成"></textarea>
+        <textarea class="fin" id="ma-pkgname" disabled placeholder="点击右侧「随机生成」自动生成，如 com.xux2oook.jok"></textarea>
         <button class="btn btn-blue btn-sm" id="ma-genpkg-btn" style="flex-shrink:0" onclick="maGenPkgName()">随机生成</button>
       </div></div>
       <div class="fi"><span class="fl req">APP图标：</span><div class="fc" style="display:block">
@@ -4073,14 +4143,66 @@ select.fs.ph{color:#bfbfbf}
   <div class="modal" style="width:520px">
     <div class="mh"><span class="mt">操作说明</span><span class="mc" onclick="closeM('m-mafia-guide')">×</span></div>
     <div class="mb" style="font-size:13px;color:#595959;line-height:1.9">
-      <p><b>新增：</b>填写马甲包配置信息（地区/商户/推广渠道/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图（此时APK包名称由系统静默复用该配置本身的包名，无需填写）；保存后生成「待打包」记录，供后续执行打包。</p>
-      <p><b>🔧 打包：</b>对「待打包」「打包失败」的记录点击扳手图标发起打包，进入「打包中」，备注显示「正在准备打包素材」。</p>
-      <p><b>↻ 刷新 / ⊗ 取消：</b>「打包中」状态下操作图标变为刷新与取消，<b>进度不会自动切换，需运营手动点击「刷新」逐步推进</b>：第一次点击刷新，备注由「正在准备打包素材」变为「等待打包」；再次点击刷新，才正式完成打包（自动生成下载地址与母包版本，备注常驻显示「打包完成」）。取消可在打包中任意阶段点击，将终止本次打包，状态打回「待打包」，备注显示「已取消打包」，记录本身不受影响，可重新点击 🔧 发起打包。</p>
-      <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存。</p>
-      <p><b>🗑 删除：</b>删除该条配置；若已被推广渠道或官方渠道关联则不允许删除。</p>
+      <p><b>新增：</b>填写马甲包配置信息（地区/商户/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图（此时APK包名称由系统静默复用该配置本身的包名，无需填写）；保存后生成「待打包」记录。</p>
+      <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条已加入的域名（系统管理-域名管理(新)）。</p>
+      <p><b>打包进度：</b>确认打包后进入「打包中」，由系统自动推进：正在准备打包素材 → 等待打包 → 打包完成 / 打包失败（备注显示失败原因）。<b>↻ 刷新</b> 用于查看该条最新进度；<b>⊗ 取消</b> 可在打包中任意阶段终止本次打包，状态回到「待打包」，备注显示「已取消打包」。</p>
+      <p><b>选择马甲包：</b>首次打包成功生成下载地址后，即可在推广渠道管理中选择；之后重新打包、打包失败或取消打包，原下载地址继续可用。</p>
+      <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存；修改后需重新打包才会进入安装包。已使用该马甲包的推广渠道需重新保存方可生效。</p>
+      <p><b>🗑 删除：</b>删除该条配置；若已被推广渠道或官方渠道关联则不允许删除，请先在推广渠道中更换为其他马甲包。</p>
       <p><b>上传：</b>与「新增」不同，「上传」用于直接上传本地已成品的 APK 包，无需打包，上传后即刻可用。</p>
     </div>
     <div class="mf"><button class="btn btn-blue" onclick="closeM('m-mafia-guide')">我知道了</button></div>
+  </div>
+</div>
+
+<!-- 域名管理(新)：添加 / 编辑域名 -->
+<div class="overlay" id="m-dm-add">
+  <div class="modal" style="width:520px">
+    <div class="mh"><span class="mt" id="dm-add-title">添加域名</span><span class="mc" onclick="closeM('m-dm-add')">×</span></div>
+    <div class="mb">
+      <div class="fi"><span class="fl req">地区：</span><div class="fc"><select class="fs" id="dm-a-region"><option>巴西</option></select></div></div>
+      <div class="fi"><span class="fl req">商户：</span><div class="fc"><select class="fs" id="dm-a-merchant"><option>762</option><option>888</option></select></div></div>
+      <div class="fi"><span class="fl req">域名分类：</span><div class="fc"><div class="radio-g">
+        <label class="radio-item"><input type="radio" name="dm-a-cls" value="普通域名" checked onchange="dmClsChange()"> 普通域名</label>
+        <label class="radio-item"><input type="radio" name="dm-a-cls" value="马甲包域名" onchange="dmClsChange()"> 马甲包域名</label>
+      </div></div></div>
+      <div class="fi"><span class="fl req">域名类型：</span><div class="fc"><select class="fs" id="dm-a-type"></select></div></div>
+      <div class="fi" style="align-items:flex-start"><span class="fl req">域名：</span><div class="fc"><textarea class="fin" id="dm-a-domain" style="height:80px;padding:8px 12px;font-family:inherit" placeholder="至少添加一行域名，支持批量添加，最多20个，多个域名用英文逗号分割。例如：abc.com,abc.net,abc.xyz"></textarea></div></div>
+    </div>
+    <div class="mf"><button class="btn btn-white" onclick="closeM('m-dm-add')">取消</button><button class="btn btn-blue" onclick="dmSaveAdd()">确定</button></div>
+  </div>
+</div>
+<!-- 域名管理(新)：封装马甲包域名池 批量操作（对标熊猫：单选 加入/撤销 + 确定） -->
+<div class="overlay" id="m-dm-batch">
+  <div class="modal" style="width:420px">
+    <div class="mh"><span class="mt">批量操作</span><span class="mc" onclick="closeM('m-dm-batch')">×</span></div>
+    <div class="mb">
+      <div class="fi"><span class="fl">操作：</span><div class="fc" style="display:flex;gap:20px;align-items:center">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="dm-batch-act" value="join" checked>加入</label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="dm-batch-act" value="revoke">撤销</label>
+      </div></div>
+    </div>
+    <div class="mf" style="justify-content:flex-end">
+      <button class="btn btn-blue" onclick="dmBatchOk()">确定</button>
+    </div>
+  </div>
+</div>
+<!-- 域名管理(新)：通用二次确认（删除域名 / 加入、撤销域名池） -->
+<div class="overlay" id="m-dm-confirm">
+  <div class="modal" style="width:420px">
+    <div class="mb" style="padding:28px 28px 8px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1c6fe0;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700">i</span>
+        <div>
+          <div style="font-size:15px;font-weight:600;color:#262626;margin-bottom:8px">温馨提示</div>
+          <div style="font-size:13px;color:#8c8c8c" id="dm-cf-msg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mf" style="justify-content:flex-end;border-top:none;padding-top:8px">
+      <button class="btn btn-white" onclick="closeM('m-dm-confirm')">取消</button>
+      <button class="btn btn-blue" onclick="dmConfirmOk()">确定</button>
+    </div>
   </div>
 </div>
 
@@ -5391,7 +5513,7 @@ function apkMethod(radioEl, actId, addrId, nameId){
 const _origSwitchPage = switchPage;
 function switchPage(page, el){
   // hide all pages
-  ['pg-channel','pg-effect','pg-guide','pg-activity-list','pg-appstore','pg-account','pg-mafia','pg-withdraw','pg-cashback','pg-maudit','pg-worder','pg-warec','pg-announce','pg-inbox','pg-mlist','pg-mlog','pg-dorder','pg-sharemoney','pg-ufb','pg-paymethod','pg-sitecfg','pg-emdet'].forEach(function(id){
+  ['pg-channel','pg-effect','pg-guide','pg-activity-list','pg-appstore','pg-account','pg-mafia','pg-withdraw','pg-cashback','pg-maudit','pg-worder','pg-warec','pg-announce','pg-inbox','pg-mlist','pg-mlog','pg-dorder','pg-sharemoney','pg-ufb','pg-paymethod','pg-sitecfg','pg-emdet','pg-domain'].forEach(function(id){
     var p=document.getElementById(id); if(p) p.style.display='none';
   });
   // show requested
@@ -5425,9 +5547,10 @@ function switchPage(page, el){
     'ufb':'消息管理 / 用户反馈',
     'paymethod':'商户财务配置 / 支付方式管理',
     'sitecfg':'系统管理 / 系统设置',
-    'emdet':'会员管理 / 会员详情'
+    'emdet':'会员管理 / 会员详情',
+    'domain':'系统管理 / 域名管理(新)'
   };
-  const bcSec = {'channel':'DD后台管理','effect':'DD后台管理','guide':'DD后台管理','activity-list':'DD后台管理','appstore':'DD后台管理','account':'DD后台管理','mafia':'DD后台管理','withdraw':'DD后台管理','cashback':'DD后台管理','maudit':'DD后台管理','worder':'DD后台管理','warec':'DD后台管理','announce':'DD后台管理','inbox':'DD后台管理','mlist':'DD后台管理','mlog':'DD后台管理','dorder':'DD后台管理','sharemoney':'DD后台管理','ufb':'DD后台管理','paymethod':'DD后台管理','sitecfg':'DD后台管理','emdet':'DD后台管理'};
+  const bcSec = {'channel':'DD后台管理','effect':'DD后台管理','guide':'DD后台管理','activity-list':'DD后台管理','appstore':'DD后台管理','account':'DD后台管理','mafia':'DD后台管理','withdraw':'DD后台管理','cashback':'DD后台管理','maudit':'DD后台管理','worder':'DD后台管理','warec':'DD后台管理','announce':'DD后台管理','inbox':'DD后台管理','mlist':'DD后台管理','mlog':'DD后台管理','dorder':'DD后台管理','sharemoney':'DD后台管理','ufb':'DD后台管理','paymethod':'DD后台管理','sitecfg':'DD后台管理','emdet':'DD后台管理','domain':'DD后台管理'};
   const bcEl = document.getElementById('breadcrumb');
   if(bcEl){
     const txt = document.getElementById('bc-text');
@@ -5438,6 +5561,7 @@ function switchPage(page, el){
   if(page==='appstore') asRenderTable();
   if(page==='account') acctRender();
   if(page==='withdraw') wmRender();
+  if(page==='domain') dmRenderAll();
   if(page==='mlist') ngMlRender();
   if(page==='mlog') ngLogRender();
   if(page==='emdet') emDetRender();
@@ -5475,7 +5599,7 @@ const mafiaParsePool=[
 ];
 let mafiaPicked=null, mafiaMode='add', mafiaEditRow=null;
 let mafiaLocalIdSeq=100002; // 本地上传 包ID：6位数字，100001 起自增（示意数据已用至 100002）
-let mafiaAutoIdSeq=400196; // 自动打包（新增建档）包ID：6位数字，400001 起自增（示意数据已用至 400196）
+let mafiaAutoIdSeq=400197; // 自动打包（新增建档）包ID：6位数字，400001 起自增（示意数据已用至 400197）
 
 // 悬浮提示（下载完整地址 / 操作图标说明）
 function showTip(el,text){
@@ -5508,7 +5632,6 @@ function openMafiaUpload(){
   document.getElementById('mu-file').textContent='';
   document.getElementById('mu-region').value='巴西';
   document.getElementById('mu-merchant').value='762';
-  document.getElementById('mu-channel').value='全部';
   document.getElementById('mu-name').value='';
   const pb=document.getElementById('mu-parse');pb.style.display='none';pb.innerHTML='';
   openM('m-mafia-upload');
@@ -5521,10 +5644,9 @@ function openMafiaEdit(el){
   document.getElementById('mu-title').textContent='编辑马甲包';
   document.getElementById('mu-region').value=c[0].textContent.trim();
   document.getElementById('mu-merchant').value=c[1].textContent.trim();
-  document.getElementById('mu-channel').value='全部';
-  document.getElementById('mu-name').value=c[4].textContent.trim();
+  document.getElementById('mu-name').value=c[3].textContent.trim();
   // 用现有包信息预置；不重新上传则保持不变
-  mafiaPicked={pkg:c[5].textContent.trim(),app:c[6].textContent.trim(),id:c[2].textContent.trim(),ver:c[9].textContent.trim()};
+  mafiaPicked={pkg:c[4].textContent.trim(),app:c[5].textContent.trim(),id:c[2].textContent.trim(),ver:c[8].textContent.trim()};
   document.getElementById('mu-file').textContent='当前包：'+mafiaPicked.pkg+'（可重新上传替换）';
   const pb=document.getElementById('mu-parse');pb.style.display='none';pb.innerHTML='';
   openM('m-mafia-upload');
@@ -5546,7 +5668,7 @@ function saveMafiaUpload(){
   if(!name){toast('请填写后台显示名称',true);return;}
   if(!mafiaPicked){toast('请先上传合法的 APK 文件',true);return;}
   // 后台显示名称不允许重复（编辑时排除自身；包名称等允许重复）
-  const dup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==mafiaEditRow && r.children[4].textContent.trim()===name;});
+  const dup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==mafiaEditRow && r.children[3].textContent.trim()===name;});
   if(dup){toast('后台显示名称已存在，请修改',true);return;}
   const remark='本地上传';
   const region=document.getElementById('mu-region').value;
@@ -5559,17 +5681,17 @@ function saveMafiaUpload(){
   // 编辑模式：原地更新该行（包ID为系统生成，编辑不变）
   if(mafiaMode==='edit'&&mafiaEditRow){
     const c=mafiaEditRow.children;
-    c[0].textContent=region;c[1].textContent=merchant;c[4].textContent=name;
-    c[5].textContent=mafiaPicked.pkg;c[6].textContent=mafiaPicked.app;
-    c[10].innerHTML=mafiaDlInner(url);
-    c[12].innerHTML='<span class="src-tag">'+remark+'</span>';
-    c[14].innerHTML=tsBr;
+    c[0].textContent=region;c[1].textContent=merchant;c[3].textContent=name;
+    c[4].textContent=mafiaPicked.pkg;c[5].textContent=mafiaPicked.app;
+    c[9].innerHTML=mafiaDlInner(url);
+    c[11].innerHTML='<span class="src-tag">'+remark+'</span>';
+    c[13].innerHTML=tsBr;
     closeM('m-mafia-upload');toast('保存成功');return;
   }
   // 新增模式：插入新行；包ID由系统生成（非 APK 解析）
   const newId=String(++mafiaLocalIdSeq); // 系统生成：6位、100001 起自增
   const tr=document.createElement('tr');tr.style.background='#f6ffed';
-  tr.innerHTML='<td>'+region+'</td><td>'+merchant+'</td><td>'+newId+'</td><td class="muted">- -</td><td>'+name+'</td>'+
+  tr.innerHTML='<td>'+region+'</td><td>'+merchant+'</td><td>'+newId+'</td><td>'+name+'</td>'+
     '<td>'+mafiaPicked.pkg+'</td><td>'+mafiaPicked.app+'</td><td class="muted">- -</td><td>APK</td><td class="muted">- -</td>'+
     '<td>'+mafiaDlInner(url)+'</td><td class="muted">- -</td>'+
     '<td><span class="src-tag">'+remark+'</span></td>'+
@@ -5671,68 +5793,79 @@ document.addEventListener('mousedown',function(e){
   if(p&&p.classList.contains('show')&&!p.contains(e.target)&&box&&!box.contains(e.target))dtCloseP();
 });
 
-// ─── 马甲包管理：打包（自动打包行，演示机制）───
-// 状态流转（全部手动推进，不自动切换）：
-//   待打包 --🔧打包--> 打包中·正在准备打包素材 --点↻刷新--> 打包中·等待打包 --再点↻刷新--> 打包完成(备注常驻「打包完成」)
-//   打包中任意阶段 --⊗取消--> 待打包(备注: 已取消打包)
+// ─── 马甲包管理：打包（自动打包行）───
+// 规则：确认打包后由后台自动推进（正在准备打包素材 → 等待打包 → 打包完成 / 打包失败）；列表不轮询，点「↻ 刷新」拉取该行最新状态。
+// 原型以计时模拟后台：确认后约 5 秒进入「等待打包」，约 10 秒进入「打包完成」。
 let mafiaBuildRow=null, mafiaCancelRow=null;
-
+const MAFIA_STAGE_WAIT_MS=5000, MAFIA_STAGE_DONE_MS=10000;
+// 🔧 悬浮文字：打包完成 / 打包失败 的记录显示「重新打包」
+function mafiaBuildTip(el){
+  const row=el.closest('tr'); const p=row?row.children[10].textContent.trim():'';
+  return (p==='打包完成'||p==='打包失败')?'重新打包':'打包';
+}
 function mafiaAutoOpIdle(){
   return '<span class="op-ic" onclick="openMafiaEdit(this)" onmouseenter="showTip(this,\'编辑\')" onmouseleave="hideTip()" style="color:#0961BD">✎</span>'+
-    '<span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,\'打包\')" onmouseleave="hideTip()" style="color:#52c41a">🔧</span>'+
+    '<span class="op-ic" onclick="mafiaAskBuild(this)" onmouseenter="showTip(this,mafiaBuildTip(this))" onmouseleave="hideTip()" style="color:#52c41a">🔧</span>'+
     '<span class="op-ic" onclick="mafiaAskDel(this)" onmouseenter="showTip(this,\'删除\')" onmouseleave="hideTip()" style="color:#ff4d4f">🗑</span>';
 }
 function mafiaAutoOpPackaging(){
   return '<span class="op-ic" onclick="mafiaRefreshStatus(this)" onmouseenter="showTip(this,\'刷新\')" onmouseleave="hideTip()" style="color:#0961BD">↻</span>'+
     '<span class="op-ic" onclick="mafiaAskCancel(this)" onmouseenter="showTip(this,\'取消打包\')" onmouseleave="hideTip()" style="color:#ff4d4f">⊗</span>';
 }
-function mafiaAskBuild(el){mafiaBuildRow=el.closest('tr');openM('m-mafia-build');}
+// 打包前置校验：所属商户的封装马甲包域名池至少 1 条「已加入」域名
+function mafiaPoolReady(merchant){
+  return dmData.some(function(d){return d.cls==='马甲包域名'&&d.merchant===merchant&&d.joined;});
+}
+function mafiaAskBuild(el){
+  mafiaBuildRow=el.closest('tr');
+  const p=mafiaBuildRow.children[10].textContent.trim();
+  document.getElementById('mafia-build-msg').textContent=(p==='打包完成'||p==='打包失败')?'确认是否重新打包？':'确认是否要开始打包？';
+  openM('m-mafia-build');
+}
 function mafiaConfirmBuild(){
   closeM('m-mafia-build');
   if(!mafiaBuildRow){return;}
   const row=mafiaBuildRow;mafiaBuildRow=null;
-  const progCell=row.children[11], remarkCell=row.children[12], opCell=row.children[16];
+  if(!mafiaPoolReady(row.children[1].textContent.trim())){
+    toast('封装马甲包域名池暂无已加入的域名，请先前往 系统管理-域名管理(新) 加入后再打包',true);return;
+  }
+  const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.className='';progCell.style.color='#fa8c16';progCell.style.fontWeight='500';progCell.textContent='打包中';
   remarkCell.className='';remarkCell.style.color='#ff4d4f';remarkCell.textContent='正在准备打包素材';
   opCell.innerHTML=mafiaAutoOpPackaging();
-  row.setAttribute('data-pkg-stage','preparing'); // 打包中子阶段，仅靠点击「刷新」手动推进
+  row.setAttribute('data-pkg-start',String(Date.now()));
   toast('已开始打包');
 }
-// 点击「刷新」手动推进打包子阶段：正在准备打包素材 → 等待打包 → 打包完成
+// 「↻ 刷新」：拉取该行最新状态（不弹 toast）
 function mafiaRefreshStatus(el){
-  // 点击刷新仅静默推进/刷新状态，不弹 toast 提示
   const row=el.closest('tr');
-  const stage=row.getAttribute('data-pkg-stage');
-  const remarkCell=row.children[12];
-  if(stage==='preparing'){
-    remarkCell.textContent='等待打包';
-    row.setAttribute('data-pkg-stage','waiting');
-  }else if(stage==='waiting'){
-    mafiaFinishPackaging(row);
-  }
-  // 非打包中状态（理论上刷新图标不会出现）：无操作
+  const st=Number(row.getAttribute('data-pkg-start')||0);
+  if(!st){return;}
+  const ms=Date.now()-st;
+  if(ms>=MAFIA_STAGE_DONE_MS){mafiaFinishPackaging(row);}
+  else if(ms>=MAFIA_STAGE_WAIT_MS){row.children[11].textContent='等待打包';}
 }
 function mafiaFinishPackaging(row){
-  row.removeAttribute('data-pkg-stage');
-  const progCell=row.children[11], remarkCell=row.children[12], opCell=row.children[16];
+  row.removeAttribute('data-pkg-start');
+  const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.style.color='#52c41a';progCell.textContent='打包完成';
-  remarkCell.style.color='#ff4d4f';remarkCell.textContent='打包完成'; // 打包完成后备注常驻显示，不自动恢复为「-」
+  remarkCell.style.color='#ff4d4f';remarkCell.textContent='打包完成'; // 常驻，直到再次打包或取消
   opCell.innerHTML=mafiaAutoOpIdle();
-  // 首次打包完成：生成母包版本 / 下载地址（若之前为「- -」占位）
-  const verCell=row.children[9];
+  // 首次打包完成：生成母包版本 / 下载地址；已有则保持不变
+  const verCell=row.children[8];
   if(verCell.textContent.trim()==='- -'){verCell.className='';verCell.textContent='1.0.0.'+Math.floor(Math.random()*9+1);}
-  const urlCell=row.children[10];
+  const urlCell=row.children[9];
   if(urlCell.textContent.trim()==='- -'){
-    const appname=row.children[6].textContent.trim();
+    const appname=row.children[5].textContent.trim();
     const idv=row.children[2].textContent.trim();
     const url=mafiaBuildUrl({app:appname,id:idv});
     urlCell.className='';urlCell.innerHTML=mafiaDlInner(url);
-    // 首次打包完成，生成下载地址后才联动加入「选择马甲包」下拉，供推广渠道管理选用
+    // 首次生成下载地址后加入「选择马甲包」下拉；之后无论打包进度如何均保持可选
     if(row.getAttribute('data-src')==='add'){
       const sel=document.getElementById('mafia-select');
       if(sel){
-        const dispName=row.children[4].textContent.trim();
-        const apkFile=appname.replace(/\s/g,'')+'_'+idv+'.apk'; // 与 mafiaBuildUrl 生成规则一致的 apk 文件名
+        const dispName=row.children[3].textContent.trim();
+        const apkFile=appname.replace(/\s/g,'')+'_'+idv+'.apk';
         const opt=document.createElement('option');
         opt.value=dispName+'|'+url+'|'+apkFile;
         opt.textContent=dispName;
@@ -5746,8 +5879,8 @@ function mafiaConfirmCancel(){
   closeM('m-mafia-cancel');
   if(!mafiaCancelRow){return;}
   const row=mafiaCancelRow;mafiaCancelRow=null;
-  row.removeAttribute('data-pkg-stage');
-  const progCell=row.children[11], remarkCell=row.children[12], opCell=row.children[16];
+  row.removeAttribute('data-pkg-start');
+  const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.className='';progCell.style.color='#8c8c8c';progCell.style.fontWeight='500';progCell.textContent='待打包';
   remarkCell.className='';remarkCell.style.color='#ff4d4f';remarkCell.textContent='已取消打包';
   opCell.innerHTML=mafiaAutoOpIdle();
@@ -5761,12 +5894,12 @@ function maGetTemplates(){
   const rows=document.querySelectorAll('#mafia-tbody tr[data-src="add"]');
   const list=[];
   rows.forEach(function(r){
-    const iconBtn=r.children[7].querySelector('[data-icon]');
+    const iconBtn=r.children[6].querySelector('[data-icon]');
     list.push({
-      name:r.children[4].textContent.trim(),
+      name:r.children[3].textContent.trim(),
       icon:iconBtn?iconBtn.getAttribute('data-icon'):'',
       splash:r.getAttribute('data-splash')||'',
-      pkg:r.children[5].textContent.trim()
+      pkg:r.children[4].textContent.trim()
     });
   });
   return list;
@@ -5785,7 +5918,6 @@ function maRenderSplash(src){
 function maResetForm(){
   document.getElementById('ma-region').value='巴西';
   document.getElementById('ma-merchant').value='762';
-  document.getElementById('ma-channel').value='官方渠道';
   document.getElementById('ma-pkgtype').value='APK';
   document.getElementById('ma-name').value='';
   document.getElementById('ma-appname').value='';
@@ -5812,11 +5944,10 @@ function openMafiaAddEdit(row){
   const c=row.children;
   document.getElementById('ma-region').value=c[0].textContent.trim();
   document.getElementById('ma-merchant').value=c[1].textContent.trim();
-  document.getElementById('ma-channel').value=c[3].textContent.trim();
-  document.getElementById('ma-name').value=c[4].textContent.trim();
-  document.getElementById('ma-pkgname').value=c[5].textContent.trim();
-  document.getElementById('ma-appname').value=c[6].textContent.trim();
-  const iconBtn=c[7].querySelector('[data-icon]');
+  document.getElementById('ma-name').value=c[3].textContent.trim();
+  document.getElementById('ma-pkgname').value=c[4].textContent.trim();
+  document.getElementById('ma-appname').value=c[5].textContent.trim();
+  const iconBtn=c[6].querySelector('[data-icon]');
   if(iconBtn){maIconUrl=iconBtn.getAttribute('data-href')||'';maSetIconName(iconBtn.getAttribute('data-icon'));}
   const sp=row.getAttribute('data-splash');
   if(sp){maSplashData=sp;maRenderSplash(sp);}
@@ -5859,10 +5990,11 @@ function maApplyTemplate(t){
 }
 function maGenPkgName(){
   if(document.querySelector('input[name="ma-cfg"]:checked').value==='read'){return;} // 读取配置下随机生成不生效
+  // 规则：com.第2段.第3段；第2、3段为小写字母+数字随机组合，长度各自随机 3~8 位，首字符必须为小写字母
   const letters='abcdefghijklmnopqrstuvwxyz';
   const alnum=letters+'0123456789';
-  function rnd(n){let s=letters[Math.floor(Math.random()*letters.length)];for(let i=1;i<n;i++)s+=alnum[Math.floor(Math.random()*alnum.length)];return s;}
-  document.getElementById('ma-pkgname').value='com.'+rnd(8)+'.'+rnd(3);
+  function seg(){const n=3+Math.floor(Math.random()*6);let s=letters[Math.floor(Math.random()*letters.length)];for(let i=1;i<n;i++)s+=alnum[Math.floor(Math.random()*alnum.length)];return s;}
+  document.getElementById('ma-pkgname').value='com.'+seg()+'.'+seg();
 }
 function maIconFileChange(input){
   const f=input.files&&input.files[0];
@@ -5904,7 +6036,6 @@ function maDownloadIconCell(btn){
 function saveMafiaAdd(){
   const region=document.getElementById('ma-region').value;
   const merchant=document.getElementById('ma-merchant').value;
-  const channel=document.getElementById('ma-channel').value;
   const pkgtype=document.getElementById('ma-pkgtype').value;
   const name=document.getElementById('ma-name').value.trim();
   const appname=document.getElementById('ma-appname').value.trim();
@@ -5913,7 +6044,7 @@ function saveMafiaAdd(){
   const pkgname=cfgMode==='read' ? maTemplatePkg : document.getElementById('ma-pkgname').value.trim();
   const iconName=document.getElementById('ma-icon-name').textContent.trim();
   if(!name){toast('请填写后台显示名称',true);return;}
-  const dup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==maEditRow && r.children[4].textContent.trim()===name;});
+  const dup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==maEditRow && r.children[3].textContent.trim()===name;});
   if(dup){toast('后台显示名称已存在，请修改',true);return;}
   if(!appname){toast('请填写APP名称',true);return;}
   if(cfgMode==='read'){
@@ -5921,7 +6052,7 @@ function saveMafiaAdd(){
   }else{
     if(!pkgname){toast('请点击「随机生成」生成APK包名称',true);return;}
   }
-  if(!/^([a-zA-Z][a-zA-Z0-9_]*\.)+[a-zA-Z][a-zA-Z0-9_]*$/.test(pkgname)){toast('APK包名称格式异常，请重新生成',true);return;}
+  if(cfgMode!=='read' && !/^com\.[a-z][a-z0-9]{2,7}\.[a-z][a-z0-9]{2,7}$/.test(pkgname)){toast('APK包名称格式异常，请重新生成',true);return;}
   if(iconName==='未上传'){toast('请上传APP图标压缩包',true);return;}
   if(!maSplashData){toast('请上传APP启动图',true);return;}
   const now=new Date();
@@ -5930,10 +6061,10 @@ function saveMafiaAdd(){
   const iconCell='<button class="btn btn-blue btn-sm" data-icon="'+iconName+'" data-href="'+maIconUrl+'" onclick="maDownloadIconCell(this)">下载</button>';
   if(maMode==='edit'&&maEditRow){
     const c=maEditRow.children;
-    c[0].textContent=region;c[1].textContent=merchant;c[3].textContent=channel;c[4].textContent=name;
-    c[5].textContent=pkgname;c[6].textContent=appname;
-    c[7].innerHTML=iconCell;
-    c[14].innerHTML=tsBr;
+    c[0].textContent=region;c[1].textContent=merchant;c[3].textContent=name;
+    c[4].textContent=pkgname;c[5].textContent=appname;
+    c[6].innerHTML=iconCell;
+    c[13].innerHTML=tsBr;
     maEditRow.setAttribute('data-splash',maSplashData);
     closeMafiaAdd();toast('保存成功');return;
   }
@@ -5941,7 +6072,7 @@ function saveMafiaAdd(){
   const tr=document.createElement('tr');tr.style.background='#f6ffed';
   tr.setAttribute('data-src','add');
   tr.setAttribute('data-splash',maSplashData);
-  tr.innerHTML='<td>'+region+'</td><td>'+merchant+'</td><td>'+newId+'</td><td>'+channel+'</td><td>'+name+'</td>'+
+  tr.innerHTML='<td>'+region+'</td><td>'+merchant+'</td><td>'+newId+'</td><td>'+name+'</td>'+
     '<td>'+pkgname+'</td><td>'+appname+'</td><td>'+iconCell+'</td><td>'+pkgtype+'</td><td class="muted">- -</td>'+
     '<td class="muted">- -</td>'+
     '<td style="color:#8c8c8c;font-weight:500">待打包</td>'+
@@ -5954,6 +6085,125 @@ function saveMafiaAdd(){
   // 待执行打包（🔧）生成下载地址后，才会联动加入（见 mafiaConfirmBuild）
   closeMafiaAdd();
   toast('新增成功');
+}
+
+// ─── 域名管理(新)：域名列表 + 封装马甲包域名池（马甲包管理二期）───
+// 马甲包域名：域名类型仅「主域名」；新添加默认「未加入」域名池；删除域名同步移出域名池。
+var DM_TYPES=['主域名','推广域名','防封谷歌页域名','防封苹果页域名','防封主域名'];
+var dmSeq=6;
+var dmData=[
+  {id:1,region:'巴西',merchant:'762',domain:'https://mjb1-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-20 10:21:05',joined:true},
+  {id:2,region:'巴西',merchant:'762',domain:'https://mjb2-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-20 10:21:05',joined:true},
+  {id:3,region:'巴西',merchant:'762',domain:'https://mjb3-demo.cc',cls:'马甲包域名',type:'主域名',time:'2026-11-28 15:02:44',joined:false},
+  {id:4,region:'巴西',merchant:'762',domain:'https://h501.demo.cc',cls:'普通域名',type:'主域名',time:'2026-07-31 00:28:09',joined:false},
+  {id:5,region:'巴西',merchant:'762',domain:'https://h5.demo.cc',cls:'普通域名',type:'推广域名',time:'2026-07-31 00:35:21',joined:false},
+  {id:6,region:'巴西',merchant:'762',domain:'https://app-google.demo.cc',cls:'普通域名',type:'防封谷歌页域名',time:'2026-07-31 00:44:31',joined:false}
+];
+var dmEditId=null, dmConfirmFn=null;
+function dmNow(){var n=new Date(),p=function(x){return String(x).padStart(2,'0');};return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());}
+function dmTab(k){
+  document.querySelectorAll('#pg-domain .dm-tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-p')==='dm-'+k);});
+  document.getElementById('dm-panel-list').style.display=k==='list'?'':'none';
+  document.getElementById('dm-panel-pool').style.display=k==='pool'?'':'none';
+  dmRenderAll();
+}
+function dmRenderAll(){dmRenderList();dmRenderPool();}
+function dmRenderList(){
+  var m=document.getElementById('dm-f-merchant').value, c=document.getElementById('dm-f-cls').value;
+  var rows=dmData.filter(function(d){return d.merchant===m&&(!c||d.cls===c);});
+  document.getElementById('dm-list-tbody').innerHTML=rows.map(function(d,i){
+    var cls=d.cls==='马甲包域名'?'<span class="dm-cls-mjb">马甲包域名</span>':'普通域名';
+    return '<tr><td>'+(i+1)+'</td><td>'+d.region+'</td><td>'+d.merchant+'</td><td>'+d.domain+'</td><td>'+cls+'</td><td>'+d.type+'</td><td>'+d.time.replace(' ','<br>')+'</td>'+
+      '<td><span class="dm-op" onclick="dmOpenEdit('+d.id+')">编辑</span><span class="dm-op del" onclick="dmAskDel('+d.id+')">删除</span></td></tr>';
+  }).join('')||'<tr><td colspan="8" style="text-align:center;color:#bbb">暂无数据</td></tr>';
+  document.getElementById('dm-list-total').textContent=rows.length;
+}
+function dmPoolRows(){
+  var m=document.getElementById('dm-p-merchant').value, st=document.getElementById('dm-p-status').value, kw=document.getElementById('dm-p-kw').value.trim();
+  return dmData.filter(function(d){return d.cls==='马甲包域名'&&d.merchant===m&&(st===''||String(d.joined?1:0)===st)&&(!kw||d.domain.indexOf(kw)>-1);});
+}
+function dmRenderPool(){
+  var rows=dmPoolRows();
+  document.getElementById('dm-pool-tbody').innerHTML=rows.map(function(d){
+    var st=d.joined?'<span class="dm-st-on">已加入</span>':'<span class="dm-st-off">未加入</span>';
+    var op=d.joined?'<span class="dm-op del" onclick="dmAskRevoke(['+d.id+'])">撤销</span>':'<span class="dm-op" onclick="dmJoin(['+d.id+'])">加入</span>';
+    return '<tr><td><input type="checkbox" class="dm-p-ck" value="'+d.id+'"></td><td>'+d.region+'</td><td>'+d.merchant+'</td><td>'+d.domain+'</td><td>'+st+'</td><td>'+op+'</td></tr>';
+  }).join('')||'<tr><td colspan="6" style="text-align:center;color:#bbb">暂无数据</td></tr>';
+  document.getElementById('dm-pool-total').textContent=rows.length;
+  document.getElementById('dm-p-all').checked=false;
+}
+function dmCheckAll(el){document.querySelectorAll('#dm-pool-tbody .dm-p-ck').forEach(function(c){c.checked=el.checked;});}
+function dmCheckedIds(){return Array.prototype.map.call(document.querySelectorAll('#dm-pool-tbody .dm-p-ck:checked'),function(c){return Number(c.value);});}
+function dmOpenBatch(){
+  if(!dmCheckedIds().length){toast('未选择任何可修改项！',true);return;}
+  document.querySelector('input[name="dm-batch-act"][value="join"]').checked=true;
+  openM('m-dm-batch');
+}
+function dmBatchOk(){
+  var ids=dmCheckedIds(), join=document.querySelector('input[name="dm-batch-act"]:checked').value==='join';
+  dmData.forEach(function(d){if(ids.indexOf(d.id)>-1)d.joined=join;});
+  closeM('m-dm-batch');dmRenderPool();toast('操作成功');
+}
+function dmJoin(ids){
+  document.getElementById('dm-cf-msg').textContent='确定要加入吗？';
+  dmConfirmFn=function(){dmData.forEach(function(d){if(ids.indexOf(d.id)>-1)d.joined=true;});dmRenderPool();toast('加入成功');};
+  openM('m-dm-confirm');
+}
+function dmAskRevoke(ids){
+  document.getElementById('dm-cf-msg').textContent='确定要撤销吗？';
+  dmConfirmFn=function(){dmData.forEach(function(d){if(ids.indexOf(d.id)>-1)d.joined=false;});dmRenderPool();toast('撤销成功');};
+  openM('m-dm-confirm');
+}
+function dmAskDel(id){
+  document.getElementById('dm-cf-msg').textContent='确认是否要删除该域名？';
+  dmConfirmFn=function(){dmData=dmData.filter(function(d){return d.id!==id;});dmRenderAll();toast('删除成功');};
+  openM('m-dm-confirm');
+}
+function dmConfirmOk(){closeM('m-dm-confirm');if(dmConfirmFn){var f=dmConfirmFn;dmConfirmFn=null;f();}}
+// 域名分类=马甲包域名 → 域名类型仅「主域名」并自动选中；普通域名 → 全部类型
+function dmClsChange(keepType){
+  var cls=document.querySelector('input[name="dm-a-cls"]:checked').value;
+  var sel=document.getElementById('dm-a-type');
+  if(cls==='马甲包域名'){sel.innerHTML='<option>主域名</option>';sel.value='主域名';}
+  else{sel.innerHTML='<option value="">请选择域名类型</option>'+DM_TYPES.map(function(t){return '<option>'+t+'</option>';}).join('');sel.value=keepType||'';}
+}
+function dmOpenAdd(){
+  dmEditId=null;
+  document.getElementById('dm-add-title').textContent='添加域名';
+  document.getElementById('dm-a-merchant').value=document.getElementById('dm-f-merchant').value;
+  document.querySelector('input[name="dm-a-cls"][value="普通域名"]').checked=true;
+  dmClsChange();
+  var ta=document.getElementById('dm-a-domain');ta.value='';ta.disabled=false;
+  openM('m-dm-add');
+}
+function dmOpenEdit(id){
+  var d=dmData.find(function(x){return x.id===id;}); if(!d) return;
+  dmEditId=id;
+  document.getElementById('dm-add-title').textContent='编辑域名';
+  document.getElementById('dm-a-merchant').value=d.merchant;
+  document.querySelector('input[name="dm-a-cls"][value="'+d.cls+'"]').checked=true;
+  dmClsChange(d.type);
+  var ta=document.getElementById('dm-a-domain');ta.value=d.domain.replace(/^https?:\/\//,'');ta.disabled=true;
+  openM('m-dm-add');
+}
+function dmSaveAdd(){
+  var cls=document.querySelector('input[name="dm-a-cls"]:checked').value;
+  var type=document.getElementById('dm-a-type').value;
+  var merchant=document.getElementById('dm-a-merchant').value;
+  if(!type){toast('请选择域名类型',true);return;}
+  if(dmEditId!==null){
+    var d=dmData.find(function(x){return x.id===dmEditId;});
+    var wasMjb=d.cls==='马甲包域名';
+    d.cls=cls;d.type=type;d.merchant=merchant;d.time=dmNow();
+    if(cls!=='马甲包域名'){d.joined=false;} else if(!wasMjb){d.joined=false;}
+    closeM('m-dm-add');dmRenderAll();toast('保存成功');return;
+  }
+  var list=document.getElementById('dm-a-domain').value.split(/[,\n]/).map(function(s){return s.trim();}).filter(Boolean);
+  if(!list.length){toast('请输入域名',true);return;}
+  if(list.length>20){toast('最多添加20个域名',true);return;}
+  var t=dmNow();
+  list.forEach(function(x){dmData.unshift({id:++dmSeq,region:'巴西',merchant:merchant,domain:'https://'+x.replace(/^https?:\/\//,''),cls:cls,type:type,time:t,joined:false});});
+  closeM('m-dm-add');dmRenderAll();toast('添加成功');
 }
 
 // ─── 账号管理：软删除 + 二次确认 + 本人保护 ───
