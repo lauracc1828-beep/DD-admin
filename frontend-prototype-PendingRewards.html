@@ -115,6 +115,13 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
 .chk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .chk-row .why{margin-top:0;min-width:0}
 .chk-row .go2{height:26px;padding:0 10px}
+/* 签到卡片区分：同卡片结构，加橙色浅渐变底 + 细描边、名称前日历图标、按钮实心 */
+.card.chk{background:linear-gradient(100deg,rgba(230,150,27,.16) 0%,rgba(230,150,27,.04) 55%,var(--tabs) 100%);box-shadow:inset 0 0 0 1px rgba(230,150,27,.28)}
+.card.chk .c-tt{display:flex;align-items:center;gap:6px}
+.card.chk .c-tt .ci{flex:none;width:16px;height:16px;color:var(--warn)}
+.card.chk .c-tt .ci svg{width:16px;height:16px;display:block}
+.card.chk .go2{background:var(--warn);color:#1a1a1a;border-color:var(--warn)}
+.card.chk .go2:active{opacity:.85}
 
 /* 原因（11px；待解锁橙 #E6961B，受限红 #FF4D4F） */
 .why{margin-top:6px}
@@ -350,8 +357,9 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>时间</td><td>不显示</td></tr>
         <tr><td>金额</td><td>会员当前签到等级第 {N} 天的奖励金额，每次请求列表时按当时的签到等级和天数计算</td></tr>
         <tr><td>第 {N} 天</td><td>与签到页一致：连续签到时为上次签到天数 + 1，第 7 天之后回到第 1 天；断签为第 1 天</td></tr>
-        <tr><td>说明行</td><td>日历图标 +「今日签到即可领取」，不显示进度</td></tr>
-        <tr><td>按钮</td><td>卡片内「去签到」，进入签到页；返回待领取页时重新请求列表，已签到则不再显示</td></tr>
+        <tr><td>样式</td><td>与其他待解锁卡片同结构（左侧橙色竖条、字号、金额色），另作区分：卡片底色为橙色浅渐变（左深右浅）+ 1px 橙色细描边；名称前加日历图标（橙色）</td></tr>
+        <tr><td>说明行</td><td>「今日签到即可领取」（橙色文字，无图标），不显示进度</td></tr>
+        <tr><td>按钮</td><td>卡片内「去签到」，橙色实心按钮（其他「去充值」为描边按钮），进入签到页；返回待领取页时重新请求列表，已签到则不再显示</td></tr>
         <tr><td>统计</td><td>计入待领取总金额、待解锁金额、待解锁条数（筛选、分组标题）</td></tr>
         <tr><td>一键领取</td><td>不提交签到奖励，不计入「有 {N} 项奖励暂不可领取」的条数</td></tr>
         <tr><td>首页横条、页签红点</td><td>首页待领取横条金额包含签到奖励；「待领取」页签红点规则不变，可签到时计为有待领取奖励</td></tr>
@@ -556,9 +564,9 @@ function render(){
     if(S.f!=='all'&&S.f!==c) return;
     var list=DATA.filter(function(x){return cat(x)===c}); if(!list.length) return;
     var cards=list.map(function(x){
-      if(x.chk) return '<div class="card lock"><div class="c-top"><div class="c-tt"><span class="nm">'+tr(x.n)+'</span></div><div class="c-amt">'+money(x.a)+'</div></div>'+
+      if(x.chk) return '<div class="card lock chk"><div class="c-top"><div class="c-tt"><i class="ci">'+CAL_IC+'</i><span class="nm">'+tr(x.n)+'</span></div><div class="c-amt">'+money(x.a)+'</div></div>'+
         '<div class="c-sub">'+trTxt('sChk',{d:x.d,lv:x.lv})+'</div>'+
-        '<div class="chk-row"><div class="why lock"><p><i>'+CAL_IC+'</i><span>'+tr('chkTip')+'</span></p></div><button class="go2" onclick="toast(trTxt(\'toChk\'))">'+tr('goChk')+'</button></div></div>';
+        '<div class="chk-row"><div class="why lock"><p><span>'+tr('chkTip')+'</span></p></div><button class="go2" onclick="toast(trTxt(\'toChk\'))">'+tr('goChk')+'</button></div></div>';
       var r=reasonOf(x), err=r==='OTHER';
       var src=typeof x.s==='string'?x.s:trTxt(x.s.k,{v:x.s.v});
       var why=r?'<div class="why '+(err?'no':c)+'"><p><i>'+(c==='lock'&&!err?LOCK_IC:'!')+'</i><span>'+tr(r,x.rv)+'</span></p></div>':'';
