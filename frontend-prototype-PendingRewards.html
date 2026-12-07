@@ -205,6 +205,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <button class="on" data-v="mix">三类都有</button>
         <button data-v="ok">全部可领取</button>
         <button data-v="nook">无可领取（有待解锁）</button>
+        <button data-v="chkonly">待解锁仅签到</button>
         <button data-v="onlyno">仅有受限</button>
         <button data-v="empty">无记录</button>
         <button data-v="err">加载失败</button>
@@ -267,8 +268,8 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>分类筛选</td><td>新增：全部 / 可领取 / 待解锁 / 受限，括号内为条数；条数为 0 的不显示；默认「全部」</td></tr>
         <tr><td>列表</td><td>表格改为按分类分组的卡片列表，分组顺序：可领取 → 待解锁 → 受限</td></tr>
         <tr><td>分组标题</td><td>分类名 +「N 笔」；右侧：可领取、受限显示「共 R$ 合计」；待解锁在有可领取且有充值类待解锁时显示「去充值」，其余情况显示「共 R$ 合计」</td></tr>
-        <tr><td>待解锁说明行</td><td>有可领取时，待解锁分组标题下显示「满足下方条件，可领 R$ 待解锁合计」</td></tr>
-        <tr><td>签到奖励卡片</td><td>新增：会员今天可以签到时，待解锁分组第一条固定显示签到奖励，卡片内「去签到」进入签到页，见四、签到奖励</td></tr>
+        <tr><td>待解锁说明行</td><td>有可领取且有充值类待解锁时，待解锁分组标题下显示「满足下方条件，可领 R$ 待解锁合计」；待解锁只有签到时不显示</td></tr>
+        <tr><td>签到奖励卡片</td><td>新增：会员今天可以签到时，待解锁分组最后一条固定显示签到奖励，卡片内「去签到」进入签到页，见四、签到奖励</td></tr>
         <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
         <tr><td>待解锁条件文案</td><td>待解锁 4 条原因改为条件描述，只用于待领取页，见三、分类与条件 / 原因</td></tr>
         <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
@@ -298,7 +299,9 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <thead><tr><th style="width:20%">状态</th><th style="width:44%">顶部</th><th>列表</th></tr></thead>
       <tbody>
         <tr><td>有可领取</td><td>可直接领取 R$ 合计；「一键领取」</td><td>三个分组按顺序显示</td></tr>
-        <tr><td>无可领取、有待解锁</td><td>橙色提示条「满足条件可解锁 R$ 待解锁合计」；有充值类待解锁时「去充值」，只有签到时「去签到」</td><td>待解锁分组不显示「去充值」和说明行</td></tr>
+        <tr><td>有可领取、待解锁只有签到</td><td>可直接领取 R$ 合计；「一键领取」</td><td>待解锁分组只有签到卡片；分组标题右侧显示「共 R$ 签到金额」，不显示「去充值」和说明行</td></tr>
+        <tr><td>无可领取、有充值类待解锁</td><td>橙色提示条「满足条件可解锁 R$ 待解锁合计」（含签到金额）；「去充值」</td><td>待解锁分组不显示「去充值」和说明行</td></tr>
+        <tr><td>无可领取、待解锁只有签到</td><td>橙色提示条「今日签到可领 R$ 签到金额」；主按钮「去签到」，进入签到页</td><td>待解锁分组只有签到卡片，不显示「去充值」和说明行；有受限时受限分组照常显示</td></tr>
         <tr><td>仅有受限</td><td>「暂无可直接领取的奖励」；「一键领取」置灰</td><td>只有受限分组</td></tr>
         <tr><td>无记录</td><td>总金额 R$ 0,00，「暂无可直接领取的奖励」，「一键领取」置灰，筛选只有「全部 (0)」</td><td>空状态</td></tr>
         <tr><td>加载失败</td><td>总金额 R$ 0,00，「暂无可直接领取的奖励」，「一键领取」置灰，不显示筛选</td><td>「加载失败，点击重试」</td></tr>
@@ -351,7 +354,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
       <tbody>
         <tr><td>显示条件</td><td>同时满足：有进行中的签到活动；会员符合活动参与条件、参与层级，未被「同登录IP参与人数」排除；会员签到等级不是 V0；今天未签到。<br>申领终端、申领限制不影响显示，也不显示相关提示。</td></tr>
-        <tr><td>位置</td><td>待解锁分组第一条，不参与按时间排序；筛选「待解锁」时同样在第一条</td></tr>
+        <tr><td>位置</td><td>待解锁分组最后一条，不参与按时间排序；筛选「待解锁」时同样在最后一条</td></tr>
         <tr><td>名称</td><td>签到活动名称（系统默认「签到奖励」）</td></tr>
         <tr><td>来源</td><td>第 {N} 天 · {签到等级}；签到等级取后台「前端显示等级名称」，未填时显示 V1~V5</td></tr>
         <tr><td>时间</td><td>不显示</td></tr>
@@ -421,7 +424,8 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
       <tbody>
         <tr><td>顶部</td><td>待领取总金额</td><td>Total pendente</td></tr>
         <tr><td>顶部</td><td>可直接领取</td><td>Resgatável agora</td></tr>
-        <tr><td>顶部 · 无可领取有待解锁</td><td>满足条件可解锁 R$ {金额}</td><td>Cumpra as condições e libere R$ {valor}</td></tr>
+        <tr><td>顶部 · 无可领取有充值类待解锁</td><td>满足条件可解锁 R$ {金额}</td><td>Cumpra as condições e libere R$ {valor}</td></tr>
+        <tr><td>顶部 · 无可领取且待解锁只有签到</td><td>今日签到可领 R$ {金额}</td><td>Faça check-in e ganhe R$ {valor}</td></tr>
         <tr><td>顶部 / 置灰按钮提示</td><td>暂无可直接领取的奖励</td><td>Nenhum bônus disponível para resgatar agora</td></tr>
         <tr><td>主按钮</td><td>一键领取</td><td>Resgatar Tudo</td></tr>
         <tr><td>主按钮 / 分组按钮</td><td>去充值</td><td>Depositar</td></tr>
@@ -467,6 +471,7 @@ var I18N={
   DEPOSIT_COUNT:['最近 {d} 天充值需达到 {c} 次','Requer {c} depósitos nos últimos {d} dias'],
   DEPOSIT_AMOUNT:['最近 {d} 天累计充值需达到 R$ {a}','Requer depósito total de R$ {a} nos últimos {d} dias'],
   lockS:['满足下方条件，可领 {v}','Cumpra as condições e libere {v}'],
+  chkOnly:['今日签到可领 {v}','Faça check-in e ganhe {v}'],
   nChk:['签到奖励','Recompensa de Check-in'], sChk:['第 {d} 天 · {lv}','Dia {d} · {lv}'],
   chkTip:['今日签到即可领取','Faça check-in hoje'], goChk:['去签到','Check-in'], toChk:['（原型）进入签到页','（原型）进入签到页'],
   VIP_AUDIENCE:['只需充值一笔任意金额，即可领取','Basta fazer um depósito de qualquer valor para resgatar'],
@@ -526,7 +531,7 @@ var SRC=[
 ];
 var LOCK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var LOCK=['FIRST_DEPOSIT','DEPOSIT_COUNT','DEPOSIT_AMOUNT','VIP_AUDIENCE'];
-// 签到提醒：会员今天可签到时固定放在待解锁第一条（金额 = 当前签到等级第 d 天的奖励）
+// 签到提醒：会员今天可签到时固定放在待解锁最后一条（金额 = 当前签到等级第 d 天的奖励）
 var CHK={chk:1, n:'nChk', a:0.50, d:3, lv:'V1'};
 var CAL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
 var S={lang:'zh',data:'mix',dep:'0',big:'0',net:'ok',chk:'1',f:'all'};
@@ -542,6 +547,7 @@ function load(){
     if(S.data==='ok') return !x.r;
     if(S.data==='nook') return !!x.r;
     if(S.data==='onlyno') return !!x.r&&LOCK.indexOf(x.r)<0;
+    if(S.data==='chkonly') return !x.r||LOCK.indexOf(x.r)<0; // 可领取 + 受限，待解锁只剩签到
     return true;
   });
   // 无记录、加载失败两种演示不带签到
@@ -549,7 +555,7 @@ function load(){
   S.f='all'; render();
 }
 function render(){
-  DATA.sort(function(a,b){return ORDER[cat(a)]-ORDER[cat(b)]||(b.chk?1:0)-(a.chk?1:0)||(a.t<b.t?1:-1)});
+  DATA.sort(function(a,b){return ORDER[cat(a)]-ORDER[cat(b)]||(a.chk?1:0)-(b.chk?1:0)||(a.t<b.t?1:-1)});
   var cnt={all:DATA.length,ok:0,lock:0,no:0}, amt={ok:0,lock:0,no:0};
   DATA.forEach(function(x){var c=cat(x);cnt[c]++;amt[c]+=x.a});
   var depLock=DATA.some(function(x){return cat(x)==='lock'&&!x.chk}); // 有充值类待解锁
@@ -582,7 +588,7 @@ function render(){
     // 三个分类同一层级：分组标题 + 卡片；待解锁只多一个「去充值」和一行说明
     html+='<div class="grp-hd '+c+'"><span><i></i>'+tr(GRP[c])+'<em class="gc">'+tr('nItems',{n:list.length})+'</em></span>'+
       (c==='lock'&&cnt.ok&&depLock?'<button class="go2" onclick="toast(trTxt(\'toDep\'))">'+tr('go')+'</button>':'<b class="ga"><span>'+tr('gTotal')+'</span> R$ '+money(amt[c])+'</b>')+'</div>';
-    if(c==='lock'&&cnt.ok) html+='<div class="grp-tip">'+tr('lockS',{v:'<b>R$ '+money(amt.lock)+'</b>'})+'</div>';
+    if(c==='lock'&&cnt.ok&&depLock) html+='<div class="grp-tip">'+tr('lockS',{v:'<b>R$ '+money(amt.lock)+'</b>'})+'</div>';
     html+=cards;
   });
   var sh=S.f==='all'?DATA:DATA.filter(function(x){return cat(x)===S.f});
@@ -595,7 +601,7 @@ function render(){
   document.getElementById('noOk').style.display=amt.ok?'none':'';
   // 无可领取但有待解锁：顶部改为充值引导，主按钮变「去充值」
   var guide=!cnt.ok&&cnt.lock>0, cb=document.getElementById('cbtn');
-  document.getElementById('noOk').innerHTML=guide?tr('noOkLock',{v:'<b>R$ '+money(amt.lock)+'</b>'}):tr('noOk');
+  document.getElementById('noOk').innerHTML=guide?tr(depLock?'noOkLock':'chkOnly',{v:'<b>R$ '+money(amt.lock)+'</b>'}):tr('noOk');
   cb.innerHTML=guide?tr(depLock?'go':'goChk'):tr('claimAll'); // 待解锁只有签到时主按钮为「去签到」
   cb.classList.toggle('off',!cnt.ok&&!guide);
   document.getElementById('sum').classList.toggle('guide',guide);
