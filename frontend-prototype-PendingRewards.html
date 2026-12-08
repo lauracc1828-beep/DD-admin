@@ -259,6 +259,61 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     <h2>【H5】待领取页改版</h2>
     <div class="d">入口：优惠 → 待领取（Pendente）</div>
 
+    <h3>本次补充（2026-12-08）· 新增签到提醒与文案调整</h3>
+    <p class="d">会员今天可以签到时（与签到页「可签到」一致），待领取页显示一条签到奖励，引导会员去签到。签到奖励只做展示、统计和跳转，不参与领取。待领取列表接口在可签到时返回签到奖励（活动名称、第几天、签到等级、金额）。左侧「签到」可切换演示。</p>
+    <h4>签到卡片</h4>
+    <table>
+      <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>位置</td><td>待解锁分组最后一条（筛选「待解锁」时同样在最后一条）</td></tr>
+        <tr><td>名称</td><td>签到活动名称</td></tr>
+        <tr><td>来源</td><td>第 {N} 天 · {签到等级}，与签到页显示一致；不显示时间</td></tr>
+        <tr><td>金额</td><td>今天签到可得金额，与签到页一致</td></tr>
+        <tr><td>说明行</td><td>今日签到即可领取（橙色文字，无图标，无进度）</td></tr>
+        <tr><td>按钮</td><td>「去签到」，橙色实心按钮，进入签到页；返回待领取页时重新请求列表，已签到则不再显示</td></tr>
+        <tr><td>样式</td><td>与其他待解锁卡片同结构；另加橙色浅渐变底 + 1px 橙色细描边，名称前加橙色日历图标</td></tr>
+      </tbody>
+    </table>
+    <h4>统计</h4>
+    <table>
+      <thead><tr><th style="width:44%">位置</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td>待领取总金额、首页待领取横条</td><td>包含签到金额</td></tr>
+        <tr><td>待解锁分组「共 R$」、条数（筛选、分组标题）</td><td>包含签到</td></tr>
+        <tr><td>顶部提示条、待解锁说明行的金额</td><td>不含签到</td></tr>
+        <tr><td>一键领取</td><td>不提交签到奖励，不计入「有 {N} 项奖励暂不可领取」</td></tr>
+        <tr><td>「待领取」页签红点</td><td>可签到时算有待领取奖励</td></tr>
+      </tbody>
+    </table>
+    <h4>待解锁只有签到时</h4>
+    <table>
+      <thead><tr><th style="width:20%">状态</th><th>显示</th></tr></thead>
+      <tbody>
+        <tr><td>有可领取</td><td>顶部不变；待解锁分组标题右侧显示「共 R$ 签到金额」，不显示「去充值」和说明行</td></tr>
+        <tr><td>无可领取</td><td>顶部提示条「今日签到可领 R$ {签到金额}」，主按钮「去签到」，进入签到页；待解锁分组不显示「去充值」和说明行</td></tr>
+      </tbody>
+    </table>
+    <p class="d">待解锁还有其他奖励时，顶部提示条、主按钮、说明行与不可签到时相同。</p>
+    <h4>文案调整</h4>
+    <p class="d">以下两处沿用现有词条，替换词条内容（中文、葡语都替换）：</p>
+    <table>
+      <thead><tr><th style="width:20%">位置</th><th style="width:11%;white-space:nowrap">词条</th><th style="width:33%">现状</th><th>改动</th></tr></thead>
+      <tbody>
+        <tr><td>顶部提示条（无可领取、有待解锁）</td><td style="white-space:nowrap">340033</td><td>Nada para resgatar agora. Cumpra as condições de depósito e libere {amt}</td><td>满足条件可解锁 {amt}<br>Cumpra as condições e libere {amt}</td></tr>
+        <tr><td>待解锁说明行</td><td style="white-space:nowrap">340042</td><td>Valor a desbloquear {amt}: cumpra a condição de depósito abaixo para resgatar</td><td>满足下方条件，可领 {amt}<br>Cumpra as condições e libere {amt}</td></tr>
+      </tbody>
+    </table>
+    <h4>新增文案</h4>
+    <table>
+      <thead><tr><th style="width:30%">位置</th><th style="width:30%">中文</th><th>葡语</th></tr></thead>
+      <tbody>
+        <tr><td>顶部提示条（无可领取、待解锁只有签到）</td><td>今日签到可领 R$ {金额}</td><td>Faça check-in e ganhe R$ {valor}</td></tr>
+        <tr><td>签到卡片 · 来源</td><td>第 {N} 天 · {签到等级}</td><td>Dia {N} · {nível}</td></tr>
+        <tr><td>签到卡片 · 说明行</td><td>今日签到即可领取</td><td>Faça check-in hoje</td></tr>
+        <tr><td>签到卡片按钮 / 主按钮</td><td>去签到</td><td>Check-in</td></tr>
+      </tbody>
+    </table>
+
     <h3>一、页面改动</h3>
     <table>
       <thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
@@ -269,7 +324,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>列表</td><td>表格改为按分类分组的卡片列表，分组顺序：可领取 → 待解锁 → 受限</td></tr>
         <tr><td>分组标题</td><td>分类名 +「N 笔」；右侧：可领取、受限显示「共 R$ 合计」；待解锁在有可领取且有充值类待解锁时显示「去充值」，其余情况显示「共 R$ 合计」</td></tr>
         <tr><td>待解锁说明行</td><td>有可领取且有充值类待解锁时，待解锁分组标题下显示「满足下方条件，可领 R$ 充值类待解锁合计」（不含签到）；待解锁只有签到时不显示</td></tr>
-        <tr><td>签到奖励卡片</td><td>新增：会员今天可以签到时，待解锁分组最后一条固定显示签到奖励，卡片内「去签到」进入签到页，见四、签到奖励</td></tr>
+        <tr><td>签到奖励卡片</td><td>新增：会员今天可以签到时，待解锁分组最后一条固定显示签到奖励，卡片内「去签到」进入签到页，见顶部「本次补充」</td></tr>
         <tr><td>奖励卡片</td><td>名称、金额、来源 · 时间；待解锁卡片下方显示充值条件和当前进度，受限卡片下方显示原因；左侧色条区分分类（绿 / 橙 / 灰），受限卡片文字置灰</td></tr>
         <tr><td>待解锁条件文案</td><td>待解锁 4 条原因改为条件描述，只用于待领取页，见三、分类与条件 / 原因</td></tr>
         <tr><td>待解锁进度</td><td>新增，充值条件下方：进度条 +「已充值 / 目标」，已充值数值橙色加粗。累计金额条件显示金额，充值次数、首充、VIP 受众条件显示次数</td></tr>
@@ -349,25 +404,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     </table>
 
     <h3>四、签到奖励</h3>
-    <p class="d">会员今天可以签到时，在待解锁分组固定给出一条签到奖励，提醒会员去签到。签到奖励不按其他奖励的分类、条件、原因逻辑处理。</p>
-    <table>
-      <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
-      <tbody>
-        <tr><td>显示条件</td><td>同时满足：有进行中的签到活动；会员符合活动参与条件、参与层级，未被「同登录IP参与人数」排除；会员签到等级不是 V0；今天未签到。<br>申领终端、申领限制不影响显示，也不显示相关提示。</td></tr>
-        <tr><td>位置</td><td>待解锁分组最后一条，不参与按时间排序；筛选「待解锁」时同样在最后一条</td></tr>
-        <tr><td>名称</td><td>签到活动名称（系统默认「签到奖励」）</td></tr>
-        <tr><td>来源</td><td>第 {N} 天 · {签到等级}；签到等级取后台「前端显示等级名称」，未填时显示 V1~V5</td></tr>
-        <tr><td>时间</td><td>不显示</td></tr>
-        <tr><td>金额</td><td>会员当前签到等级第 {N} 天的奖励金额，每次请求列表时按当时的签到等级和天数计算</td></tr>
-        <tr><td>第 {N} 天</td><td>与签到页一致：连续签到时为上次签到天数 + 1，第 7 天之后回到第 1 天；断签为第 1 天</td></tr>
-        <tr><td>样式</td><td>与其他待解锁卡片同结构（左侧橙色竖条、字号、金额色），另作区分：卡片底色为橙色浅渐变（左深右浅）+ 1px 橙色细描边；名称前加日历图标（橙色）</td></tr>
-        <tr><td>说明行</td><td>「今日签到即可领取」（橙色文字，无图标），不显示进度</td></tr>
-        <tr><td>按钮</td><td>卡片内「去签到」，橙色实心按钮（其他「去充值」为描边按钮），进入签到页；返回待领取页时重新请求列表，已签到则不再显示</td></tr>
-        <tr><td>统计</td><td>计入待领取总金额、待解锁分组「共 R$」和条数（筛选、分组标题）；不计入顶部橙色提示条和待解锁说明行的金额，待解锁有其他奖励时这两处显示与不可签到时相同</td></tr>
-        <tr><td>一键领取</td><td>不提交签到奖励，不计入「有 {N} 项奖励暂不可领取」的条数</td></tr>
-        <tr><td>首页横条、页签红点</td><td>首页待领取横条金额包含签到奖励；「待领取」页签红点规则不变，可签到时计为有待领取奖励</td></tr>
-      </tbody>
-    </table>
+    <p class="d">见顶部「本次补充（2026-12-08）」。</p>
 
     <h3>五、卡片字段</h3>
     <table>
@@ -379,7 +416,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>金额</td><td>两位小数，千分位「.」、小数位「,」，卡片不带 R$</td></tr>
       </tbody>
     </table>
-    <p class="d">奖励范围沿用《待领取奖励优化》：活动奖励（救援金、神秘彩金、充值，领取方式为手动领取）、VIP 未领取奖励、返水（未领取返水合并为 1 条）；本次新增签到奖励提醒，字段见四、签到奖励。</p>
+    <p class="d">奖励范围沿用《待领取奖励优化》：活动奖励（救援金、神秘彩金、充值，领取方式为手动领取）、VIP 未领取奖励、返水（未领取返水合并为 1 条）；本次新增签到奖励提醒，见顶部「本次补充」。</p>
 
     <h3>六、数据与接口</h3>
     <table>
@@ -414,7 +451,6 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>停留页面期间奖励过期、被回收或在其他页面领取</td><td>一键领取时按最新状态处理：已失效的奖励不计入到账、从列表移出，不计入失败条数</td></tr>
         <tr><td>停留页面期间充值到账、待解锁条件已满足</td><td>一键领取时该奖励正常领取到账；未领取前列表仍按进入页面时的分类显示</td></tr>
         <tr><td>一条奖励同时不满足多项条件</td><td>只显示后台配置顺序中的第一项条件及其进度；满足后再进入页面按下一项归类</td></tr>
-        <tr><td>停留页面期间签到等级变化或跨天</td><td>列表仍按进入页面时显示；重新进入或刷新页面按最新等级、天数计算，跨天后按新一天是否可签到显示</td></tr>
       </tbody>
     </table>
 
@@ -450,16 +486,6 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>轻提示</td><td>奖励暂不可领取，原因见列表</td><td>Bônus indisponível. Veja o motivo na lista.</td></tr>
       </tbody>
     </table>
-    <h4>替换现有文案</h4>
-    <p>以下两处沿用现有词条，词条内容替换为本表文案，中文、葡语都替换：</p>
-    <table>
-      <thead><tr><th style="width:20%">位置</th><th style="width:11%;white-space:nowrap">词条</th><th style="width:35%">现状</th><th>改动</th></tr></thead>
-      <tbody>
-        <tr><td>顶部 · 无可领取有充值类待解锁</td><td style="white-space:nowrap">340033</td><td>Nada para resgatar agora. Cumpra as condições de depósito e libere {amt}</td><td>满足条件可解锁 {amt}<br>Cumpra as condições e libere {amt}</td></tr>
-        <tr><td>待解锁说明行</td><td style="white-space:nowrap">340042</td><td>Valor a desbloquear {amt}: cumpra a condição de depósito abaixo para resgatar</td><td>满足下方条件，可领 {amt}<br>Cumpra as condições e libere {amt}</td></tr>
-      </tbody>
-    </table>
-    <p>设计稿内文案以本节为准，A1 待解锁说明行、A3 顶部提示条按本节文案出稿；「可领取」葡语统一用 Resgatável / Resgatar。</p>
   </div>
 </div>
 
