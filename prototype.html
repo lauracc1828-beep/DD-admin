@@ -4192,7 +4192,7 @@ select.fs.ph{color:#bfbfbf}
   <div class="modal" style="width:520px">
     <div class="mh"><span class="mt">操作说明</span><span class="mc" onclick="closeM('m-mafia-guide')">×</span></div>
     <div class="mb" style="font-size:13px;color:#595959;line-height:1.9">
-      <p><b>新增：</b>填写马甲包配置信息（地区/商户/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图（此时APK包名称由系统静默复用该配置本身的包名，无需填写）；保存后生成「待打包」记录。</p>
+      <p><b>新增：</b>填写马甲包配置信息（地区/商户/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图（APK包名称全局唯一，不读取，仍需点击「随机生成」）；保存后生成「待打包」记录。</p>
       <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条已加入的域名（系统管理-域名管理(新)）。</p>
       <p><b>打包进度：</b>确认打包后进入「打包中」，由系统自动推进：正在准备打包素材 → 等待打包 → 打包完成 / 打包失败（打包服务异常未生成安装包，可直接重新打包）。<b>↻ 刷新</b> 用于查看该条最新进度；<b>⊗ 取消</b> 可在打包中任意阶段终止本次打包，状态回到「待打包」，备注显示「已取消打包」。</p>
       <p><b>选择马甲包：</b>首次打包成功生成下载地址后，即可在推广渠道管理中选择；之后重新打包、打包失败或取消打包，原下载地址继续可用。</p>
@@ -6074,21 +6074,15 @@ function closeMafiaAdd(){closeM('m-mafia-add');}
 function maConfigChange(){
   const v=document.querySelector('input[name="ma-cfg"]:checked').value;
   const sel=document.getElementById('ma-cfg-tpl');
-  const genBtn=document.getElementById('ma-genpkg-btn');
-  const pkgInput=document.getElementById('ma-pkgname');
   if(v==='read'){
     const tpls=maGetTemplates();
     if(!tpls.length){sel.style.display='none';toast('暂无可复用的已有配置',true);document.querySelector('input[name="ma-cfg"][value="default"]').checked=true;return;}
     sel.innerHTML=tpls.map(function(t){return '<option>'+t.name+'</option>';}).join('');
     sel.style.display='';
-    genBtn.disabled=true; // 读取配置：包名称由系统静默复用母包配置，随机生成不生效
-    pkgInput.value='';
+    // 读取配置只带入图标 / 启动图；APK包名称全局唯一，不读取，保持当前值，仍需「随机生成」
     maApplyTemplate(tpls[0]);
   }else{
     sel.style.display='none';
-    genBtn.disabled=false;
-    pkgInput.value='';
-    maTemplatePkg='';
     // 默认配置：清空已带入的图标/启动图，需重新上传
     maIconUrl='';maSetIconName('');maSplashData='';maRenderSplash('');
   }
@@ -6099,14 +6093,11 @@ function maTemplateChange(){
   if(t) maApplyTemplate(t);
 }
 function maApplyTemplate(t){
-  // 读取配置：带入 APP图标 / APP启动图，且 APK包名称静默复用该母包配置本身的包名（界面留空、置灰，不展示）
+  // 读取配置：仅带入 APP图标 / APP启动图（APK包名称不读取）
   maIconUrl='';maSetIconName(t.icon);
   maSplashData=t.splash;maRenderSplash(t.splash);
-  maTemplatePkg=t.pkg||'';
-  document.getElementById('ma-pkgname').value='';
 }
 function maGenPkgName(){
-  if(document.querySelector('input[name="ma-cfg"]:checked').value==='read'){return;} // 读取配置下随机生成不生效
   // 规则：com.第2段.第3段；第2、3段为小写字母+数字随机组合，长度各自随机 3~8 位，首字符必须为小写字母
   const letters='abcdefghijklmnopqrstuvwxyz';
   const alnum=letters+'0123456789';
@@ -6157,19 +6148,17 @@ function saveMafiaAdd(){
   const name=document.getElementById('ma-name').value.trim();
   const appname=document.getElementById('ma-appname').value.trim();
   const cfgMode=document.querySelector('input[name="ma-cfg"]:checked').value;
-  // 读取配置：包名称静默复用所选母包配置本身的包名（界面不展示、不可编辑）；默认配置：取「随机生成」写入的值
-  const pkgname=cfgMode==='read' ? maTemplatePkg : document.getElementById('ma-pkgname').value.trim();
+  // APK包名称全局唯一：不随「读取配置」复用，默认配置 / 读取配置均取「随机生成」写入的值
+  const pkgname=document.getElementById('ma-pkgname').value.trim();
   const iconName=document.getElementById('ma-icon-name').textContent.trim();
   if(!name){toast('请填写后台显示名称',true);return;}
   const dup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==maEditRow && r.children[3].textContent.trim()===name;});
   if(dup){toast('后台显示名称已存在，请修改',true);return;}
   if(!appname){toast('请填写APP名称',true);return;}
-  if(cfgMode==='read'){
-    if(!pkgname){toast('读取配置异常：未获取到母包包名，请重新选择',true);return;}
-  }else{
-    if(!pkgname){toast('请点击「随机生成」生成APK包名称',true);return;}
-  }
-  if(cfgMode!=='read' && !/^com\.[a-z][a-z0-9]{2,7}\.[a-z][a-z0-9]{2,7}$/.test(pkgname)){toast('APK包名称格式异常，请重新生成',true);return;}
+  if(!pkgname){toast('请点击「随机生成」生成APK包名称',true);return;}
+  if(!/^com\.[a-z][a-z0-9]{2,7}\.[a-z][a-z0-9]{2,7}$/.test(pkgname)){toast('APK包名称格式异常，请重新生成',true);return;}
+  const pkgDup=Array.prototype.some.call(document.querySelectorAll('#mafia-tbody tr'),function(r){return r!==maEditRow && r.children[4].textContent.trim()===pkgname;});
+  if(pkgDup){toast('APK包名称已存在，请重新生成',true);return;}
   if(iconName==='未上传'){toast('请上传APP图标压缩包',true);return;}
   if(!maSplashData){toast('请上传APP启动图',true);return;}
   const now=new Date();
