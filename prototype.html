@@ -4196,7 +4196,7 @@ select.fs.ph{color:#bfbfbf}
       <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条已加入的域名（系统管理-域名管理(新)）。</p>
       <p><b>打包进度：</b>确认打包后进入「打包中」，由系统自动推进：正在准备打包素材 → 等待打包 → 打包完成 / 打包失败（打包服务异常未生成安装包，可直接重新打包）。<b>↻ 刷新</b> 用于查看该条最新进度；<b>⊗ 取消</b> 可在打包中任意阶段终止本次打包，状态回到「待打包」，备注显示「已取消打包」。</p>
       <p><b>选择马甲包：</b>首次打包成功生成下载地址后，即可在推广渠道管理中选择；之后重新打包、打包失败或取消打包，原下载地址继续可用。</p>
-      <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存；修改后需重新打包才会进入安装包。已使用该马甲包的推广渠道需重新保存方可生效。</p>
+      <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存（APP名称、APK包名称不可修改）；修改后需重新打包才会进入安装包。已使用该马甲包的推广渠道需重新保存方可生效。</p>
       <p><b>🗑 删除：</b>删除该条配置；若已被推广渠道或官方渠道关联则不允许删除，请先在推广渠道中更换为其他马甲包。</p>
       <p><b>上传：</b>与「新增」不同，「上传」用于直接上传本地已成品的 APK 包，无需打包，上传后即刻可用。</p>
     </div>
@@ -6040,6 +6040,7 @@ function maResetForm(){
   document.getElementById('ma-appname').value='';
   document.getElementById('ma-pkgname').value='';
   document.getElementById('ma-genpkg-btn').disabled=false;
+  document.getElementById('ma-appname').disabled=false;
   document.querySelector('input[name="ma-cfg"][value="default"]').checked=true;
   document.getElementById('ma-cfg-tpl').style.display='none';
   document.getElementById('ma-cfg-tpl').innerHTML='';
@@ -6064,6 +6065,9 @@ function openMafiaAddEdit(row){
   document.getElementById('ma-name').value=c[3].textContent.trim();
   document.getElementById('ma-pkgname').value=c[4].textContent.trim();
   document.getElementById('ma-appname').value=c[5].textContent.trim();
+  // 编辑：APP名称、APK包名称不可编辑（置灰；随机生成禁用）
+  document.getElementById('ma-appname').disabled=true;
+  document.getElementById('ma-genpkg-btn').disabled=true;
   const iconBtn=c[6].querySelector('[data-icon]');
   if(iconBtn){maIconUrl=iconBtn.getAttribute('data-href')||'';maSetIconName(iconBtn.getAttribute('data-icon'));}
   const sp=row.getAttribute('data-splash');

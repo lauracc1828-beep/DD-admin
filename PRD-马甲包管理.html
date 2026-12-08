@@ -344,7 +344,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <!-- 十一 -->
 <div class="section-card" id="s11">
 <h2>十一、「新增/编辑」弹窗字段说明</h2>
-<p>点击列表「新增」按钮弹出表单；「编辑」弹窗字段与「新增」完全一致，并预填该条已有信息。字段及说明如下：</p>
+<p>点击列表「新增」按钮弹出表单；「编辑」弹窗字段与「新增」完全一致，并预填该条已有信息，其中 <b>APP名称、APK包名称不可编辑</b>。字段及说明如下：</p>
 <table>
   <thead><tr><th>字段</th><th>控件</th><th>必填</th><th>选项 / 说明</th></tr></thead>
   <tbody>
@@ -353,8 +353,8 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
     <tr><td>包类型</td><td>下拉</td><td><span class="tag tag-req">必填</span></td><td>当前选项仅 <code>APK</code> 一项，同一期。</td></tr>
     <tr><td>后台显示名称</td><td>输入框</td><td><span class="tag tag-req">必填</span></td><td>运营自定义识别名，<b>全局唯一</b>（校验规则同一期 3.2，编辑排除自身），展示于列表与前台「选择马甲包」下拉。</td></tr>
     <tr><td>配置选择</td><td>单选</td><td><span class="tag tag-opt">选填</span>（默认「默认配置」）</td><td><b>默认配置：</b>APP图标、APP启动图均为空，需运营重新上传；APK包名称需点击「随机生成」写入。<br><b>读取配置：</b>选中后右侧出现「已有配置」下拉，选择后自动带入该配置的 APP图标、APP启动图；<b>APK包名称不读取</b>，仍需点击「随机生成」；APP名称仍需运营手动填写。详见第十二节。</td></tr>
-    <tr><td>APP名称</td><td>输入框</td><td><span class="tag tag-req">必填</span></td><td>运营手动填写，用于列表「APP名称」列展示，不因「读取配置」自动带入。</td></tr>
-    <tr><td>APK包名称</td><td>文本域（<b>始终置灰、禁止手动输入</b>） + 「随机生成」按钮</td><td><span class="tag tag-req">必填</span></td><td>Android 包名格式（如 <code>com.xxx.xxx</code>）。<b>包名全局唯一</b>，每个马甲包独立生成，不随「配置选择」读取或复用。文本框禁止手动输入，仅可点击「随机生成」由系统写入包名，生成规则见下方「APK包名称生成规则」；每次点击重新生成并覆盖。「默认配置」「读取配置」下规则相同。</td></tr>
+    <tr><td>APP名称</td><td>输入框</td><td><span class="tag tag-req">必填</span></td><td>运营手动填写，用于列表「APP名称」列展示，不因「读取配置」自动带入。<b>编辑时置灰，不可修改。</b></td></tr>
+    <tr><td>APK包名称</td><td>文本域（<b>始终置灰、禁止手动输入</b>） + 「随机生成」按钮</td><td><span class="tag tag-req">必填</span></td><td>Android 包名格式（如 <code>com.xxx.xxx</code>）。<b>包名全局唯一</b>，每个马甲包独立生成，不随「配置选择」读取或复用。文本框禁止手动输入，仅可点击「随机生成」由系统写入包名，生成规则见下方「APK包名称生成规则」；每次点击重新生成并覆盖。「默认配置」「读取配置」下规则相同。<b>编辑时文本框置灰、「随机生成」按钮禁用，不可修改。</b></td></tr>
     <tr><td>APP图标</td><td>文件上传（.zip）</td><td><span class="tag tag-req">必填</span></td><td>点击「上传」选择图标压缩包（.zip），上传后以文件名（绿色下划线）展示；「下载」用于下载已上传的图标包；「图标工厂」跳转外部图标生成工具（本期示意，不接入真实工具）。提示文案：「前往图标工厂生成图标，下载压缩包，再把压缩包上传上去」。</td></tr>
     <tr><td>APP启动图</td><td>图片上传（JPG/PNG）</td><td><span class="tag tag-req">必填</span></td><td>点击「上传图片」选择本地图片，上传后左侧缩略图预览；「预览」（绿色文字链接，仅上传后出现）弹出大图预览弹窗，支持「最大化」查看。尺寸建议：<b>750 x 1624</b>。</td></tr>
   </tbody>
@@ -386,7 +386,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <li>切回「默认配置」时，已带入的 APP图标、APP启动图将被<b>清空</b>，需重新上传；APK包名称不受影响，保持当前值。</li>
   <li>若当前列表尚无任何「自动打包」来源记录，切换「读取配置」时提示「暂无可复用的已有配置」，并自动回退为「默认配置」。</li>
 </ul>
-<div class="note">「编辑」已有自动打包记录时，表单默认选中「默认配置」，并预填该记录自身的 APP图标 / APP启动图 / APK包名称；编辑时切换「配置选择」只影响 APP图标 / APP启动图（读取配置带入所选配置的素材，切回默认配置清空需重新上传），<b>APK包名称保持该记录自身的包名</b>；如需更换可点击「随机生成」。</div>
+<div class="note">「编辑」已有自动打包记录时，表单默认选中「默认配置」，并预填该记录自身的 APP图标 / APP启动图 / APK包名称；编辑时切换「配置选择」只影响 APP图标 / APP启动图（读取配置带入所选配置的素材，切回默认配置清空需重新上传），<b>APP名称、APK包名称不可编辑</b>（APP名称输入框置灰；APK包名称文本框置灰、「随机生成」按钮禁用），保存后保持原值。</div>
 </div>
 
 <!-- 十三 -->
@@ -592,7 +592,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <line x1="230" y1="1356" x2="230" y2="1380" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="60" y="1382" width="340" height="56" rx="6" fill="#e6f4ff" stroke="#91caff" stroke-width="1"/>
   <text x="230" y="1402" fill="#003a8c" font-size="11" text-anchor="middle">打开同款表单弹窗，预填该记录全部字段</text>
-  <text x="230" y="1419" fill="#003a8c" font-size="11" text-anchor="middle">（含已上传的图标/启动图缩略图、包名称等）</text>
+  <text x="230" y="1419" fill="#003a8c" font-size="11" text-anchor="middle">（APP名称、APK包名称置灰不可编辑）</text>
   <line x1="230" y1="1438" x2="230" y2="1462" stroke="#0961BD" stroke-width="1.6" marker-end="url(#arw2)"/>
   <rect x="60" y="1464" width="340" height="58" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="230" y="1484" fill="#135200" font-size="11" text-anchor="middle">修改后点「保存配置」→ 校验规则同「一、新增」</text>
