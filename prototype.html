@@ -6106,7 +6106,11 @@ function maGenPkgName(){
   const letters='abcdefghijklmnopqrstuvwxyz';
   const alnum=letters+'0123456789';
   function seg(){const n=3+Math.floor(Math.random()*6);let s=letters[Math.floor(Math.random()*letters.length)];for(let i=1;i<n;i++)s+=alnum[Math.floor(Math.random()*alnum.length)];return s;}
-  document.getElementById('ma-pkgname').value='com.'+seg()+'.'+seg();
+  // 与列表中已有记录的包名去重：重复则自动重新生成，直到不重复
+  const used={};
+  document.querySelectorAll('#mafia-tbody tr').forEach(function(r){if(r!==maEditRow&&r.children[4])used[r.children[4].textContent.trim()]=1;});
+  let v;do{v='com.'+seg()+'.'+seg();}while(used[v]);
+  document.getElementById('ma-pkgname').value=v;
 }
 function maIconFileChange(input){
   const f=input.files&&input.files[0];

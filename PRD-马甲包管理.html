@@ -367,9 +367,10 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
     <tr><td>第 1 段</td><td>固定为 <code>com</code></td><td><code>com</code></td></tr>
     <tr><td>第 2 段</td><td>小写英文字母与数字随机组合，长度 3~8 位（长度随机），<b>首字符必须为小写字母，不能以数字开头</b></td><td><code>xux2oook</code></td></tr>
     <tr><td>第 3 段</td><td>规则同第 2 段，长度单独随机（3~8 位），不能以数字开头</td><td><code>jok</code></td></tr>
+    <tr><td>唯一性</td><td>点击「随机生成」时，系统将生成结果与列表中已有记录的包名比对，<b>重复则自动重新生成，直到不重复</b>再写入文本框</td><td>- -</td></tr>
   </tbody>
 </table>
-<div class="note">反例：<code>com.2xuxuxu.jok</code> ✗（第 2 段以数字开头）；<code>com.ab.jok</code> ✗（第 2 段不足 3 位）；<code>com.Xux2oook.jok</code> ✗（含大写字母）。保存时按 <code>^com\.[a-z][a-z0-9]{2,7}\.[a-z][a-z0-9]{2,7}$</code> 兜底校验，不通过提示「APK包名称格式异常，请重新生成」；与列表中已有记录的包名重复时提示「APK包名称已存在，请重新生成」。</div>
+<div class="note">反例：<code>com.2xuxuxu.jok</code> ✗（第 2 段以数字开头）；<code>com.ab.jok</code> ✗（第 2 段不足 3 位）；<code>com.Xux2oook.jok</code> ✗（含大写字母）。保存时按 <code>^com\.[a-z][a-z0-9]{2,7}\.[a-z][a-z0-9]{2,7}$</code> 兜底校验，不通过提示「APK包名称格式异常，请重新生成」；保存时再次校验包名是否与已有记录重复（如生成后其他记录已占用该包名），重复时提示「APK包名称已存在，请重新生成」。</div>
 <div class="info">底部操作：仅一个「<b>保存配置</b>」按钮（无「取消」按钮，点击弹窗右上角「×」关闭）。校验通过后新增记录进入列表，状态为「待打包」（见第十三节）。</div>
 </div>
 
