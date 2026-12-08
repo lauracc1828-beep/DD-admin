@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>待领取页 · 新增签到提醒与文案调整 · 设计稿清单</title>
+<style>
+:root{
+  --page:#0d0d0f; --panel:#17171a; --edge:#26262b; --ink:#e8e8ec; --dim:#8e8e98;
+  --yellow:#f6f542; --new:#3fb37a; --keep:#6f8fbf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.65;padding:32px 28px 90px}
+.hd{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:26px 30px;margin-bottom:18px}
+.hd h1{font-size:25px;margin-bottom:6px}
+.hd .sub{color:var(--dim);font-size:13.5px;margin-bottom:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta .chip{background:#1f1f24;border:1px solid var(--edge);border-radius:999px;padding:3px 13px;font-size:12.5px;color:var(--dim)}
+.meta .chip b{color:var(--ink);font-weight:600}
+.legend{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:20px 30px;margin-bottom:26px}
+.legend h3{font-size:15px;margin-bottom:10px}
+.legend table{border-collapse:collapse;font-size:13px}
+.legend th,.legend td{border:1px solid var(--edge);padding:7px 12px;text-align:left;vertical-align:top}
+.legend th{background:#1f1f24;color:#c9c9d2;font-weight:600;white-space:nowrap}
+.legend .note{color:var(--dim);font-size:12.5px;margin-top:10px}
+.legend a{color:#8fb4ff}
+.grp{margin-bottom:34px}
+.grp-hd{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:18px}
+.grp-hd .gid{width:30px;height:30px;border-radius:8px;background:var(--yellow);color:#15150a;font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.grp-hd h2{font-size:18px;white-space:nowrap}
+.grp-hd .cnt{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.grp-hd .gd{color:var(--dim);font-size:12.5px;line-height:1.55}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.card{width:296px;border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.card .ct{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.card .code{background:#2b2b31;border:1px solid #3a3a42;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;color:var(--yellow)}
+.card .nm{font-size:13.5px;font-weight:600}
+.card .tg{margin-left:auto;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid;white-space:nowrap}
+.tg.design{color:var(--new);border-color:rgba(63,179,122,.45);background:rgba(63,179,122,.12)}
+.tg.ref{color:var(--keep);border-color:rgba(111,143,191,.45);background:rgba(111,143,191,.12)}
+.card.ref{border-style:dashed;border-color:#2f2f36;background:#131316}
+.card.ref .shot{opacity:.5;filter:grayscale(.55)}
+.card.ref .code,.card.ref .nm{color:#9a9aa6}
+.shot{width:268px;height:580px;overflow:hidden;border-radius:26px;position:relative;flex:0 0 auto;margin:0 auto;background:#171616}
+.shot iframe{width:390px;height:844px;border:0;transform:scale(.6872);transform-origin:top left;pointer-events:none;display:block}
+.ann{margin-top:13px;font-size:12.5px;line-height:1.6}
+.ann dl{display:grid;grid-template-columns:52px 1fr;gap:4px 8px}
+.ann dt{color:#7f7f8a}
+.ann dd{color:#cfcfd6}
+.ann dd b{color:var(--yellow);font-weight:600}
+.ann .cp{margin-top:9px;padding-top:9px;border-top:1px dashed #33333a;color:#9aa6bd;font-size:12px;line-height:1.55}
+.ann .prd{margin-top:7px;font-size:11.5px;color:#6f6f79}
+.ann .op{margin-top:5px;font-size:11.5px}
+.ann .op a{color:#8fb4ff;text-decoration:none}
+.chg{border:1px solid rgba(255,140,60,.55);background:#1d1612;border-radius:14px;padding:20px 30px;margin-bottom:18px}
+.chg h3{font-size:15px;margin-bottom:4px;color:#ffb07a}
+.chg .sub{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+.chg table{border-collapse:collapse;font-size:13px;width:100%}
+.chg th,.chg td{border:1px solid #3a2c22;padding:7px 12px;text-align:left;vertical-align:top}
+.chg th{background:#261c15;color:#e9c7ae;font-weight:600;white-space:nowrap}
+.chg del{color:#9a7f70}
+.chg ins{text-decoration:none;color:#ffd27a;font-weight:600}
+.chg .fr{white-space:nowrap;color:#ffb07a;font-weight:600}
+.card.upd{border-color:rgba(255,140,60,.7);box-shadow:0 0 0 1px rgba(255,140,60,.25)}
+.card .up{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid rgba(255,140,60,.6);color:#ffb07a;background:rgba(255,140,60,.12);white-space:nowrap}
+.ann .uc{margin-top:9px;padding:7px 9px;border-radius:8px;background:#261c15;border:1px solid #3a2c22;color:#ffd2b0;font-size:12px;line-height:1.55}
+.ann .uc b{color:#ffb07a}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="hd">
+  <h1>待领取页 · 新增签到提醒与文案调整 · 设计稿清单</h1>
+  <p class="sub">在已交付设计稿（Figma「待领取奖励 · Pending Rewards」）基础上补充。只列本次需要新增或修改的内容。</p>
+  <div class="meta">
+    <span class="chip">需求 <b><a href="ticket-PendingRewards-CheckinAndCopy.html" target="_blank">【H5】待领取页 · 新增签到提醒与文案调整</a></b></span>
+    <span class="chip">依据 <b><a href="frontend-prototype-PendingRewards.html" target="_blank">H5 前台原型</a></b></span>
+    <span class="chip">新增帧 <b>2 帧</b></span>
+    <span class="chip">修改帧 <b>A1、A3</b></span>
+    <span class="chip">新增图标 <b>1 个</b></span>
+    <span class="chip">作者 <b>Laura</b></span>
+    <span class="chip">日期 <b>2026-12-08</b></span>
+  </div>
+</div>
+
+<div class="chg">
+  <h3>修改清单</h3>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:16%">修改</th><th>原文案 / 现状</th><th>新文案 / 改动</th><th style="width:18%">涉及帧</th></tr>
+    <tr><td>1</td><td>待解锁分组加签到卡片</td>
+      <td>无</td>
+      <td>会员今天可签到时，待解锁分组<ins>最后一条</ins>固定显示签到卡片：名称 <ins>Recompensa de Check-in</ins>；来源 <ins>Dia {N} · {nível}</ins>，不显示时间；说明行 <ins>Faça check-in hoje</ins>（橙色文字、无图标、无进度）；卡片内橙色实心按钮 <ins>Check-in</ins>（「Depositar」为描边按钮）。<br>样式与其他待解锁卡片同结构（左侧橙色竖条、字号、金额色），另加：<b>橙色浅渐变底（左深右浅）+ 1px 橙色细描边</b>，名称前加<b>橙色日历图标</b>（新增图标）。<br>签到金额计入总金额、待解锁「Total R$」和条数，不计入顶部提示条和说明行金额。</td>
+      <td class="fr">A1 A3 A9 A10<br>及其他含待解锁分组的帧</td></tr>
+    <tr><td>2</td><td>顶部提示条文案<br>（无可领取、有充值类待解锁）</td>
+      <td><del>Nada para coletar agora. Cumpra as condições de depósito e libere R$ 7,86</del></td>
+      <td><ins>Cumpra as condições e libere R$ 7,86</ins><br>中文：满足条件可解锁 R$ {金额}（金额不含签到）</td>
+      <td class="fr">A3</td></tr>
+    <tr><td>3</td><td>待解锁说明行文案</td>
+      <td><del>Valor a desbloquear R$ 7,86: cumpra a condição de depósito abaixo para coletar</del></td>
+      <td><ins>Cumpra as condições e libere R$ 7,86</ins><br>中文：满足下方条件，可领 R$ {金额}（金额不含签到）</td>
+      <td class="fr">A1</td></tr>
+    <tr><td>4</td><td>「可领取」葡语用词</td>
+      <td><del>coletar / Coletável</del></td>
+      <td>统一用 <ins>Resgatar / Resgatável</ins>（如 Resgatável agora、Nenhum bônus disponível para resgatar agora）</td>
+      <td class="fr">全部帧</td></tr>
+    <tr><td>5</td><td>新增两帧：待解锁只有签到</td>
+      <td>无此状态</td>
+      <td><ins>A9 有可领取 · 待解锁只有签到</ins>、<ins>A10 无可领取 · 待解锁只有签到</ins>，见下方</td>
+      <td class="fr">A9 A10</td></tr>
+  </table>
+</div>
+
+<div class="legend">
+  <h3>看图说明</h3>
+  <table>
+    <tr><th>帧编号</th><td>沿用原清单编号，A9、A10 为本次新增；设计稿文件名请沿用该编号。</td></tr>
+    <tr><th>帧画面</th><td>每帧直接嵌入 <a href="frontend-prototype-PendingRewards.html" target="_blank">H5 前台原型</a> 的对应状态，与原型实时一致；点帧下方「打开原型」可单独查看该状态。</td></tr>
+    <tr><th>文案语言</th><td>帧内文案<b>为葡语</b>（上线语言），每帧下方给出中文对照；取值见原型右侧「文案中葡对照」。</td></tr>
+    <tr><th>其他帧</th><td>A2、B1、C1、C2、C3、D1 等含待解锁分组的帧，按修改清单第 1、3、4 条同步签到卡片和文案即可，不单独列出。</td></tr>
+  </table>
+</div>
+
+<div id="groups"></div>
+
+<script>
+var P='frontend-prototype-PendingRewards.html';
+var G=[
+ {id:'A',name:'待领取页 · 签到提醒与文案',f:[
+  {c:'A1',n:'三类都有（修改）',h:'data=mix',t:'同时有可领取、待解锁、受限三类奖励，会员今天可签到。',
+   k:'① 待解锁说明行改为「Cumpra as condições e libere R$ X」，金额为充值类待解锁合计，<b>不含签到</b>；② 待解锁分组<b>最后一条</b>加签到卡片；③ 待解锁「Total R$」和条数包含签到。',
+   cp:'满足下方条件，可领 R$ X｜签到奖励｜第 N 天 · 等级｜今日签到即可领取｜去签到',p:'需求 一、二'},
+  {c:'A3',n:'无可领取、有待解锁（修改）',h:'data=nook',t:'没有可直接领取的奖励，有充值类待解锁奖励，会员今天可签到。',
+   k:'① 顶部橙色提示条改为「Cumpra as condições e libere R$ X」，金额<b>不含签到</b>；② 主按钮仍为「Depositar」；③ 待解锁分组最后一条加签到卡片，分组标题右侧「Total R$」包含签到。',
+   cp:'满足条件可解锁 R$ X｜去充值｜签到卡片同 A1',p:'需求 一、三'},
+  {c:'A9',n:'有可领取 · 待解锁只有签到（新增）',h:'data=chkonly',t:'有可领取奖励，待解锁分组只有签到奖励。',
+   k:'顶部与 A1 相同；待解锁分组只有签到卡片，标题右侧显示「Total R$ 签到金额」，<b>不显示「Depositar」和说明行</b>。',
+   cp:'共 R$ X｜签到奖励｜今日签到即可领取｜去签到',p:'需求 三'},
+  {c:'A10',n:'无可领取 · 待解锁只有签到（新增）',h:'data=onlyno',t:'没有可直接领取的奖励，待解锁只有签到奖励（可有受限）。',
+   k:'顶部橙色提示条「Faça check-in e ganhe R$ X」；主按钮改为<b>「Check-in」</b>，进入签到页；待解锁分组只有签到卡片，不显示「Depositar」和说明行；受限分组照常显示。',
+   cp:'今日签到可领 R$ X｜去签到',p:'需求 三'}]}
+];
+var out='';
+G.forEach(function(g){
+  out+='<div class="grp"><div class="grp-hd"><span class="gid">'+g.id+'</span><h2>'+g.name+'</h2><span class="cnt">'+g.f.length+' 帧</span></div><div class="row">';
+  g.f.forEach(function(f){
+    var url=P+'#frame&lang=pt&'+f.h;
+    out+='<div class="card upd"><div class="ct"><span class="code">'+f.c+'</span><span class="nm">'+f.n+'</span><span class="tg design">需出稿</span></div>'+
+      '<div class="shot"><iframe loading="lazy" src="'+url+'" title="'+f.c+'"></iframe></div>'+
+      '<div class="ann"><dl><dt>触发</dt><dd>'+f.t+'</dd><dt>要点</dt><dd>'+f.k+'</dd></dl><div class="cp">中文对照：'+f.cp+'</div>'+
+      '<div class="prd">依据：'+f.p+'</div><div class="op"><a href="'+url.replace('&lang=pt','&lang=zh')+'" target="_blank">打开原型（中文）</a> · <a href="'+url+'" target="_blank">葡语</a></div></div></div>';
+  });
+  out+='</div></div>';
+});
+document.getElementById('groups').innerHTML=out;
+</script>
+</body>
+</html>
