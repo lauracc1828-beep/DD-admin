@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【站点/H5】限时充值返利 · 生效存款方式改为生效支付方式</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f0f0f5;line-height:1.7}
+.page{max-width:1200px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.meta{color:#888;font-size:13px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:600;color:#0961BD;margin:6px 0 12px;padding-left:10px;border-left:3px solid #0961BD}
+h3{font-size:14px;font-weight:600;color:#1a1a2e;margin:18px 0 8px}
+.card{background:#fff;border-radius:10px;padding:24px 28px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+p{margin-bottom:8px;color:#333}ul{padding-left:20px;margin-bottom:8px}li{margin-bottom:4px;color:#333}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+thead tr{background:#e8f0fb}
+th{padding:9px 12px;text-align:left;font-weight:600;color:#0961BD;border:1px solid #ddd}
+td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break-word}
+td:first-child{white-space:nowrap}
+.rest{color:#666;font-size:13px;margin-top:2px}
+.fig{margin:14px 0 6px}
+.fig-cap{font-size:13px;color:#333;margin-bottom:8px}
+.fig-cap b{color:#d4380d}
+.fig-row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.fig-sub{font-size:12px;color:#888;text-align:center;margin-top:6px}
+.mark{outline:2px solid #ff3b30;outline-offset:3px;border-radius:2px}
+
+/* ---------- 后台示意（Ant Design v1 风格，取 DESIGN-admin.md） ---------- */
+.adm{width:780px;background:#fff;border:1px solid #e8e8e8;border-radius:4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:rgba(0,0,0,.85);line-height:22px}
+.adm-hd{height:54px;border-bottom:1px solid #f0f0f0;padding:16px 24px;font-size:16px;font-weight:500;display:flex;justify-content:space-between}
+.adm-hd span{color:rgba(0,0,0,.45);font-size:18px;line-height:20px}
+.adm-bd{padding:20px 24px 26px}
+.f{display:flex;align-items:flex-start;margin-bottom:18px}
+.f>.l{width:128px;text-align:right;padding-right:10px;line-height:32px;flex:none}
+.f>.l i{color:#ff4d4f;font-style:normal;margin-right:4px}
+.f>.c{flex:1;min-width:0}
+.radio{display:inline-flex;align-items:center;margin-right:18px;line-height:32px;color:rgba(0,0,0,.25)}
+.radio:before{content:"";width:14px;height:14px;border:1px solid #d9d9d9;border-radius:50%;margin-right:6px;background:#f5f5f5}
+.radio.on{color:rgba(0,0,0,.85)}
+.radio.on:before{border-color:#1890ff;background:radial-gradient(#1890ff 0 3px,#fff 4px)}
+.ipt{height:32px;border:1px solid #d9d9d9;border-radius:2px;padding:4px 11px;color:rgba(0,0,0,.85);background:#fff;display:inline-flex;align-items:center}
+.ipt.ph{color:#bfbfbf}
+.ipt.dis{background:#f5f5f5;color:#bfbfbf}
+.sel{position:relative;padding-right:28px}
+.sel:after{content:"";position:absolute;right:11px;top:11px;width:6px;height:6px;border-right:1px solid #bfbfbf;border-bottom:1px solid #bfbfbf;transform:rotate(45deg)}
+.sel.open{border-color:#40a9ff;box-shadow:0 0 0 2px rgba(24,144,255,.2)}
+.sel.open:after{transform:rotate(-135deg);top:14px}
+.pm{border:1px solid #f0f0f0;border-radius:2px;width:560px}
+.pm-h,.pm-r{display:grid;grid-template-columns:180px 96px 1fr 76px;align-items:center;gap:10px;padding:8px 12px}
+.pm-h{background:#fafafa;font-weight:500;font-size:13px;border-bottom:1px solid #f0f0f0}
+.pm-r+.pm-r{border-top:1px solid #f0f0f0}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.sw b{width:36px;height:18px;border-radius:100px;background:rgba(0,0,0,.25);position:relative;display:inline-block}
+.sw b:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.on b{background:#1890ff}.sw.on b:after{left:20px}
+.sw.dis{opacity:.45}
+.cnt{color:rgba(0,0,0,.45);font-size:12px;margin-left:6px;white-space:nowrap}
+.btn{width:28px;height:28px;border:1px solid #d9d9d9;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:#fff}
+.btn.dis{background:#f5f5f5;color:#bfbfbf}
+.help{font-size:12px;color:rgba(0,0,0,.45);margin-top:6px}
+.dd{position:absolute;left:0;top:36px;width:100%;background:#fff;border-radius:2px;box-shadow:0 3px 6px -4px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.08),0 9px 28px 8px rgba(0,0,0,.05);padding:4px 0;z-index:3}
+.dd div{padding:5px 12px;font-size:14px;color:rgba(0,0,0,.85)}
+.dd div.x{color:rgba(0,0,0,.25)}
+.tg{display:grid;grid-template-columns:1fr 150px;border:1px solid #f0f0f0;width:600px;font-size:13px}
+.tg div{padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fafafa;font-weight:500;text-align:center}
+.tg div i{color:#ff4d4f;font-style:normal}
+
+/* ---------- 前台示意（UAT H5 深色样式，取 DESIGN-h5.md / 充提页原型） ---------- */
+.h5{width:360px;background:#171616;border-radius:14px;padding:16px 14px 18px;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fff;font-size:13px;line-height:1.35}
+.h5-t{font-size:13px;color:#888;margin-bottom:10px}
+.mrow{display:flex;gap:8px;margin-bottom:16px}
+.mbtn{position:relative;flex:1;height:40px;border-radius:8px;background:#262626;color:#888;display:flex;align-items:center;justify-content:center;font-size:13px}
+.mbtn.on{background:rgb(247,251,68);color:#111;font-weight:600}
+.mbadge{position:absolute;top:-9px;right:6px;height:18px;padding:0 6px;border-radius:6px;background:red;color:#fff;font-size:11px;font-weight:600;line-height:18px;white-space:nowrap}
+.rcv{display:flex;justify-content:space-between;align-items:center;background:#232323;border-radius:6px;padding:0 10px 0 0;height:34px}
+.rcv span{background:#3b3a1c;color:rgb(247,251,68);height:34px;line-height:34px;padding:0 10px;border-radius:6px 0 0 6px;font-weight:600}
+.rcv b{color:#fff}
+.flow{color:#3ccf70;font-size:11px;margin:6px 0 10px}
+.amt{display:flex;justify-content:space-between;align-items:center;background:#262626;border-radius:6px;height:40px;padding:0 10px;margin-bottom:12px}
+.amt em{font-style:normal;color:#888}.amt em b{color:rgb(247,251,68)}
+.tier{position:relative;height:38px;border:1px solid rgb(247,251,68);background:rgba(247,251,68,.12);color:rgb(247,251,68);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:12px}
+.tier2{position:relative;width:104px;height:38px;border:1px solid rgb(51,47,28);background:#171616;color:#666;border-radius:6px;display:flex;align-items:center;justify-content:center;margin:14px 0 16px}
+.hot{position:absolute;left:-6px;top:-8px;background:#e8262b;color:#fff;font-size:9px;font-weight:700;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center}
+.pct{position:absolute;right:6px;top:-10px;background:rgb(230,150,27);color:#171616;font-size:11px;font-weight:600;border-radius:6px;padding:0 6px;height:18px;line-height:18px}
+.cd{background:#232323;border-radius:6px;padding:12px 10px 10px;text-align:center}
+.cd h4{font-size:14px;font-weight:700}
+.cd p{color:#ff3b30;font-weight:600;font-size:13px;margin:0 0 8px}
+.cd .t{display:flex;justify-content:center;gap:6px;align-items:center;margin-bottom:10px}
+.cd .t b{background:#111;color:rgb(247,251,68);border-radius:4px;padding:3px 8px;font-size:16px}
+.ck{display:flex;gap:6px;align-items:flex-start;text-align:left;font-size:11px}
+.ck i{flex:none;width:14px;height:14px;border-radius:3px;background:rgb(247,251,68);color:#111;font-style:normal;font-size:11px;line-height:14px;text-align:center;font-weight:700}
+.ck em{font-style:normal;color:rgb(247,251,68)}
+.plain{display:flex;flex-wrap:wrap;gap:10px}
+.plain div{width:104px;height:38px;border:1px solid rgb(51,47,28);border-radius:6px;color:#888;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>【站点/H5】限时充值返利 · 生效存款方式改为生效支付方式</h1>
+<div class="meta"><span>入口：福利中心 › 活动列表(新) › 限时充值返利；H5 充值页</span></div>
+
+<!-- ================= 一、后台 ================= -->
+<div class="card">
+<h2>一、后台：限时充值返利新增 / 编辑</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>生效存款方式</td><td>改名「生效支付方式」；下拉选项改为「支付管理」中已启用的支付方式</td></tr>
+<tr><td>下方说明、保存校验</td><td>文案中的「生效存款方式」同步改为「生效支付方式」</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变。旧配置不迁移：上线后清空，运营重新选择支付方式后保存。</p>
+
+<div class="fig">
+<div class="fig-cap"><b>修改：</b>生效支付方式 ·<b>位置：</b>编辑活动 › 稽核倍数下方</div>
+<div class="adm">
+  <div class="adm-hd">编辑活动<span>×</span></div>
+  <div class="adm-bd">
+    <div class="f"><div class="l"><i>*</i>奖励作废</div><div class="c"><span class="radio">过期自动派发</span><span class="radio on">过期作废</span><span class="radio">奖励保留天数自动派发</span></div></div>
+    <div class="f"><div class="l"><i>*</i>稽核倍数</div><div class="c"><span class="ipt" style="width:180px">1</span></div></div>
+    <div class="f"><div class="l mark" style="margin-right:8px"><i>*</i>生效支付方式</div>
+      <div class="c">
+        <div class="pm mark">
+          <div class="pm-h"><span>支付方式</span><span>推荐</span><span>角标文案</span><span></span></div>
+          <div class="pm-r">
+            <span class="ipt sel" style="width:100%">PIX</span>
+            <span class="sw on"><b></b>是</span>
+            <span style="display:flex;align-items:center"><span class="ipt" style="flex:1">+10%</span><span class="cnt">4/8</span></span>
+            <span style="display:flex;gap:6px"><span class="btn">+</span><span class="btn">−</span></span>
+          </div>
+          <div class="pm-r">
+            <span style="position:relative">
+              <span class="ipt sel ph open" style="width:100%">请选择支付方式</span>
+              <div class="dd"><div class="x">PIX（已选）</div><div>PIX Rápido</div><div>PIX 2</div></div>
+            </span>
+            <span class="sw dis"><b></b>否</span>
+            <span style="display:flex;align-items:center"><span class="ipt dis" style="flex:1">开启推荐后填写</span><span class="cnt">0/8</span></span>
+            <span style="display:flex;gap:6px"><span class="btn">+</span><span class="btn">−</span></span>
+          </div>
+        </div>
+        <div class="help" style="padding-top:104px">至少选择 1 个生效支付方式；已选的支付方式不可重复选择；开启推荐后角标文案必填，最多 8 个字符</div>
+      </div>
+    </div>
+    <div class="f" style="margin-bottom:0"><div class="l"></div><div class="c"><div class="tg"><div><i>*</i>充值返利触发条件</div><div><i>*</i>渠道</div></div></div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ================= 二、H5 ================= -->
+<div class="card">
+<h2>二、H5：充值页</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>活动区域</td><td>选中的支付方式在「生效支付方式」中时显示，否则不显示</td></tr>
+<tr><td>弹框「Depositar agora」</td><td>进入充值页默认选中排序第一的生效支付方式</td></tr>
+<tr><td>返利计入</td><td>通过生效支付方式完成的充值计入，不区分实际分配的三方渠道</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变。</p>
+
+<div class="fig">
+<div class="fig-cap"><b>修改：</b>按支付方式显示活动区域 · <b>位置：</b>充值页 › 支付方式按钮（示例：PIX 为生效支付方式）</div>
+<div class="fig-row">
+  <div>
+    <div class="h5">
+      <div class="h5-t">Método de depósito</div>
+      <div class="mrow mark"><div class="mbtn on">PIX<span class="mbadge">+10%</span></div><div class="mbtn">PIX Rápido<span class="mbadge">Rápido</span></div><div class="mbtn">PIX 2</div></div>
+      <div class="rcv"><span>Você receberá</span><b>+22,00 R$</b></div>
+      <div class="flow">ⓘ Bônus resgatável após 1x faturamento</div>
+      <div class="amt"><span>R$ 20,00</span><em>Extra <b>+2,00</b></em></div>
+      <div class="tier"><span class="hot">HOT</span>20,00 R$<span class="pct">+10%</span></div>
+      <div class="tier2">50,00 R$<span class="pct">+20%</span></div>
+      <div class="cd"><h4>Oferta por tempo limitado!</h4><p>Restam apenas</p><div class="t"><b>00</b>:<b>28</b>:<b>50</b></div>
+        <div class="ck"><i>✓</i><span>Deposite dentro do prazo e ganhe o bônus na hora <em>+20%!</em></span></div></div>
+    </div>
+    <div class="fig-sub">选中生效支付方式 PIX：显示活动区域</div>
+  </div>
+  <div>
+    <div class="h5">
+      <div class="h5-t">Método de depósito</div>
+      <div class="mrow mark"><div class="mbtn">PIX<span class="mbadge">+10%</span></div><div class="mbtn">PIX Rápido<span class="mbadge">Rápido</span></div><div class="mbtn on">PIX 2</div></div>
+      <div class="amt"><span style="color:#888">R$ 0,00</span><em></em></div>
+      <div class="plain"><div>20,00 R$</div><div>50,00 R$</div><div>100,00 R$</div><div>200,00 R$</div><div>500,00 R$</div><div>1.000,00 R$</div></div>
+    </div>
+    <div class="fig-sub">选中非生效支付方式 PIX 2：不显示活动区域</div>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
