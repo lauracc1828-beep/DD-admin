@@ -46,9 +46,9 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <h1>马甲包管理 — 需求文档（一期本地上传 + 二期自动打包）</h1>
 <div class="meta">
-  <span>版本：v2.4</span>
+  <span>版本：v2.5</span>
   <span>作者：Laura</span>
-  <span>更新日期：2026-12-04</span>
+  <span>更新日期：2026-12-10</span>
 </div>
 
 <div class="toc">
@@ -86,6 +86,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 <div class="info">目标：让运营能把现成的 APK 成品包录入系统，即刻成为推广渠道管理的可选马甲包。</div>
 <div class="note">版本说明：本文档 v1.x 仅覆盖一期（本地上传）；<b>v2.0 起补充二期（自动打包/「新增」）需求</b>，详见第九节起。一期内容除 v2.4 标注的调整（3.1、3.2）外保持不变。</div>
 <div class="info"><b>v2.4 变更：</b>① 取消「推广渠道」字段：列表筛选项、列表列、「上传马甲包」弹窗、「新增 / 编辑」弹窗均不再设置该字段（3.1、3.2、第十一节）；② 列表页新增红色提示文案（3.1）；③ 打包进度由后台自动推进，「↻ 刷新」用于拉取最新状态，并按状态列清各状态下的信息、操作与提示（第十三节）；④ APK包名称生成规则调整（第十一节）；⑤ 新增「封装马甲包域名池」作为马甲包的访问域名来源，打包前校验域名池（13.5、第十七节）。</div>
+<div class="info"><b>v2.5 变更：</b>母包版本生成规则调整：首次打包完成为 <code>1.0.0</code>，之后每次重新打包完成最后一段 +1（如 <code>1.0.0</code> → <code>1.0.1</code>）；打包失败、取消打包、编辑保存不变（13.3、13.4）。</div>
 </div>
 
 <!-- 二 -->
@@ -403,7 +404,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
     <tr><td><b>待打包</b>（已取消打包）</td><td><span style="color:#8c8c8c">待打包</span>（灰）</td><td><span style="color:#ff4d4f">已取消打包</span>（红）</td><td>保持取消前的值（从未打包成功则为 <code>- -</code>）</td><td>有下载地址即可选</td><td>✎ 编辑　🔧 打包　🗑 删除</td></tr>
     <tr><td><b>打包中</b> · 准备素材</td><td><span style="color:#fa8c16">打包中</span>（橙）</td><td><span style="color:#ff4d4f">正在准备打包素材</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>↻ 刷新　⊗ 取消</td></tr>
     <tr><td><b>打包中</b> · 等待打包</td><td><span style="color:#fa8c16">打包中</span>（橙）</td><td><span style="color:#ff4d4f">等待打包</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>↻ 刷新　⊗ 取消</td></tr>
-    <tr><td><b>打包完成</b></td><td><span style="color:#52c41a">打包完成</span>（绿）</td><td><span style="color:#ff4d4f">打包完成</span>（红，常驻，直到再次打包或取消）</td><td>首次完成时生成；已有则保持不变（见 13.4）</td><td>是</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
+    <tr><td><b>打包完成</b></td><td><span style="color:#52c41a">打包完成</span>（绿）</td><td><span style="color:#ff4d4f">打包完成</span>（红，常驻，直到再次打包或取消）</td><td>母包版本：首次完成为 1.0.0，之后每次完成 +1；下载地址：首次完成时生成，之后不变（见 13.4）</td><td>是</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
     <tr><td><b>打包失败</b></td><td><span style="color:#ff4d4f">打包失败</span>（红）</td><td><span style="color:#ff4d4f">打包失败</span>（红）</td><td>保持打包前的值</td><td>有下载地址即可选</td><td>✎ 编辑　🔧 重新打包　🗑 删除</td></tr>
     <tr><td>本地上传（一期）</td><td><code>- -</code></td><td><span class="tag tag-auto">本地上传</span></td><td><code>- -</code> / 上传即生成</td><td>是</td><td>✎ 编辑　🗑 删除</td></tr>
   </tbody>
@@ -426,7 +427,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <tbody>
     <tr><td>✎ 编辑</td><td>待打包、打包完成、打包失败</td><td>无</td><td>打开编辑弹窗（预填该记录），保存后原地更新；打包进度、母包版本、下载地址不变。修改后的配置需重新打包才会进入安装包。</td><td>保存成功</td></tr>
     <tr><td>🔧 打包</td><td>待打包</td><td>确认是否要开始打包？（取消 / 确定）</td><td>先校验域名池（13.5），通过后进入「打包中 · 正在准备打包素材」，操作列切换为 ↻ 刷新、⊗ 取消</td><td>已开始打包</td></tr>
-    <tr><td>🔧 重新打包</td><td>打包完成、打包失败</td><td>确认是否重新打包？（取消 / 确定）</td><td>同「打包」；母包版本、下载地址已有值时保持不变，重新打包成功后新安装包替换原下载地址对应的文件；为「- -」时在打包完成时首次生成（见 13.4）</td><td>已开始打包</td></tr>
+    <tr><td>🔧 重新打包</td><td>打包完成、打包失败</td><td>确认是否重新打包？（取消 / 确定）</td><td>同「打包」；重新打包完成后母包版本 +1（如 1.0.0 → 1.0.1），下载地址不变，新安装包替换原下载地址对应的文件；母包版本、下载地址为「- -」时在打包完成时首次生成（见 13.4）</td><td>已开始打包</td></tr>
     <tr><td>↻ 刷新</td><td>打包中</td><td>无</td><td>拉取该行最新状态（13.2）</td><td>无</td></tr>
     <tr><td>⊗ 取消</td><td>打包中（任意子阶段）</td><td>确认是否要取消打包？（取消 / 确定）</td><td>终止本次打包：打包进度回到「待打包」，备注显示「已取消打包」，母包版本 / 下载地址保持打包前的值，操作列恢复 ✎ 🔧 🗑</td><td>已取消打包</td></tr>
     <tr><td>🗑 删除</td><td>待打包、打包完成、打包失败</td><td>确认是否要删除该条配置信息？（取消 / 确定）</td><td>关联校验同一期 3.4：未被推广渠道 / 官方渠道关联则删除；已关联则不删除</td><td>删除成功 / 该包已被推广渠道或官方渠道关联，不允许删除</td></tr>
@@ -436,7 +437,13 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
 
 <h3>13.4 母包版本与下载地址生成规则</h3>
 <ul>
-  <li><b>母包版本：</b>仅在当前值为 <code>- -</code> 时，首次打包完成生成（示意规则：<code>1.0.0.X</code>，X 为随机个位数）。</li>
+  <li><b>母包版本：</b>格式为 <code>1.0.N</code>，每条马甲包记录单独计数。
+    <ul>
+      <li>首次打包完成：由 <code>- -</code> 生成 <code>1.0.0</code>。</li>
+      <li>重新打包完成：最后一段 +1，如 <code>1.0.0</code> → <code>1.0.1</code> → <code>1.0.2</code>；不进位，<code>1.0.9</code> 之后为 <code>1.0.10</code>。</li>
+      <li>打包失败、取消打包、编辑保存：母包版本保持不变。</li>
+    </ul>
+  </li>
   <li><b>下载地址：</b>仅在当前值为 <code>- -</code> 时，首次打包完成生成，规则与一期「本地上传」下载地址一致（存储域名 + APP名称 + 包ID 拼接）；之后重新打包不改变地址。</li>
 </ul>
 
@@ -567,7 +574,7 @@ code{background:#f5f5f5;border-radius:3px;padding:1px 6px;font-size:12px;color:#
   <text x="506" y="1202" fill="#0961BD" font-size="11" text-anchor="start">后台推进（↻刷新可见）</text>
   <rect x="210" y="1214" width="560" height="96" rx="6" fill="#f6ffed" stroke="#b7eb8f" stroke-width="1"/>
   <text x="490" y="1236" fill="#135200" font-size="11.5" text-anchor="middle">打包完成（进度变绿）· 备注常驻显示「打包完成」（不会自动恢复为「-」）</text>
-  <text x="490" y="1253" fill="#135200" font-size="11.5" text-anchor="middle">若母包版本 / 下载地址此前为「- -」，首次生成对应真实值；</text>
+  <text x="490" y="1253" fill="#135200" font-size="11.5" text-anchor="middle">母包版本首次生成 1.0.0、之后每次完成 +1；下载地址首次生成后不变；</text>
   <text x="490" y="1270" fill="#135200" font-size="11.5" text-anchor="middle">若为「自动打包」来源，下载地址生成后即时加入「选择马甲包」下拉</text>
   <text x="490" y="1287" fill="#135200" font-size="11.5" text-anchor="middle">操作图标恢复为 ✎编辑 🔧重新打包 🗑删除</text>
   <text x="490" y="1303" fill="#135200" font-size="11" text-anchor="middle">打包完成 / 打包失败的记录可点 🔧 重新打包，回到本节开头</text>
