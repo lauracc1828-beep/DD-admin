@@ -1449,41 +1449,38 @@ select.fs.ph{color:#bfbfbf}
 .pe-cb.on::after{content:'';width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translate(-1px,-1px)}
 .pe-cb.half::after{content:'';width:8px;height:8px;background:#1890ff}
 .pcs{position:relative;font-size:14px;color:rgba(0,0,0,.85)}
-.pcs-trigger{display:flex;align-items:center;justify-content:space-between;width:150px;height:32px;padding:4px 11px;background:#fff;border:1px solid #d9d9d9;border-radius:2px;cursor:pointer;box-sizing:border-box;transition:border-color .2s}
+.pcs-trigger{display:flex;align-items:center;width:260px;min-height:32px;padding:2px 28px 2px 4px;background:#fff;border:1px solid #d9d9d9;border-radius:2px;cursor:text;box-sizing:border-box;position:relative;transition:border-color .2s}
 .pcs-trigger:hover,.pcs.open .pcs-trigger{border-color:#40a9ff}
 .pcs.open .pcs-trigger{box-shadow:0 0 0 2px rgba(24,144,255,.2)}
-.pcs-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.pcs-text.ph{color:#bfbfbf}
-.pcs-icon{margin-left:8px;font-size:12px;color:rgba(0,0,0,.45);flex-shrink:0;line-height:1}
-.pcs-panel{display:none;flex-direction:column;position:absolute;top:36px;left:0;z-index:600;min-width:560px;max-width:720px;padding:12px;background:#fff;border-radius:4px;box-shadow:0 3px 6px -4px rgba(0,0,0,.12),0 6px 16px 0 rgba(0,0,0,.08),0 9px 28px 8px rgba(0,0,0,.05);box-sizing:border-box;cursor:default}
-.pcs.open .pcs-panel{display:flex}
-.pcs-search{display:flex;align-items:center;height:32px;padding:0 11px;border:1px solid #d9d9d9;border-radius:2px;margin-bottom:8px;box-sizing:border-box;transition:border-color .2s}
-.pcs-search:hover{border-color:#40a9ff}
-.pcs-search:focus-within{border-color:#40a9ff;box-shadow:0 0 0 2px rgba(24,144,255,.2)}
-.pcs-input{flex:1;min-width:0;border:0;outline:0;padding:0;font-size:14px;font-family:inherit;color:rgba(0,0,0,.85);background:transparent;height:30px}
+.pcs-tags{display:flex;align-items:center;flex:1;min-width:0;gap:4px;overflow:hidden}
+.pcs-tag{display:inline-flex;align-items:center;max-width:110px;height:24px;padding:0 4px 0 8px;background:#f5f5f5;border:1px solid #f0f0f0;border-radius:2px;font-size:14px;line-height:22px;box-sizing:border-box;flex-shrink:0}
+.pcs-tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcs-tag i{font-style:normal;margin-left:4px;font-size:10px;color:rgba(0,0,0,.45);cursor:pointer;padding:0 2px}
+.pcs-tag i:hover{color:rgba(0,0,0,.85)}
+.pcs-tag.more{padding:0 8px;color:rgba(0,0,0,.65)}
+.pcs-input{flex:1;min-width:20px;border:0;outline:0;padding:0 0 0 7px;height:24px;font-size:14px;font-family:inherit;color:rgba(0,0,0,.85);background:transparent}
 .pcs-input::placeholder{color:#bfbfbf}
-.pcs-sicon{width:14px;height:14px;margin-left:8px;flex-shrink:0;color:rgba(0,0,0,.45)}
-.pcs-clear{display:none;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:8px;line-height:12px;text-align:center;margin-left:8px;cursor:pointer;flex-shrink:0}
-.pcs-clear:hover{background:rgba(0,0,0,.45)}
-.pcs.kw .pcs-clear{display:block}
-.pcs.kw .pcs-sicon{display:none}
-.pcs-main{display:flex;flex:1;min-width:0;border:1px solid #f0f0f0;border-radius:2px;overflow:hidden}
+.pcs-icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:rgba(0,0,0,.25);line-height:1;pointer-events:none}
+.pcs-panel{display:none;flex-direction:column;position:absolute;top:calc(100% + 4px);left:0;z-index:600;width:560px;padding:12px;background:#fff;border-radius:4px;box-shadow:0 3px 6px -4px rgba(0,0,0,.12),0 6px 16px 0 rgba(0,0,0,.08),0 9px 28px 8px rgba(0,0,0,.05);box-sizing:border-box;cursor:default}
+.pcs.open .pcs-panel{display:flex}
+.pcs-bar{display:flex;align-items:center;gap:16px;margin-bottom:8px;font-size:14px}
+.pcs-bar a{color:#1890ff;cursor:pointer;text-decoration:none}
+.pcs-bar a:hover{color:#40a9ff}
+.pcs-stat{margin-left:auto;color:rgba(0,0,0,.45);font-size:12px}
+.pcs-main{display:flex;min-width:0;border:1px solid #f0f0f0;border-radius:2px;overflow:hidden}
 .pcs-col{display:flex;flex-direction:column;min-width:0;background:#fff}
-.pcs-col--left{width:220px;border-right:1px solid #f0f0f0}
+.pcs-col--left{width:260px;border-right:1px solid #f0f0f0}
 .pcs-col--mid{flex:1;min-width:180px}
-.pcs-col--search{flex:1;min-width:0}
-.pcs-row--header{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer}
-.pcs-divider{height:1px;background:#f0f0f0;flex-shrink:0}
 .pcs-scroll{height:280px;overflow-y:auto;padding:4px 0}
-.pcs-col--search .pcs-scroll{height:auto;max-height:316px}
-.pcs-promoter{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;transition:background .15s}
+.pcs-promoter,.pcs-channel{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer}
+.pcs-promoter{transition:background .15s}
 .pcs-promoter:hover{background:#f5f5f5}
 .pcs-promoter--active,.pcs-promoter--active:hover{background:#e6f7ff}
 .pcs-promoter--active .pcs-name{color:#1890ff;font-weight:500}
+.pcs-channel:hover{background:#fafafa}
+.pcs-channel.sel .pcs-name{color:#1890ff;font-weight:500}
 .pcs-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;text-align:left}
 .pcs-arrow{font-size:12px;color:rgba(0,0,0,.45);flex-shrink:0}
-.pcs-channel{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer}
-.pcs-channel:hover{background:#fafafa}
 .pcs-empty{padding:24px 12px;color:#8c8c8c;text-align:center;font-size:13px}
 .pcs-kw{color:#ff4d4f}
 .pcs-sep{color:rgba(0,0,0,.45);margin:0 4px}
@@ -1505,68 +1502,90 @@ var PCS_DATA=[
  ['3333333',['FB-3333','TK-3333']],
  ['测试2',['测试渠道A','测试渠道B']],
  ['新增测试隐藏',['隐藏渠道01']],
+ ['KW-82',['kw-8201','kw-8202','kw-8203','kw-8204','kw-8205','kw-8206']],
  ['22',['22-FB']],['33',['33-TK']],['测试一',['测试一渠道']],['55',['55-短信']],['qaanson',['qa-fb','qa-tk']],['ll',['ll-01']],['不参与活动',['不参与活动渠道']]
 ];
-// 用法：var s=PcsSelect(容器元素,{onChange:fn});  s.selectAll(bool) / s.selectPromoter(i) / s.clear() / s.count() / s.isAll()
+// 用法：var s=PcsSelect(容器元素,{onChange:fn});  s.selectAll(bool) / s.selectPromoter(i) / s.clear() / s.count() / s.isAll() / s.close()
 function PcsSelect(root,opts){
-  opts=opts||{};var D=PCS_DATA,sel={},active=0,kw='';
+  opts=opts||{};var D=PCS_DATA,sel={},order=[],active=0,kw='',MAXTAG=2;
   root.classList.add('pcs');
-  root.innerHTML='<div class="pcs-trigger"><span class="pcs-text ph">请选择渠道</span><span class="pcs-icon">﹀</span></div>'+
-   '<div class="pcs-panel"><div class="pcs-search"><input class="pcs-input" placeholder="搜索推广商或渠道名称" autocomplete="off"><span class="pcs-clear">✕</span>'+
-   '<svg class="pcs-sicon" viewBox="64 64 896 896" fill="currentColor"><path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z"/></svg>'+
-   '</div><div class="pcs-main"></div></div>';
-  var trig=root.querySelector('.pcs-trigger'),txt=root.querySelector('.pcs-text'),inp=root.querySelector('.pcs-input'),main=root.querySelector('.pcs-main'),panel=root.querySelector('.pcs-panel');
+  root.innerHTML='<div class="pcs-trigger"><div class="pcs-tags"></div><span class="pcs-icon">﹀</span></div>'+
+   '<div class="pcs-panel"><div class="pcs-bar"><a data-a="all">全选</a><a data-a="none">取消全选</a><span class="pcs-stat"></span></div><div class="pcs-main"></div></div>';
+  var trig=root.querySelector('.pcs-trigger'),tags=root.querySelector('.pcs-tags'),main=root.querySelector('.pcs-main'),panel=root.querySelector('.pcs-panel'),stat=root.querySelector('.pcs-stat');
+  var inp=document.createElement('input');inp.className='pcs-input';inp.autocomplete='off';
   function key(p,c){return p+'|'+c}
-  function count(){return Object.keys(sel).length}
+  function count(){return order.length}
   function allCnt(){var n=0;D.forEach(function(d){n+=d[1].length});return n}
+  function add(k){if(!sel[k]){sel[k]=true;order.push(k)}}
+  function del(k){if(sel[k]){delete sel[k];order.splice(order.indexOf(k),1)}}
   function pState(p){var n=D[p][1].length,k=0;if(!n)return '';for(var c=0;c<n;c++)if(sel[key(p,c)])k++;return k===0?'':(k===n?'on':'half')}
-  function setP(p,on){D[p][1].forEach(function(_,c){if(on)sel[key(p,c)]=true;else delete sel[key(p,c)]})}
+  function setP(p,on){D[p][1].forEach(function(_,c){on?add(key(p,c)):del(key(p,c))})}
   function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+  function hit(s){return kw&&s.toLowerCase().indexOf(kw.toLowerCase())>=0}
   function hl(s){if(!kw)return esc(s);var i=s.toLowerCase().indexOf(kw.toLowerCase());if(i<0)return esc(s);return esc(s.slice(0,i))+'<span class="pcs-kw">'+esc(s.slice(i,i+kw.length))+'</span>'+esc(s.slice(i+kw.length))}
   function cb(st){return '<span class="pe-cb '+st+'"></span>'}
-  function renderTrigger(){var n=count();txt.textContent=n?('已选 '+n+' 个渠道'):'请选择渠道';txt.className='pcs-text'+(n?'':' ph')}
+  function pName(p){return D[p][0]+'-推广商'}
+  // 搜索命中：推广商行 + 「推广商 / 渠道」行
+  function matches(){var ps=[],cs=[];D.forEach(function(d,p){if(hit(pName(p)))ps.push(p);d[1].forEach(function(ch,c){if(hit(ch))cs.push([p,c])})});return {ps:ps,cs:cs}}
+  // 当前范围内的渠道（全选/取消全选作用范围）：无关键词=全部；有关键词=命中推广商的全部渠道 + 命中渠道
+  function scopeKeys(){var ks=[];if(!kw){D.forEach(function(d,p){d[1].forEach(function(_,c){ks.push(key(p,c))})});return ks}
+    var m=matches(),seen={};m.ps.forEach(function(p){D[p][1].forEach(function(_,c){var k=key(p,c);if(!seen[k]){seen[k]=1;ks.push(k)}})});m.cs.forEach(function(x){var k=key(x[0],x[1]);if(!seen[k]){seen[k]=1;ks.push(k)}});return ks}
+  function renderTrigger(){
+    var h='';order.slice(0,MAXTAG).forEach(function(k){var a=k.split('|');h+='<span class="pcs-tag"><span>'+esc(D[a[0]][1][a[1]])+'</span><i data-k="'+k+'">✕</i></span>'});
+    if(order.length>MAXTAG)h+='<span class="pcs-tag more">+ '+(order.length-MAXTAG)+' ...</span>';
+    tags.innerHTML=h;tags.appendChild(inp);inp.placeholder=order.length?'':'请选择渠道';if(root.classList.contains('open'))inp.focus();
+  }
   function renderPanel(){
-    var h='';root.classList.toggle('kw',!!kw);
+    var h='<div class="pcs-col pcs-col--left"><div class="pcs-scroll">',chs;
     if(kw){
-      var q=kw.toLowerCase(),rows='';
-      D.forEach(function(d,p){if(d[0].toLowerCase().indexOf(q)>=0)rows+='<div class="pcs-channel" data-a="p" data-p="'+p+'">'+cb(pState(p))+'<span class="pcs-name">'+hl(d[0])+'-推广商</span></div>'});
-      D.forEach(function(d,p){d[1].forEach(function(ch,c){if(ch.toLowerCase().indexOf(q)>=0)rows+='<div class="pcs-channel" data-a="c" data-p="'+p+'" data-c="'+c+'">'+cb(sel[key(p,c)]?'on':'')+'<span class="pcs-name">'+esc(d[0])+'-推广商<span class="pcs-sep">/</span>'+hl(ch)+'</span></div>'})});
-      h='<div class="pcs-col pcs-col--search"><div class="pcs-scroll">'+(rows||'<div class="pcs-empty">暂无数据</div>')+'</div></div>';
+      var m=matches();
+      if(m.ps.length&&m.ps.indexOf(active)<0&&!(m.cs.length&&m.cs.some(function(x){return x[0]===active})))active=m.ps[0];
+      else if(!m.ps.length&&m.cs.length&&!m.cs.some(function(x){return x[0]===active}))active=m.cs[0][0];
+      m.ps.forEach(function(p){h+=promoterRow(p,hl(pName(p)))});
+      m.cs.forEach(function(x){var p=x[0],c=x[1];h+='<div class="pcs-channel'+(sel[key(p,c)]?' sel':'')+'" data-a="c" data-p="'+p+'" data-c="'+c+'">'+cb(sel[key(p,c)]?'on':'')+'<span class="pcs-name">'+esc(pName(p))+'<span class="pcs-sep">/</span>'+hl(D[p][1][c])+'</span></div>'});
+      if(!m.ps.length&&!m.cs.length)h+='<div class="pcs-empty">暂无数据</div>';
+      stat.textContent='筛选 '+(m.ps.length+m.cs.length)+' 项 · 已选 '+count()+'/'+allCnt();
+      chs=(m.ps.length||m.cs.length)?D[active][1]:[];
     }else{
-      var a=allCnt(),n=count();
-      h='<div class="pcs-col pcs-col--left"><div class="pcs-row--header" data-a="all">'+cb(n===0?'':(n===a?'on':'half'))+'<span>全选</span></div><div class="pcs-divider"></div><div class="pcs-scroll">';
-      D.forEach(function(d,p){h+='<div class="pcs-promoter'+(p===active?' pcs-promoter--active':'')+'" data-a="act" data-p="'+p+'"><span data-a="p" data-p="'+p+'" style="display:flex">'+cb(pState(p))+'</span><span class="pcs-name">'+esc(d[0])+'-推广商</span><span class="pcs-arrow">›</span></div>'});
-      h+='</div></div><div class="pcs-col pcs-col--mid"><div class="pcs-scroll">';
-      var chs=D[active][1];
-      if(!chs.length)h+='<div class="pcs-empty">暂无数据</div>';
-      chs.forEach(function(ch,c){h+='<div class="pcs-channel" data-a="c" data-p="'+active+'" data-c="'+c+'">'+cb(sel[key(active,c)]?'on':'')+'<span class="pcs-name">'+esc(ch)+'</span></div>'});
-      h+='</div></div>';
+      D.forEach(function(d,p){h+=promoterRow(p,esc(pName(p)))});
+      stat.textContent='已选 '+count()+'/'+allCnt();
+      chs=D[active][1];
     }
+    h+='</div></div><div class="pcs-col pcs-col--mid"><div class="pcs-scroll">';
+    if(!chs.length)h+='<div class="pcs-empty">暂无数据</div>';
+    chs.forEach(function(ch,c){var on=sel[key(active,c)];h+='<div class="pcs-channel'+(on?' sel':'')+'" data-a="c" data-p="'+active+'" data-c="'+c+'">'+cb(on?'on':'')+'<span class="pcs-name">'+hl(ch)+'</span></div>'});
+    h+='</div></div>';
     var st=main.querySelector('.pcs-col--left .pcs-scroll'),top=st?st.scrollTop:0;
     main.innerHTML=h;
     var st2=main.querySelector('.pcs-col--left .pcs-scroll');if(st2)st2.scrollTop=top;
   }
-  function changed(){renderTrigger();renderPanel();if(opts.onChange)opts.onChange(api)}
-  function open(){if(root.classList.contains('open'))return;document.querySelectorAll('.pcs.open').forEach(function(o){if(o!==root&&o._pcs)o._pcs.close()});root.classList.add('open');renderPanel();inp.focus()}
-  function close(){if(!root.classList.contains('open'))return;root.classList.remove('open','kw');kw='';inp.value='';renderTrigger()}
-  trig.addEventListener('click',function(e){e.stopPropagation();root.classList.contains('open')?close():open()});
+  function promoterRow(p,label){return '<div class="pcs-promoter'+(p===active?' pcs-promoter--active':'')+'" data-a="act" data-p="'+p+'"><span data-a="p" data-p="'+p+'" style="display:flex">'+cb(pState(p))+'</span><span class="pcs-name">'+label+'</span><span class="pcs-arrow">›</span></div>'}
+  function changed(){renderTrigger();if(root.classList.contains('open'))renderPanel();if(opts.onChange)opts.onChange(api)}
+  function open(){if(root.classList.contains('open'))return;document.querySelectorAll('.pcs.open').forEach(function(o){if(o!==root&&o._pcs)o._pcs.close()});root.classList.add('open');renderPanel()}
+  function close(){if(!root.classList.contains('open'))return;root.classList.remove('open');kw='';inp.value='';renderTrigger()}
+  trig.addEventListener('mousedown',function(e){
+    var x=e.target.closest('.pcs-tag i');
+    if(x){e.preventDefault();del(x.dataset.k);changed();return}
+    open();if(e.target!==inp){e.preventDefault();inp.focus()}
+  });
+  inp.addEventListener('input',function(){kw=inp.value.trim();open();renderPanel()});
+  inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!inp.value&&order.length){del(order[order.length-1]);changed()}});
+  panel.addEventListener('mousedown',function(e){if(e.target!==inp)e.preventDefault()});
   panel.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(e.target.closest('.pcs-clear')){kw='';inp.value='';inp.focus();renderPanel();return}
     var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,p=+t.dataset.p;
     if(a==='act'){active=p;renderPanel()}
     else if(a==='p'){if(D[p][1].length){setP(p,pState(p)!=='on');changed()}}
-    else if(a==='c'){var k=key(p,+t.dataset.c);if(sel[k])delete sel[k];else sel[k]=true;changed()}
-    else if(a==='all'){api.selectAll(count()!==allCnt())}
+    else if(a==='c'){var k=key(p,+t.dataset.c);sel[k]?del(k):add(k);changed()}
+    else if(a==='all'){scopeKeys().forEach(add);changed()}
+    else if(a==='none'){scopeKeys().forEach(del);changed()}
   });
-  inp.addEventListener('input',function(){kw=inp.value.trim();renderPanel()});
   document.addEventListener('mousedown',function(e){if(!root.contains(e.target))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   var api={
     count:count,isAll:function(){var n=count();return n>0&&n===allCnt()},
-    selectAll:function(on){sel={};if(on)D.forEach(function(_,p){setP(p,true)});changed()},
-    selectPromoter:function(p){sel={};setP(p,true);active=p;changed()},
-    clear:function(){sel={};active=0;changed()},
+    selectAll:function(on){sel={};order=[];if(on)D.forEach(function(_,p){setP(p,true)});changed()},
+    selectPromoter:function(p){sel={};order=[];setP(p,true);active=p;changed()},
+    clear:function(){sel={};order=[];active=0;changed()},
     close:close
   };
   root._pcs=api;renderTrigger();return api;
