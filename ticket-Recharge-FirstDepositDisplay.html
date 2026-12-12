@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【站点/H5】充值活动 · 首笔充值支持在充值页展示奖励</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f0f0f5;line-height:1.7}
+.page{max-width:1200px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.meta{color:#888;font-size:13px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:600;color:#0961BD;margin:6px 0 12px;padding-left:10px;border-left:3px solid #0961BD}
+h3{font-size:14px;font-weight:600;color:#1a1a2e;margin:18px 0 8px}
+.card{background:#fff;border-radius:10px;padding:24px 28px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+p{margin-bottom:8px;color:#333}ul,ol{padding-left:20px;margin-bottom:8px}li{margin-bottom:4px;color:#333}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+thead tr{background:#e8f0fb}
+th{padding:9px 12px;text-align:left;font-weight:600;color:#0961BD;border:1px solid #ddd}
+td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break-word}
+td:first-child{white-space:nowrap}
+td.wrap{white-space:normal}
+.rest{color:#666;font-size:13px;margin-top:2px}
+.fig{margin:14px 0 6px}
+.fig-cap{font-size:13px;color:#333;margin-bottom:8px}
+.fig-cap b{color:#d4380d}
+.fig-row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.shot{display:block;max-width:100%;border:1px solid #e8e8e8;border-radius:6px}
+.fig-sub{font-size:12px;color:#888;text-align:center;margin-top:6px;max-width:360px}
+.mark{outline:2px solid #ff3b30;outline-offset:3px;border-radius:2px}
+
+/* ---------- 后台示意（Ant Design 风格，取 DESIGN-admin.md） ---------- */
+.adm{width:780px;background:#fff;border:1px solid #e8e8e8;border-radius:4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:rgba(0,0,0,.85);line-height:22px}
+.adm-hd{height:54px;border-bottom:1px solid #f0f0f0;padding:16px 24px;font-size:16px;font-weight:500;display:flex;justify-content:space-between}
+.adm-hd span{color:rgba(0,0,0,.45);font-size:18px;line-height:20px}
+.adm-bd{padding:20px 24px 26px}
+.f{display:flex;align-items:flex-start;margin-bottom:18px}
+.f>.l{width:170px;text-align:right;padding-right:10px;line-height:32px;flex:none}
+.f>.l i{color:#ff4d4f;font-style:normal;margin-right:4px}
+.f>.l s{text-decoration:none;display:inline-block;width:14px;height:14px;border:1px solid rgba(0,0,0,.45);border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:rgba(0,0,0,.45);margin-left:4px;vertical-align:-1px}
+.f>.c{flex:1;min-width:0}
+.radio{display:inline-flex;align-items:center;margin-right:18px;line-height:32px;color:rgba(0,0,0,.85)}
+.radio:before{content:"";width:14px;height:14px;border:1px solid #d9d9d9;border-radius:50%;margin-right:6px;background:#fff}
+.radio.on:before{border-color:#1890ff;background:radial-gradient(#1890ff 0 3px,#fff 4px)}
+.ipt{height:32px;border:1px solid #d9d9d9;border-radius:2px;padding:4px 11px;color:rgba(0,0,0,.85);background:#fff;display:inline-flex;align-items:center}
+.btn{width:28px;height:28px;border:1px solid #d9d9d9;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:#fff}
+.tip{width:430px;background:rgba(0,0,0,.85);color:#fff;border-radius:2px;padding:8px 10px;font-size:12px;line-height:1.6;margin-top:8px}
+.rw{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rw .h{width:150px;color:rgba(0,0,0,.45);font-size:13px}
+
+/* ---------- 前台示意（UAT H5 深色样式，取 DESIGN-h5.md / 充提页原型） ---------- */
+.h5{width:360px;background:#171616;border-radius:14px;padding:16px 14px 0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fff;font-size:13px;line-height:1.35;overflow:hidden}
+.mrow{display:flex;gap:8px;margin:6px 0 14px}
+.mbtn{position:relative;width:104px;height:40px;border-radius:8px;background:rgb(247,251,68);color:#111;font-weight:600;display:flex;align-items:center;justify-content:center}
+.mbadge{position:absolute;top:-9px;right:6px;height:18px;padding:0 6px;border-radius:6px;background:red;color:#fff;font-size:11px;font-weight:600;line-height:18px}
+.amt{display:flex;align-items:center;background:#262626;border-radius:6px;height:40px;padding:0 10px;margin-bottom:12px;gap:8px}
+.amt label{color:#888}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;margin-bottom:14px}
+.q{position:relative;height:40px;border:1px solid rgb(51,47,28);border-radius:8px;background:#171616;color:#666;display:flex;align-items:center;justify-content:center;font-weight:600}
+.q.on{border-color:rgb(247,251,68);color:rgb(247,251,68);background:rgba(247,251,68,.12)}
+.q em{position:absolute;right:4px;top:-9px;font-style:normal;background:rgb(230,150,27);color:#171616;font-size:10px;font-weight:600;border-radius:6px;padding:0 5px;height:16px;line-height:16px}
+.opt{background:#232323;border-radius:8px;padding:4px 12px;margin-bottom:14px}
+.opt div{display:flex;gap:8px;align-items:flex-start;padding:9px 0}
+.opt div+div{border-top:1px solid #333}
+.opt i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid #666;margin-top:1px}
+.opt i.on{border-color:rgb(247,251,68);background:radial-gradient(rgb(247,251,68) 0 4px,transparent 5px)}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;color:#888;font-size:11px;margin-top:2px}
+.bar{margin:0 -14px;background:#232323;padding:10px 14px 12px;display:flex;align-items:center;gap:10px}
+.bar .s{flex:1}
+.bar .r1{display:flex;justify-content:space-between;color:#aaa;font-size:12px}
+.bar .r1 b{color:#fff;font-size:14px}
+.bar .r2{display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:2px}
+.bar .r2 b{color:rgb(247,251,68);font-weight:600}
+.bar .go{width:120px;height:40px;border-radius:8px;background:rgb(247,251,68);color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px}
+/* 活动页 */
+.act{padding:0 0 16px}
+.act .ban{height:90px;border-radius:10px;background:linear-gradient(135deg,#3b2a6b,#1d3e8a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.act .col{text-align:center;margin-bottom:6px}
+.act .col span{display:block;color:#aaa;font-size:12px}
+.act .col b{font-size:22px;color:rgb(247,251,68)}
+.act .hint{text-align:center;color:#ff9f43;font-size:12px;margin-bottom:12px}
+.act .tb{border:1px solid #333;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.act .tb div{display:flex;justify-content:space-between;padding:7px 12px;font-size:12px}
+.act .tb div:first-child{background:#262626;color:#aaa}
+.act .tb div+div{border-top:1px solid #2b2b2b}
+.act .btn2{height:40px;border-radius:8px;background:#3a3a3a;color:#777;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>【站点/H5】充值活动 · 首笔充值支持在充值页展示奖励</h1>
+<div class="meta"><span>入口：福利中心 › 活动列表(新) › 充值；H5 充值页；H5 首笔充值活动页</span></div>
+
+<!-- ================= 一、后台 ================= -->
+<div class="card">
+<h2>一、后台：充值活动新增 / 编辑</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>活动条件下方</td><td>新增「是否在充值页展示金额」，仅活动条件 = 首笔充值时显示</td></tr>
+<tr><td>开启活动、保存</td><td>新增校验：同一商户同一时间只能有一个「是否在充值页展示金额 = 是」的首笔充值活动处于开启状态</td></tr>
+<tr><td>规则说明（系统默认）</td><td>「是否在充值页展示金额 = 是」时增加一条规则</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变。</p>
+
+<h3>补充说明</h3>
+<table>
+<thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>是否在充值页展示金额</td><td class="wrap">单选，必填：是 / 否，默认「否」；已有的首笔充值活动均为「否」。活动条件切换为单笔 / 累计 / 连续天数时隐藏，按「否」保存。活动进行中可修改，保存后充值页按新值显示。</td></tr>
+<tr><td>字段说明（ⓘ）</td><td class="wrap">选择「是」：客户端充值页的快捷金额显示对应的首笔奖励金额，并显示「领取 / 不领取奖励」选项，会员选择不领取时该笔首笔充值不发放奖励。<br>选择「否」：充值页不显示首笔奖励和领取选项，首笔奖励按活动规则正常发放。</td></tr>
+<tr><td>开启校验</td><td class="wrap">以下两种操作时校验：① 开启一个「是」的首笔充值活动；② 进行中的首笔充值活动把该字段改为「是」后保存。已有其他开启中的「是」活动时拦截，提示「已有开启中的首笔充值活动在充值页展示金额（活动ID：{ID}），请先关闭该活动或将其改为「否」」。</td></tr>
+<tr><td>规则说明（系统默认）</td><td class="wrap">「是」时在第 1 条后插入新的第 2 条：「可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励」；原第 2~5 条顺延为第 3~6 条。「否」时不显示该条。规则说明选「自定义」时不自动插入。</td></tr>
+</tbody>
+</table>
+
+<div class="fig">
+<div class="fig-cap"><b>新增：</b>是否在充值页展示金额 · <b>位置：</b>新增 / 编辑活动 › 活动条件下方（仅首笔充值；ⓘ 悬停显示说明）</div>
+<img class="shot" src="fig-admin-field.png" alt="后台：是否在充值页展示金额" style="width:760px">
+<div class="fig-cap" style="margin-top:14px"><b>修改：</b>规则说明（系统默认）插入第 2 条 · <b>位置：</b>新增 / 编辑活动 › 规则说明</div>
+<img class="shot" src="fig-admin-rules.png" alt="后台：规则说明第 2 条" style="width:760px">
+</div>
+</div>
+
+<!-- ================= 二、H5 充值页 ================= -->
+<div class="card">
+<h2>二、H5：充值页</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>快捷金额角标</td><td>由「+{标签值}%」改为赠送金额「+{金额}」，取值见下方「金额取值」</td></tr>
+<tr><td>快捷金额下方</td><td>新增首笔奖励领取选择：「Receber bônus de depósito」/「Sem bônus」</td></tr>
+<tr><td>结算栏</td><td>选「领取」时：「Você recebe」只计充值金额；赠送行改为「首充奖励 +X R$」，不显示规则问号；金额低于最低档时不显示赠送行</td></tr>
+<tr><td>限时充值返利生效时</td><td>不显示首笔领取选择；快捷金额、结算栏沿用限时充值返利现有显示</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变（支付方式按钮角标仍为「+{标签值}%」）。</p>
+
+<h3>补充说明</h3>
+<table>
+<thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>领取选择显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账（周期按活动重置方式）；④ 当前不处于限时充值返利生效状态（生效判断沿用现有：倒计时内且选中生效支付方式）。不满足时不显示，快捷金额角标按「不领取」取值。未登录不显示。</td></tr>
+<tr><td>领取选择</td><td class="wrap">两项单选，每次进入充值页默认选中「Receber bônus de depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
+<tr><td>金额取值</td><td class="wrap">
+  <b>选「领取」：</b>按钮角标 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额；结算栏首充奖励行按输入金额同样匹配。金额低于最低档时不显示角标，结算栏不显示赠送行。<br>
+  <b>选「不领取」或不显示领取选择：</b>按钮角标 = 按钮金额 × 当前支付方式「优惠比例(%)」；结算栏沿用现有「含赠送」行。<br>
+  角标与支付方式标签（赠送 / 推荐 / 无）无关；金额为 0 时不显示角标。角标金额不受「每日最高优惠」影响，结算按现有规则处理。金额保留两位小数，按葡语格式显示（如 +4,00）。
+</td></tr>
+<tr><td>结算栏（选「领取」）</td><td class="wrap">「Você recebe」= 充值金额。达到最低档时，下方一行「首充奖励」+ 奖励金额，金额颜色同现有赠送行，该行不显示规则问号；低于最低档时不显示该行。</td></tr>
+</tbody>
+</table>
+
+<div class="fig">
+<div class="fig-cap"><b>新增：</b>首笔奖励领取选择、快捷金额角标改为金额 · <b>位置：</b>充值页 › 快捷金额下方（示例：首笔档位 50→3 / 100→8 / 500→50 / 1000→120；PIX 优惠比例 10%；输入 200）</div>
+<div class="fig-row">
+  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」：角标为首笔档位奖励，低于最低档不显示；结算栏单列首充奖励</div></div>
+  <div><img class="shot" src="fig-deposit-noclaim.png" alt="充值页：选不领取" style="width:300px"><div class="fig-sub">选「不领取」：角标为按钮金额 × 优惠比例，结算栏沿用「含赠送」</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 三、H5 活动页 ================= -->
+<div class="card">
+<h2>三、H5：首笔充值活动页</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>中间提示</td><td>本周期首笔充值选择了「不领取」时，改为「本期首充已选择不领取奖励」</td></tr>
+<tr><td>活动规则</td><td>规则说明为系统默认且「是否在充值页展示金额 = 是」时，显示新增的第 2 条（见一、后台）</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变。选择「不领取」后：可领取 R$0,00，领取按钮不可点，不进入待领取页；周期重置后恢复为正常提示。</p>
+
+<div class="fig">
+<div class="fig-cap"><b>修改：</b>选择不领取后的提示、活动规则第 2 条 · <b>位置：</b>首笔充值活动页 › 可领取金额下方、活动规则</div>
+<img class="shot" src="fig-activity-optout.png" alt="活动页：选择不领取后" style="width:300px">
+</div>
+</div>
+
+<!-- ================= 四、发放规则 ================= -->
+<div class="card">
+<h2>四、发放规则</h2>
+<p>每笔充值，活动奖励与支付方式赠送最多发其中一份。会员选「领取」即放弃该笔的支付方式赠送。</p>
+<table>
+<thead><tr><th style="width:30%">充值页状态 · 会员选择</th><th>首笔充值奖励</th><th>支付方式赠送</th><th>限时充值返利</th></tr></thead>
+<tbody>
+<tr><td>显示领取选择 · 领取，且达到最低档</td><td>发</td><td>不发</td><td>—</td></tr>
+<tr><td>显示领取选择 · 领取，未拿到首笔奖励</td><td>不发</td><td>不发</td><td>—</td></tr>
+<tr><td>显示领取选择 · 不领取</td><td>不发</td><td>发</td><td>—</td></tr>
+<tr><td>限时充值返利生效 · 勾选参加</td><td>按活动规则发</td><td>不发</td><td>发</td></tr>
+<tr><td>限时充值返利生效 · 取消勾选</td><td>按活动规则发</td><td>发</td><td>不发</td></tr>
+<tr><td>活动为「否」或会员本周期首笔已完成</td><td>按活动规则发</td><td>发</td><td>—</td></tr>
+</tbody>
+</table>
+<ul>
+<li>会员的选择随充值订单记录，以下单时的选择为准。本周期首笔 = 本周期第一笔到账记录，按该笔订单的选择处理。</li>
+<li>「领取，未拿到首笔奖励」包括：充值金额低于最低档；到账时活动已关闭或不在活动时间内；该订单到账时本周期首笔已由其他到账记录占用。以上情况首笔奖励与支付方式赠送均不发。</li>
+<li>选择「不领取」或金额低于最低档，该笔仍为本周期首笔，本周期后续充值不再获得首笔奖励。</li>
+<li>后台人工存入不经过充值页，按「领取」处理。</li>
+<li>首笔奖励发放后的领取方式、过期处理、稽核计算均沿用充值活动现有规则（会员在活动页领取）。</li>
+</ul>
+</div>
+
+<!-- ================= 五、文案 ================= -->
+<div class="card">
+<h2>五、中葡文案</h2>
+<table>
+<thead><tr><th style="width:22%">位置</th><th>中文</th><th>葡语</th></tr></thead>
+<tbody>
+<tr><td>充值页 · 领取选项</td><td>领取充值奖励</td><td>Receber bônus de depósito</td></tr>
+<tr><td>充值页 · 领取选项说明（本金+赠送）</td><td>投注要求：{n} 倍（含本金）</td><td>Requisito de aposta: {n}× (Incluindo valor principal)</td></tr>
+<tr><td>充值页 · 领取选项说明（赠送部分）</td><td>投注要求：{n} 倍（不含本金）</td><td>Requisito de aposta: {n}× (Excluindo valor principal)</td></tr>
+<tr><td>充值页 · 领取选项说明（最低档）</td><td>充值低于 R$ {最低档金额} 不获得奖励</td><td>Depósitos abaixo de R$ {最低档金额} não recebem bônus</td></tr>
+<tr><td>充值页 · 不领取选项</td><td>不领取奖励</td><td>Sem bônus</td></tr>
+<tr><td>充值页 · 结算栏</td><td>首充奖励</td><td>Bônus do primeiro depósito</td></tr>
+<tr><td>活动页 · 中间提示</td><td>本期首充已选择不领取奖励</td><td>Você optou por não receber o bônus deste primeiro depósito</td></tr>
+<tr><td>活动规则 · 第 2 条</td><td>可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励</td><td>Na página de depósito, você pode escolher se deseja receber este bônus; se optar por não receber, o bônus deste primeiro depósito não será concedido</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+</body>
+</html>

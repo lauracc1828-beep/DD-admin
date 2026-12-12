@@ -151,6 +151,13 @@ body{background:#eef1f5;color:#1a1a1a;display:flex;justify-content:center;align-
       <button data-v="3">3 次</button>
     </div>
   </div>
+  <div class="pgroup" id="grp-fdshow">
+    <div class="plabel">是否在充值页展示金额（首笔）</div>
+    <div class="seg" id="seg-fdshow">
+      <button data-v="no" class="on">否</button>
+      <button data-v="yes">是</button>
+    </div>
+  </div>
   <div class="pgroup" id="grp-claim">
     <div class="plabel">领取时间</div>
     <div class="seg" id="seg-claim">
@@ -189,7 +196,7 @@ body{background:#eef1f5;color:#1a1a1a;display:flex;justify-content:center;align-
 </div>
 
 <script>
-const S={mode:'first',claim:'realtime',state:'claimable',days:'2',dayTab:0,seqClaimed:false,login:'in',sreset:'day',smax:'0'};
+const S={mode:'first',claim:'realtime',state:'claimable',days:'2',dayTab:0,seqClaimed:false,login:'in',sreset:'day',smax:'0',fdshow:'no'};
 const FIRST_TIERS=[[20,5],[40,10],[60,15]];
 const ACCUM_TIERS=[[20,3],[40,7],[60,12]];
 // 状态集(首笔2种 / 累计3种)
@@ -242,6 +249,8 @@ const RULES_FIRST=[
  '彩金（不含本金）需 1 倍有效投注才能提现；',
  '仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；',
  '为避免文字理解差异，平台将保留本活动最终解释权。'];
+// 展示金额 = 是：第 1 条后插入充值页选择说明，其后顺延（PRD 4.14）
+function rulesFirst(){ return S.fdshow==='yes' ? [RULES_FIRST[0],'可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励；'].concat(RULES_FIRST.slice(1)) : RULES_FIRST; }
 const RULES_ACCUM=[
  '本活动为每日累计充值活动，会员累计充值满足要求，可获得相应彩金；',
  '彩金需要手动领取，过期后彩金将自动作废；',
@@ -305,7 +314,8 @@ function renderTiered(){
     claimAmt = st==='claimable'?5:0;                    // 可领取=5,未达标/已领取/未登录=0
     // 次日领取时:即使达标,当天也不可领(仅展示次日可领金额)→ 按钮不可点
     btn = (st==='claimable' && S.claim!=='next')?`<div class="btn on" onclick="openCongrats(${claimAmt})">领取</div>`:`<div class="btn off">领取</div>`;
-    mid = `<div class="claimhint"><span class="flag">🚩</span>${claimHint(claimAmt)}</div>`;
+    // 充值页选择「不领取」：可领取 0、按钮不可点，提示改为「本期首充已选择不领取奖励」；周期重置后恢复
+    mid = `<div class="claimhint"><span class="flag">🚩</span>${st==='optout'?'本期首充已选择不领取奖励':claimHint(claimAmt)}</div>`;
   }else{
     const acc = st==='notstart'?0:(st==='ongoing'?40:60);
     claimAmt = st==='notstart'?0:(st==='ongoing'?10:22);   // 全部完成:各档合计
@@ -326,7 +336,7 @@ function renderTiered(){
   return nav(title)
    + `<div class="banner">${bannerSVG()}</div>`
    + `<div class="coletavel"><span class="lb">可领取</span><span class="amt">${money(claimAmt)}</span></div>`
-   + `<div class="body">${mid}<div class="tbl-hd"><span class="c1">充值金额</span><span class="c2">奖励金额</span></div>${rows}${rulesBlock(isFirst?RULES_FIRST:RULES_ACCUM)}</div>`
+   + `<div class="body">${mid}<div class="tbl-hd"><span class="c1">充值金额</span><span class="c2">奖励金额</span></div>${rows}${rulesBlock(isFirst?rulesFirst():RULES_ACCUM)}</div>`
    + `<div class="btnbar">${btn}</div>`;
 }
 
@@ -441,7 +451,9 @@ function bindTabs(){
 }
 
 function buildState(){
-  const set=S.mode==='single'?singleStateSet():STATE_SETS[S.mode]; if(!set) return;
+  let set=S.mode==='single'?singleStateSet():STATE_SETS[S.mode]; if(!set) return;
+  // 首笔 · 展示金额 = 是：多一种状态——本周期首笔在充值页选择了「不领取」
+  if(S.mode==='first'&&S.fdshow==='yes') set=set.concat([['optout','充值页选择不领取']]);
   SINGLE_STATE.alldone.claimed=17;   // 恢复演示初值
   const box=document.getElementById('seg-state');
   box.innerHTML=set.map((o,i)=>`<button data-v="${o[0]}" class="${i===0?'on':''}">${o[1]}</button>`).join('');
@@ -461,6 +473,7 @@ function syncPanel(){
   const isSingle=S.mode==='single';
   // 连续天数、单笔充值强制实时领取 → 隐藏领取时间切换
   document.getElementById('grp-claim').style.display=(isDays||isSingle)?'none':'block';
+  document.getElementById('grp-fdshow').style.display=S.mode==='first'?'block':'none';
   document.getElementById('grp-sreset').style.display=isSingle?'block':'none';
   document.getElementById('grp-smax').style.display=isSingle?'block':'none';
   document.getElementById('grp-state').style.display=(isDays||guest)?'none':'block';   // 未登录时状态强制"未开始",隐藏状态切换
@@ -468,6 +481,7 @@ function syncPanel(){
 }
 segClick('seg-mode','mode',()=>{ if(S.mode==='days'){S.dayTab=0;} else {buildState();} });
 segClick('seg-claim','claim');
+segClick('seg-fdshow','fdshow',()=>{ buildState(); });
 segClick('seg-sreset','sreset');
 segClick('seg-smax','smax',()=>{ buildState(); });
 segClick('seg-login','login');

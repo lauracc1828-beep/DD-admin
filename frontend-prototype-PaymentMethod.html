@@ -131,6 +131,14 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .bottom-bar__summary{position:relative;display:flex;flex-direction:column;gap:.16rem}
 .bottom-bar__row{display:flex;align-items:center;justify-content:space-between;height:.52rem;white-space:nowrap}
 .bottom-bar__row--bonus{height:.32rem}
+/* 首笔充值奖励领取选择（活动「是否在充值页展示金额 = 是」） */
+.fd-opt{background:#232323;border-radius:.16rem;padding:.04rem .24rem;margin:0 0 .3rem}
+.fd-opt__item{display:flex;gap:.16rem;align-items:flex-start;padding:.18rem 0;cursor:pointer}
+.fd-opt__item+.fd-opt__item{border-top:1px solid #333}
+.fd-opt__radio{flex:none;width:.32rem;height:.32rem;border-radius:50%;border:1px solid #666;margin-top:.02rem;box-sizing:border-box}
+.fd-opt__radio--on{border-color:rgb(247,251,68);background:radial-gradient(rgb(247,251,68) 0 .08rem,transparent .1rem)}
+.fd-opt__title{display:block;font-size:.28rem;font-weight:600;color:#fff}
+.fd-opt__sub{display:block;font-size:.22rem;color:#888;margin-top:.04rem}
 .bottom-bar__label{font-size:.26rem;color:rgb(166,166,166)}
 .bottom-bar__total{font-size:.4rem;font-weight:600;color:#fff}
 .bottom-bar__bonus-label{display:inline-flex;align-items:center;gap:.08rem;font-size:.24rem;color:rgb(136,136,136)}
@@ -219,7 +227,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 
 <div class="hd">
   <h1>【H5】充提页：渠道选择改为方式选择及角标调整 · 前台原型</h1>
-  <p>入口：底部导航 Carteira（钱包）→ Depósito / Saque。本次改动：第一排按钮由渠道改为方式（存款＝支付方式，取款＝提现大类），只有 1 个方式时也显示；存款页新增支付大类页签和方式说明、去掉账户余额；角标按大类 / 方式配置；返现不封顶，规则问号只显示提现所需流水；取款页新增手续费提示和提现文案。详细规则见右侧说明。页签、方式按钮、快捷金额、规则问号都可以直接在手机里点。</p>
+  <p>入口：底部导航 Carteira（钱包）→ Depósito / Saque。本次改动：第一排按钮由渠道改为方式（存款＝支付方式，取款＝提现大类），只有 1 个方式时也显示；存款页新增支付大类页签和方式说明、去掉账户余额；角标按大类 / 方式配置；每日最高优惠未填写或为 0 时返现不限、规则问号不显示上限；取款页新增手续费提示和提现文案。详细规则见右侧说明。页签、方式按钮、快捷金额、规则问号都可以直接在手机里点。</p>
 </div>
 
 <div class="rail">
@@ -240,10 +248,14 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <div class="seg" id="seg-dtag"><button data-v="none">无</button><button class="on" data-v="give">赠送（标签值 10%）</button><button data-v="rec">推荐（Rápido）</button></div></div>
     <div class="grp"><div class="lb">限时充值返利</div>
       <div class="seg" id="seg-act"><button class="on" data-v="off">未生效</button><button data-v="on">生效中（PIX 为生效方式）</button></div></div>
+    <div class="grp"><div class="lb">首笔充值活动 · 在充值页展示金额</div>
+      <div class="seg" id="seg-fd"><button class="on" data-v="off">否 / 本周期首笔已到账</button><button data-v="on">是（档位 50→3 / 100→8 / 500→50 / 1000→120）</button></div></div>
     <div class="grp"><div class="lb">PIX 金额是否可输入</div>
       <div class="seg" id="seg-dcustom"><button class="on" data-v="on">开启</button><button data-v="off">关闭（只能点按钮金额）</button></div></div>
     <div class="grp"><div class="lb">PIX 说明</div>
       <div class="seg" id="seg-dtext"><button class="on" data-v="on">已填写</button><button data-v="off">未填写</button></div></div>
+    <div class="grp"><div class="lb">PIX 每日最高优惠</div>
+      <div class="seg" id="seg-dmax"><button class="on" data-v="off">未填写或为 0（不限）</button><button data-v="on">已配置 50</button></div></div>
 
     <div class="sec">取款页（提现管理配置）</div>
     <div class="grp"><div class="lb">第二个提现大类 NewGPay</div>
@@ -255,6 +267,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <div class="seg" id="seg-custom"><button class="on" data-v="on">开启</button><button data-v="off">关闭（只能点按钮金额）</button></div></div>
     <div class="grp"><div class="lb">提现文案</div>
       <div class="seg" id="seg-text"><button class="on" data-v="on">已填写</button><button data-v="off">未填写</button></div></div>
+    <div class="grp"><div class="lb">每日最高优惠</div>
+      <div class="seg" id="seg-wmax"><button class="on" data-v="off">未填写或为 0（不限）</button><button data-v="on">已配置 30</button></div></div>
     <div class="grp"><div class="lb">提现入口</div>
       <div class="seg" id="seg-entry"><button class="on" data-v="open">开启</button><button data-v="close">关闭入口（再点 Saque 页签）</button></div></div>
     <div class="grp"><div class="lb">本次提现手续费（后台计算结果）</div>
@@ -286,6 +300,7 @@ var I18N={
   balance:['账户余额:','Saldo da conta:'],
   receive:['您将获得','Você recebe'],
   bonusIn:['含赠送','Bônus incluído'], bonusEx:['额外赠送','Bônus extra'],
+  maxDaily:['每日最高赠送','Bônus máximo diário'],
   audit:['提现所需流水','Requisito de apostas para saque'], auditV:['赠送金额的 {n} 倍','{n}× o valor do bônus'],
   depBtn:['立即充值','Recarregar agora'], wdBtn:['立即取款','Sacar agora'],
   need:['需要投注:','Apostas necessárias:'], detail:['查看详情 >','Ver detalhes >'],
@@ -300,6 +315,12 @@ var I18N={
   actRecv:['您将获得','Você receberá'],
   actHintTxt:['奖金完成 {n} 倍流水后可领取','Bônus resgatável após {n}x faturamento'],
   actExtra:['额外','Extra'],
+  // 首笔充值奖励在充值页展示（需求单 ticket-Recharge-FirstDepositDisplay）
+  fdRecv:['领取充值奖励','Receber bônus de depósito'], fdNo:['不领取奖励','Sem bônus'],
+  fdAuditIn:['投注要求：{n} 倍（含本金）','Requisito de aposta: {n}× (Incluindo valor principal)'],
+  fdAuditEx:['投注要求：{n} 倍（不含本金）','Requisito de aposta: {n}× (Excluindo valor principal)'],
+  fdMin:['充值低于 R$ {m} 不获得奖励','Depósitos abaixo de R$ {m} não recebem bônus'],
+  fdBonus:['首充奖励','Bônus do primeiro depósito'],
   nav:[['首页','Início'],['优惠','Promoção'],['邀请','Convidar'],['钱包','Carteira'],['我的','Perfil']],
   minErr:['最低取款 {n}','Saque mínimo {n}'],
   depText:['充值后 1~3 分钟到账，如未到账请联系客服。','O depósito é creditado em 1 a 3 minutos. Caso não seja creditado, entre em contato com o suporte.'],
@@ -335,14 +356,24 @@ var UI={
   navMine:'data:image/webp;base64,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',
 };
 // ── 演示配置 ──
-var C={dg2:'on',wg2:'on',gtag:'none',dcount:'1',dtag:'give',act:'off',dcustom:'on',dtext:'on',wtag:'give',fee:'tier',custom:'on',text:'on',entry:'open'};
-var S={tab:'dep',dg:0,dm:0,damt:'',wg:0,wamt:'',rules:false,optin:true};   // optin：限时充值返利「参加」勾选，UAT 默认勾选
+var C={fd:'off',dmax:'off',wmax:'off',dg2:'on',wg2:'on',gtag:'none',dcount:'1',dtag:'give',act:'off',dcustom:'on',dtext:'on',wtag:'give',fee:'tier',custom:'on',text:'on',entry:'open'};
+var S={tab:'dep',dg:0,dm:0,damt:'',wg:0,wamt:'',rules:false,optin:true,fdClaim:true};   // fdClaim：首笔奖励领取选择，每次进入充值页默认「领取」
+// 首笔充值活动（是否在充值页展示金额 = 是）示例：档位 充值金额(≥)→奖励，稽核 本金+赠送 1 倍
+var FD_TIERS=[[50,3],[100,8],[500,50],[1000,120]], FD_AUDIT=1, FD_BOTH=true;
+function fdOn(){return C.fd==='on'&&S.tab==='dep'&&S.dg===0&&!actOn()}   // 限时充值返利生效时不显示领取选择
+function fdBonus(a){var v=0;FD_TIERS.forEach(function(x){if(a>=x[0])v=x[1]});return v}   // 匹配 ≥ 档位金额的最高一档，低于最低档 = 0
+function quickBonus(q){   // 快捷金额角标金额：选领取 = 首笔档位奖励；否则 = 按钮金额 × 当前方式优惠比例
+  if(fdOn()&&S.fdClaim) return fdBonus(q);
+  return Math.round(q*DEP_RATIO)/100;
+}   // optin：限时充值返利「参加」勾选，UAT 默认勾选
 var NG_QUICK=[10,20,50,100,1000,5000], NG_LIMIT=[1,500000];   // 第二个大类 NewGPay：存款按 NGC 计（1 NGC = 1 R$），示例取自 UAT
 var BAL=1294.80, NEED=0;
 var DEP_LIMIT=[10,50000], WD_LIMIT=[20,50000];
 var DEP_QUICK=[20,50,100,200,500,1000], WD_QUICK=[20,50,100,500,1000,5000];
 var DEP_RATIO=10, DEP_AUDIT=8, DEP_TAGVAL=10;   // 支付方式：优惠比例、稽核倍数、标签值(%)
+function depMax(){return C.dmax==='on'?50:0}   // 编辑支付方式 › 每日最高优惠；不填或 0 = 不限
 var WD_RATIO=5, WD_AUDIT=1;           // 提现大类：提款返现比例、稽核倍数
+function wdMax(){return C.wmax==='on'?30:0}    // 提现设置 › 每日最高优惠；不填或 0 = 不限
 var REC_TEXT='Rápido';                           // 推荐角标：运营自定义文案示例
 // 限时充值返利档位（示例，按活动配置）
 // 照 UAT：活动生效时快捷金额改为活动档位，热门档位置顶每行 2 个，其余每行 3 个；赠送 = 充值金额 × 档位比例（金额与档位完全一致才有）
@@ -403,7 +434,7 @@ function render(){
 }
 function goTab(k){
   if(k==='wd'&&C.entry==='close'){ftoast(t('maint'));return}   // 关闭入口：提示后停留在当前页
-  S.tab=k;S.rules=false;render()
+  S.tab=k;S.rules=false;if(k==='dep')S.fdClaim=true;render()
 }
 
 function badgeHtml(b,cls){return b?'<span class="'+cls+'">'+b.text+'</span>':''}
@@ -448,7 +479,7 @@ function renderDep(){
   }).join('');
   var act=!!cur.act;
   var quick=DEP_QUICK.map(function(q){
-    var qb=(b&&b.kind==='give')?'+'+DEP_TAGVAL+'%':'';
+    var qv=quickBonus(q), qb=qv>0?'+'+fmt(qv):'';   // 角标改为金额，与方式标签无关；为 0 不显示
     return '<div class="amount-button-cell '+(amt===q?'amount-button-cell--active':'amount-button-cell--inactive')+'" onclick="pickDamt('+q+')">'+(qb?'<span class="deposit-cashback-badge">'+qb+'</span>':'')+'<div class="amount-item">'+fmt(q)+' R$</div></div>';
   }).join('');
   // 限时充值返利生效（照搬 UAT）：快捷金额换成活动档位（热门置顶每行 2 个 + 其余每行 3 个）
@@ -475,6 +506,11 @@ function renderDep(){
       '<div class="deposit-amount-field'+(S.damt?' has-val':'')+'"><label>R$</label><input id="damt" inputmode="decimal" placeholder="'+fmt(DEP_LIMIT[0])+'-'+fmt(DEP_LIMIT[1])+'" value="'+S.damt+'"'+(C.dcustom==='off'&&S.dm===0?' readonly':'')+' oninput="S.damt=this.value;'+(act?'render();var el=document.getElementById(\'damt\');el.focus();el.setSelectionRange(el.value.length,el.value.length)':'renderDepBar();renderQuickActive(\'dep\');this.parentNode.classList.toggle(\'has-val\',!!this.value)')+'"><button class="dep-clear" onclick="clearAmt(\'dep\')"><img src="'+UI.depClear+'"></button>'+
         (ex>0?'<span class="deposit-extra-hint"><span class="deposit-extra-hint__label">'+t('actExtra')+'</span><span class="deposit-extra-hint__value">+'+fmt(ex)+'</span></span>':'')+'</div>'+
       (act?quick:'<div class="amount-button-grid" id="dquick">'+quick+'</div>')+
+      (fdOn()?'<div class="fd-opt">'+
+        '<div class="fd-opt__item" onclick="S.fdClaim=true;render()"><span class="fd-opt__radio'+(S.fdClaim?' fd-opt__radio--on':'')+'"></span><span><b class="fd-opt__title">'+t('fdRecv')+'</b>'+
+          '<span class="fd-opt__sub">'+t(FD_BOTH?'fdAuditIn':'fdAuditEx').replace('{n}',FD_AUDIT)+'</span><span class="fd-opt__sub">'+t('fdMin').replace('{m}',fmt(FD_TIERS[0][0]))+'</span></span></div>'+
+        '<div class="fd-opt__item" onclick="S.fdClaim=false;render()"><span class="fd-opt__radio'+(S.fdClaim?'':' fd-opt__radio--on')+'"></span><span><b class="fd-opt__title">'+t('fdNo')+'</b></span></div>'+
+      '</div>':'')+
       (act?'<div class="deposit-rebate-section">'+
         (S.optin?'<div class="deposit-rebate-offer"><p class="deposit-rebate-offer__title">'+t('actTitle')+'</p><p class="deposit-rebate-offer__label">'+t('actLabel')+'</p>'+
           '<div class="deposit-rebate-offer__timer"><img class="deposit-rebate-offer__icon" src="'+UI.actStopwatch+'"><div class="deposit-rebate-offer__digits" id="actDigits">'+actDigitsHtml()+'</div></div></div>':'')+
@@ -487,7 +523,7 @@ function depBonus(){
   if(S.dg===1) return null;
   var ms=methods(),cur=ms[S.dm],b=depBadge(cur),amt=num(S.damt);
   if(!amt) return null;
-  if(b&&b.kind==='give') return amt*DEP_RATIO/100;
+  if(b&&b.kind==='give'){var v=amt*DEP_RATIO/100;return depMax()>0?Math.min(v,depMax()):v;}
   return null;   // 限时充值返利的奖励按活动现有逻辑另行发放，结算栏沿用现状
 }
 function renderDepBar(){
@@ -496,7 +532,15 @@ function renderDepBar(){
     document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
     return;
   }
-  var rules=S.rules&&bonus!==null?'<div class="cashback-rules"><div class="cashback-rules__row"><span class="cashback-rules__label">'+t('audit')+'</span><span class="cashback-rules__value">'+t('auditV').replace('{n}',DEP_AUDIT)+'</span></div></div>':'';
+  if(fdOn()&&S.fdClaim){   // 选「领取」：Você recebe 只计充值金额；达到最低档单列「首充奖励」行，不显示规则问号
+    var fb=amt?fdBonus(amt):0;
+    document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+
+      '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(amt)+' R$</span></div>'+
+      (fb>0?'<div class="bottom-bar__row bottom-bar__row--bonus"><span class="bottom-bar__bonus-label">'+t('fdBonus')+'</span><span class="bottom-bar__bonus">+'+fmt(fb)+' R$</span></div>':'')+
+      '</div><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
+    return;
+  }
+  var rules=S.rules&&bonus!==null?'<div class="cashback-rules">'+(depMax()>0?'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('maxDaily')+'</span><span class="cashback-rules__value">'+money(depMax())+'</span></div>':'')+'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('audit')+'</span><span class="cashback-rules__value">'+t('auditV').replace('{n}',DEP_AUDIT)+'</span></div></div>':'';
   document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+rules+
     '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(amt+(bonus||0))+' R$</span></div>'+
     (bonus!==null?'<div class="bottom-bar__row bottom-bar__row--bonus"><span class="bottom-bar__bonus-label">'+t('bonusIn')+helpIcon()+'</span><span class="bottom-bar__bonus">+'+fmt(bonus)+' R$</span></div>':'')+
@@ -538,12 +582,13 @@ function renderFeeTip(){
 }
 function wdBonus(){
   var amt=num(S.wamt); if(!amt||C.wtag!=='give'||S.wg===1) return null;
-  return amt*WD_RATIO/100;   // 按提款金额（扣手续费前）计算
+  var v=amt*WD_RATIO/100;   // 按提款金额（扣手续费前）计算
+  return wdMax()>0?Math.min(v,wdMax()):v;
 }
 function renderWdBar(){
   var amt=num(S.wamt), bonus=wdBonus(), f=calcFee(amt);
   var net=amt>0?Math.max(amt-f.fee,0):0;
-  var rules=S.rules&&bonus!==null?'<div class="cashback-rules"><div class="cashback-rules__row"><span class="cashback-rules__label">'+t('audit')+'</span><span class="cashback-rules__value">'+t('auditV').replace('{n}',WD_AUDIT)+'</span></div></div>':'';
+  var rules=S.rules&&bonus!==null?'<div class="cashback-rules">'+(wdMax()>0?'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('maxDaily')+'</span><span class="cashback-rules__value">'+money(wdMax())+'</span></div>':'')+'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('audit')+'</span><span class="cashback-rules__value">'+t('auditV').replace('{n}',WD_AUDIT)+'</span></div></div>':'';
   var ok=amt>=WD_LIMIT[0]&&amt<=Math.min(WD_LIMIT[1],BAL);
   document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+rules+
     '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(net)+' R$</span></div>'+
@@ -579,10 +624,11 @@ function renderData(){
       ['方式按钮角标','按渠道显示，多种角标按优先级互斥','改为按方式显示，每个按钮最多 1 个角标：<b>限时充值返利 ＞ 方式标签</b>'],
       ['方式说明','无','<b>新增</b>，显示在方式按钮下方：当前方式的说明（白字，原样换行）；未填写不显示'],
       ['Wallet 大类（NewGPay）','NewGPay 是存款渠道之一','切到 Wallet 页签后显示该大类下的方式（NewGPay）；方式按钮下方沿用现有 NewGPay 钱包卡片（NGC 余额、购买 NGC、1 NGC = 1 R$、教程），金额按 NGC 输入，其余结构不变'],
-      ['快捷金额角标','按渠道的充值返现比例显示','跟随当前方式的角标来源，见「二、角标规则」'],
+      ['快捷金额角标','按渠道的充值返现比例显示 +N%','改为显示<b>赠送金额</b>「+{金额}」，与方式标签无关，见「二、角标规则」'],
+      ['首笔奖励领取选择','无','<b>新增</b>，首笔充值活动「是否在充值页展示金额 = 是」时显示在快捷金额下方，见「四、首笔充值奖励」'],
       ['金额输入框','都能自己输入金额','当前方式不允许输入金额时，输入框只读，只能点快捷金额选择'],
-      ['结算栏「Bônus incluído」','按渠道的充值返现计算','改为 <b>充值金额 × 当前方式的优惠比例</b>，不封顶'],
-      ['规则问号弹窗','显示每日最高赠送、提现所需流水','<b>只显示提现所需流水</b>（{稽核倍数}× o valor do bônus）']
+      ['结算栏「Bônus incluído」','按渠道的充值返现计算','改为 <b>充值金额 × 当前方式的优惠比例</b>；当前方式配置了每日最高优惠时，不超过该金额；未填写或为 0 时不限'],
+      ['规则问号弹窗','显示每日最高赠送、提现所需流水','配置了每日最高优惠时，显示「Bônus máximo diário」和提现所需流水；<b>未填写或为 0 时只显示提现所需流水</b>']
     ]);
     h+='<h3>二、角标规则</h3>';
     h+='<h4>支付大类页签</h4>'+tb(['大类标签','页签右上角角标'],[
@@ -592,11 +638,11 @@ function renderData(){
     ]);
     h+='<h4>方式按钮与快捷金额</h4>'+tb(['当前方式','方式按钮角标','快捷金额角标'],[
       ['限时充值返利生效中','活动里该方式配置的角标文案；未配置时按方式标签显示','沿用活动现有显示'],
-      ['标签 = 赠送','+{标签值}%','全部显示 +{标签值}%'],
-      ['标签 = 推荐','推荐文案（运营自定义）','不显示'],
-      ['标签 = 无','不显示','不显示']
+      ['标签 = 赠送','+{标签值}%','+{按钮金额 × 优惠比例}'],
+      ['标签 = 推荐','推荐文案（运营自定义）','+{按钮金额 × 优惠比例}'],
+      ['标签 = 无','不显示','+{按钮金额 × 优惠比例}']
     ]);
-    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>角标 +N% 取标签值(%)，只做展示；结算栏赠送按优惠比例(%)计算，两者分开配置。</li></ul>';
+    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>方式角标 +N% 取标签值(%)，只做展示；快捷金额角标与结算栏赠送按优惠比例(%)计算，两者分开配置。</li><li>快捷金额角标金额为 0 时不显示；不受每日最高优惠影响；保留两位小数，按葡语格式显示（如 +4,00）。首笔充值奖励展示时的取值见「四」。</li></ul>';
     h+='<h3>三、取值位置</h3>'+tb(['前台内容','读取的配置'],[
       ['大类页签（名称、顺序、角标）','支付管理 › 编辑支付大类 › 状态、排序、标签、标签值(%)、推荐文案'],
       ['方式按钮（名称、顺序）','支付管理 › 大类下启用的支付方式；编辑支付方式 › 前台显示名称、排序'],
@@ -607,8 +653,24 @@ function renderData(){
       ['单笔限额（输入框占位）','编辑支付方式 › 单笔限额'],
       ['输入框能否输入','编辑支付方式 › 金额是否可输入'],
       ['Bônus incluído','编辑支付方式 › 优惠比例(%)'],
+      ['每日最高赠送（结算栏上限、规则问号）','编辑支付方式 › 每日最高优惠（未填写或为 0 = 不限）'],
       ['提现所需流水（规则问号）','编辑支付方式 › 提现稽核倍数'],
       ['方式角标（活动生效时）','限时充值返利 › 该方式的角标文案']
+    ]);
+    h+='<h3>四、首笔充值奖励（展示金额 = 是）</h3><div class="blk">控制台切「首笔充值活动 · 在充值页展示金额 = 是」查看。完整规则见 PRD-Recharge 5.9 / 4.15。</div>'+tb(['项目','说明'],[
+      ['显示条件','同时满足：有开启中、「是否在充值页展示金额 = 是」的首笔充值活动且在活动时间内；会员符合参与层级、参与条件；本周期还没有首笔充值到账；当前不处于限时充值返利生效状态。未登录不显示'],
+      ['领取选择','两项单选，每次进入充值页默认「Receber bônus de depósito」；领取项下显示稽核要求（含本金 / 不含本金）和「Depósitos abaixo de R$ {最低档金额} não recebem bônus」'],
+      ['选「领取」','快捷金额角标 = 匹配到的首笔档位奖励，低于最低档不显示；结算栏「Você recebe」只计充值金额，达到最低档时单列「Bônus do primeiro depósito」行，不显示规则问号'],
+      ['选「不领取」','快捷金额角标与结算栏按支付方式赠送显示（同「二」）'],
+      ['发放','选「领取」即放弃该笔支付方式赠送：达到最低档发首笔奖励；未拿到首笔奖励（低于最低档、活动已关闭、首笔已被占用）两者都不发。选「不领取」只发支付方式赠送']
+    ]);
+    h+='<h3>五、文案对照（新增）</h3>'+tb(['位置','中文','葡语'],[
+      ['领取选项','领取充值奖励','Receber bônus de depósito'],
+      ['领取选项说明（本金+赠送）','投注要求：{n} 倍（含本金）','Requisito de aposta: {n}× (Incluindo valor principal)'],
+      ['领取选项说明（赠送部分）','投注要求：{n} 倍（不含本金）','Requisito de aposta: {n}× (Excluindo valor principal)'],
+      ['领取选项说明（最低档）','充值低于 R$ {最低档金额} 不获得奖励','Depósitos abaixo de R$ {最低档金额} não recebem bônus'],
+      ['不领取选项','不领取奖励','Sem bônus'],
+      ['结算栏','首充奖励','Bônus do primeiro depósito']
     ]);
   }else{
     h+='<h2>取款页（Saque）</h2><div class="sub">右侧说明跟随手机当前页签，切到 Depósito 查看存款页。</div>';
@@ -622,8 +684,8 @@ function renderData(){
       ['金额输入框','都能自己输入金额','当前大类不允许金额自定义时，输入框只读、不显示「Tudo」，只能点快捷金额选择'],
       ['提现文案','无','<b>新增</b>，显示在金额输入框下方：当前大类的提现文案（白色小字，原样换行），未输入金额时也显示；未填写不显示'],
       ['结算栏「Você recebe」','显示提款金额','改为 <b>提款金额 − 手续费</b>'],
-      ['结算栏「Bônus extra」','按通道的提款返现计算','改为 <b>提款金额（扣手续费前）× 提现大类的提款返现比例</b>，不封顶'],
-      ['规则问号弹窗','显示每日最高赠送、提现所需流水','<b>只显示提现所需流水</b>（{稽核倍数}× o valor do bônus）']
+      ['结算栏「Bônus extra」','按通道的提款返现计算','改为 <b>提款金额（扣手续费前）× 提现大类的提款返现比例</b>；当前大类配置了每日最高优惠时，不超过该金额；未填写或为 0 时不限'],
+      ['规则问号弹窗','显示每日最高赠送、提现所需流水','配置了每日最高优惠时，显示「Bônus máximo diário」和提现所需流水；<b>未填写或为 0 时只显示提现所需流水</b>']
     ]);
     h+='<h3>二、角标规则</h3>'+tb(['提现大类标签','方式按钮角标','快捷金额角标'],[
       ['赠送','+{提款返现比例}%','全部显示 +{提款返现比例}%'],
@@ -647,6 +709,7 @@ function renderData(){
       ['提现文案','提现设置 › 提现文案'],
       ['手续费金额','后台返回（提现设置 › 提现手续费）'],
       ['+N%、Bônus extra','提现设置 › 提款返现比例(%)'],
+      ['每日最高赠送（结算栏上限、规则问号）','提现设置 › 每日最高优惠（未填写或为 0 = 不限）'],
       ['提现所需流水（规则问号）','提现设置 › 提现稽核倍数']
     ]);
     h+='<h3>五、文案对照（新增）</h3>'+tb(['位置','中文','葡语'],[['手续费提示','提现收取 {手续费} 手续费','para saques {手续费} Taxa de Manuseio'],['提现入口关闭提示','提现系统维护中','Sistema de saque em manutenção']]);
@@ -662,16 +725,17 @@ function bindSeg(id,key){
       b.classList.add('on');
       if(key==='lang') LANG=b.dataset.v; else C[key]=b.dataset.v;
       if(key==='dcount'||key==='dtag'||key==='act'||key==='lang'){}
-      if(['dg2','gtag','dcount','dtag','act','dcustom','dtext'].indexOf(key)>-1) S.tab='dep';
+      if(['fd','dg2','gtag','dcount','dtag','act','dcustom','dtext','dmax'].indexOf(key)>-1) S.tab='dep';
+      if(key==='fd') S.fdClaim=true;
       if(key==='dcustom'&&C.dcustom==='off'&&DEP_QUICK.indexOf(num(S.damt))<0) S.damt='';
-      if(['wg2','wtag','fee','custom','text'].indexOf(key)>-1&&C.entry==='open') S.tab='wd';
+      if(['wg2','wtag','fee','custom','text','wmax'].indexOf(key)>-1&&C.entry==='open') S.tab='wd';
       if(key==='entry'&&C.entry==='close') S.tab='dep';
       if(key==='custom'&&C.custom==='off'&&WD_QUICK.indexOf(num(S.wamt))<0) S.wamt='';
       S.rules=false; render();
     };
   });
 }
-bindSeg('seg-lang','lang');bindSeg('seg-dg2','dg2');bindSeg('seg-wg2','wg2');bindSeg('seg-gtag','gtag');bindSeg('seg-dcount','dcount');bindSeg('seg-dtag','dtag');bindSeg('seg-act','act');bindSeg('seg-dcustom','dcustom');bindSeg('seg-dtext','dtext');
+bindSeg('seg-fd','fd');bindSeg('seg-lang','lang');bindSeg('seg-dg2','dg2');bindSeg('seg-wg2','wg2');bindSeg('seg-gtag','gtag');bindSeg('seg-dcount','dcount');bindSeg('seg-dtag','dtag');bindSeg('seg-act','act');bindSeg('seg-dcustom','dcustom');bindSeg('seg-dtext','dtext');bindSeg('seg-dmax','dmax');bindSeg('seg-wmax','wmax');
 bindSeg('seg-wtag','wtag');bindSeg('seg-fee','fee');bindSeg('seg-custom','custom');bindSeg('seg-text','text');bindSeg('seg-entry','entry');
 render();
 </script>

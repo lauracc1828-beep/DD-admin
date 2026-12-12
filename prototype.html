@@ -1744,6 +1744,7 @@ blocks(false);
 var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
 })();
 </script>
+    </div>
 
     <!-- PAGE: INSTALL GUIDE -->
     <div id="pg-guide" style="display:none">
@@ -3230,6 +3231,16 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
               </div>
             </div>
           </div>
+          <!-- 是否在充值页展示金额 (仅首笔充值) -->
+          <div class="aa-fi" id="aa-charge-showdep-row">
+            <span class="aa-fl" style="display:flex;align-items:center;justify-content:flex-end"><span style="color:#ff4d4f;margin-right:2px">*</span>是否在充值页展示金额<span class="has-tip" style="margin-left:2px;font-size:13px;color:#8c8c8c">ⓘ<span class="tip-box"><div>选择「是」：客户端充值页的快捷金额显示对应的首笔奖励金额，并显示「领取 / 不领取奖励」选项，会员选择不领取时该笔首笔充值不发放奖励。</div><div>选择「否」：充值页不显示首笔奖励和领取选项，首笔奖励按活动规则正常发放。</div></span></span>：</span>
+            <div class="aa-fc">
+              <div class="radio-g">
+                <label class="radio-item"><input type="radio" name="aa-charge-showdep" value="yes" onchange="updateRuleText()"> 是</label>
+                <label class="radio-item"><input type="radio" name="aa-charge-showdep" value="no" checked onchange="updateRuleText()"> 否</label>
+              </div>
+            </div>
+          </div>
           <!-- 稽核方式 -->
           <div class="aa-fi">
             <span class="aa-fl">稽核方式：</span>
@@ -3401,6 +3412,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
               <div id="aa-rule-line3">3. 彩金（不含本金）需要1倍有效投注才能提现；</div>
               <div id="aa-rule-line4">4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；</div>
               <div id="aa-rule-line5">5. 为避免文字理解差异，平台将保留本活动最终解释权。</div>
+              <div id="aa-rule-line6" style="display:none"></div>
             </div>
             <textarea id="aa-rule-custom" class="fin" placeholder="请输入" style="display:none;width:100%;height:140px;resize:vertical;padding:8px;line-height:1.8;font-size:13px;box-sizing:border-box"></textarea>
             <div class="aa-err" id="err-rule">请输入自定义活动规则</div>
@@ -4102,7 +4114,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
       <span class="preview-ctrl-btn has-tip tip-bottom" onclick="document.getElementById('preview-overlay').classList.remove('show','maximized');aaResetMaxBtn()">✕<span class="tip-box">关闭</span></span>
     </div>
     <div class="preview-body">
-      <img src="神秘彩金活动截图/image 37.png" style="height:calc(90vh - 0px);width:auto;max-width:100%;display:block;object-fit:contain">
+      <img src="03-activity/BonusMystery/神秘彩金活动截图/image 37.png" style="height:calc(90vh - 0px);width:auto;max-width:100%;display:block;object-fit:contain">
     </div>
   </div>
 </div>
@@ -6932,6 +6944,13 @@ function alAct(el,act){
       alConfirm('活动时间已过期，请先编辑活动时间','', '去编辑', function(){ alEdit(tr); });
       return;
     }
+    if(tr.getAttribute('data-type')==='charge'){
+      var oi=parseInt(tr.getAttribute('data-idx'),10), oa=CHARGE_ACTS[oi];
+      if(oa && oa.cond==='first' && oa.showDep==='yes'){
+        var oid=aaChargeShowDepConflict(oi);
+        if(oid){ toast(aaChargeShowDepMsg(oid),true); return; }
+      }
+    }
     alConfirm('确定开启这个活动吗？','', '确定', function(){
       alSetStatus(tr, alIsFuture(tr)?'pending':'running'); toast('开启成功');
     });
@@ -6971,6 +6990,7 @@ function aaSetEditMode(isEdit){
 function openAddActivity(){
   document.getElementById('aa-modal-title').textContent = '增加活动';
   aaChargeEditIdx=null;   // 新增态：保存时视为新建，追加到列表
+  var sdDef=document.querySelector('input[name="aa-charge-showdep"][value="no"]'); if(sdDef) sdDef.checked=true;   // 是否在充值页展示金额默认否
   aaInitDays();
   aaLogoTab(document.querySelector('#aa-logo-sys .logo-cat-tab'), '棋牌');
   // reset claim to auto
@@ -7404,7 +7424,9 @@ function updateRuleText(){
   var l3=document.getElementById('aa-rule-line3');
   var l4=document.getElementById('aa-rule-line4');
   var l5=document.getElementById('aa-rule-line5');
+  var l6=document.getElementById('aa-rule-line6');
   if(!l1) return;
+  if(l6){ l6.style.display='none'; l6.textContent=''; }
   var expireEl=document.querySelector('input[name="aa-expire"]:checked');
   var expireVal=expireEl?expireEl.value:'2';
   var daysInp=document.getElementById('aa-expire-days-inp');
@@ -7453,11 +7475,15 @@ function updateRuleText(){
     // 第3条：稽核方式 + 稽核倍数
     var auditWayEl=document.querySelector('input[name="aa-charge-audit"]:checked');
     var auditSubj=(auditWayEl&&auditWayEl.value==='both')?'本金+彩金':'彩金（不含本金）';
-    l1.textContent='1. 本活动为'+prefixC+baseC+'活动，会员'+meetC+line1Tail+'；';
-    l2.textContent='2. 彩金需要手动领取，'+expTextC+'；';
-    l3.textContent='3. '+auditSubj+'需 '+auditN+' 倍有效投注才能提现；';
-    l4.textContent='4. 仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；';
-    l5.textContent='5. 为避免文字理解差异，平台将保留本活动最终解释权。';
+    var linesC=['本活动为'+prefixC+baseC+'活动，会员'+meetC+line1Tail+'；'];
+    // 首笔 · 是否在充值页展示金额 = 是：第 1 条后插入，其后顺延
+    if(cond==='first' && (document.querySelector('input[name="aa-charge-showdep"]:checked')||{}).value==='yes')
+      linesC.push('可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励；');
+    linesC.push('彩金需要手动领取，'+expTextC+'；');
+    linesC.push(auditSubj+'需 '+auditN+' 倍有效投注才能提现；');
+    linesC.push('仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；');
+    linesC.push('为避免文字理解差异，平台将保留本活动最终解释权。');
+    [l1,l2,l3,l4,l5,l6].forEach(function(el,i){ if(!el) return; if(linesC[i]){ el.textContent=(i+1)+'. '+linesC[i]; el.style.display=''; } else { el.textContent=''; el.style.display='none'; } });
   } else {
     var mResetEl=document.querySelector('input[name="aa-reset-m"]:checked');
     var mReset=mResetEl?mResetEl.value:'once';
@@ -7653,6 +7679,10 @@ function aaChargeCondChange(val){
   // 获奖次数上限（仅单笔充值）
   var mtRow=document.getElementById('aa-charge-maxtimes-row');
   if(mtRow) mtRow.style.display=(val==='single')?'flex':'none';
+  // 是否在充值页展示金额（仅首笔充值）；切到其他条件时隐藏并按「否」
+  var sdRow=document.getElementById('aa-charge-showdep-row');
+  if(sdRow) sdRow.style.display=(val==='first')?'flex':'none';
+  if(val!=='first'){ var sdNo=document.querySelector('input[name="aa-charge-showdep"][value="no"]'); if(sdNo) sdNo.checked=true; }
   // 奖励配置第一列表头
   var col1=document.getElementById('aa-charge-col1');
   if(col1) col1.textContent=isDays?'连续充值天数':'充值金额(≥)';
@@ -7812,14 +7842,26 @@ function aaChargeUpdateTierPlaceholders(){
 // ── 充值活动·会话内内存持久化 ──
 // 与列表中三行充值示例(chg-row-0/1/2)一一对应；编辑带出真实配置，保存写回并刷新列表
 var CHARGE_ACTS=[
-  {cond:'first',reset:'none',claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',nameMode:'sys',name:'',tiers:[['20','5'],['40','10'],['60','15']]},
+  {cond:'first',reset:'none',claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',showDep:'yes',nameMode:'sys',name:'',tiers:[['20','5'],['40','10'],['60','15']]},
   {cond:'accum',reset:'day', claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',nameMode:'sys',name:'',tiers:[['20','3'],['40','7'],['60','12']]},
   {cond:'days', reset:'week',claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'20',nameMode:'sys',name:'',tiers:[['3','8']]},
-  {cond:'first',reset:'none',claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',nameMode:'sys',name:'',tiers:[['30','6'],['50','12']]},
+  {cond:'first',reset:'none',claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',showDep:'yes',nameMode:'sys',name:'',tiers:[['30','6'],['50','12']]},
   {cond:'accum',reset:'day', claim:'realtime',audit:'gift',expire:'1',expDays:'',dayMin:'',nameMode:'sys',name:'',tiers:[['50','5'],['100','12']]},
   {cond:'single',reset:'day',claim:'realtime',audit:'both',expire:'1',expDays:'',dayMin:'',maxTimes:'3',nameMode:'sys',name:'',tiers:[['50','5'],['100','12'],['500','68']]}
 ];
 var aaChargeEditIdx=null;
+// 同一商户同一时间只能有一个「是否在充值页展示金额 = 是」的首笔充值活动处于开启状态；返回冲突活动ID或 null
+function aaChargeShowDepConflict(selfIdx){
+  for(var i=0;i<CHARGE_ACTS.length;i++){
+    if(i===selfIdx) continue;
+    var a=CHARGE_ACTS[i]; if(!a||a.cond!=='first'||a.showDep!=='yes') continue;
+    var tr=document.getElementById('chg-row-'+i); if(!tr) continue;
+    var st=tr.getAttribute('data-status');
+    if(st==='running'||st==='pending') return tr.children[1].textContent;
+  }
+  return null;
+}
+function aaChargeShowDepMsg(id){ return '已有开启中的首笔充值活动在充值页展示金额（活动ID：'+id+'），请先关闭该活动或将其改为「否」'; }
 
 function aaChargeCondLabel(c){ return c==='accum'?'累计充值':(c==='days'?'连续天数充值':(c==='single'?'单笔充值':'首笔充值')); }
 function aaChargeResetPrefix(r){ return r==='day'?'每日':(r==='week'?'每周':''); }
@@ -7849,6 +7891,8 @@ function aaChargeLoad(a){
   var dm=document.getElementById('aa-charge-daymin'); if(dm) dm.value=a.dayMin||'';
   // 获奖次数上限（单笔充值）
   var mt=document.getElementById('aa-charge-maxtimes'); if(mt) mt.value=(a.maxTimes!=null&&a.maxTimes!=='')?a.maxTimes:'0';
+  // 是否在充值页展示金额（首笔；老数据默认否）
+  var sd=document.querySelector('input[name="aa-charge-showdep"][value="'+(a.cond==='first'&&a.showDep==='yes'?'yes':'no')+'"]'); if(sd) sd.checked=true;
   updateRuleText();   // 规则第1条带出次数上限
   // 奖励阶梯
   var list=document.getElementById('aa-charge-tier-list');
@@ -7885,6 +7929,7 @@ function aaChargeCollect(){
     expDays:g('#aa-expire-days-inp'),
     dayMin:g('#aa-charge-daymin'),
     maxTimes:g('#aa-charge-maxtimes'),
+    showDep:pick('aa-charge-cond','first')==='first'?pick('aa-charge-showdep','no'):'no',
     nameMode:pick('aa-name-t','sys'),
     name:g('#aa-name-inp'),
     tiers:tiers
@@ -8084,6 +8129,15 @@ function aaSave(){
       var mtN=Number(mtV);
       if(!Number.isInteger(mtN)||mtN<0||mtN>99) fail(null,'获奖次数上限必须为0-99的整数','aa-charge-maxtimes','aa-charge-maxtimes-row');
     }
+    // 首笔 · 是否在充值页展示金额 = 是：新增（保存即开启）或编辑开启中的活动时，校验唯一
+    if(condSel && condSel.value==='first' && (document.querySelector('input[name="aa-charge-showdep"]:checked')||{}).value==='yes'){
+      var sdRowEl=aaChargeEditIdx!=null?document.getElementById('chg-row-'+aaChargeEditIdx):null;
+      var sdSt=sdRowEl?sdRowEl.getAttribute('data-status'):'running';
+      if(sdSt==='running'||sdSt==='pending'){
+        var sdId=aaChargeShowDepConflict(aaChargeEditIdx);
+        if(sdId) fail(null,aaChargeShowDepMsg(sdId),null,'aa-charge-showdep-row');
+      }
+    }
     var chRows=document.querySelectorAll('#aa-charge-tier-list .aa-charge-tier-row');
     var prevAmt=null;
     for(var ci=0;ci<chRows.length;ci++){
@@ -8183,7 +8237,7 @@ function aaOpenPreview(){
   var typeEl=document.getElementById('aa-type');
   var img=document.querySelector('#preview-overlay .preview-body img');
   if(img&&typeEl){
-    img.src=(typeEl.value==='member')?'会员/2.png':'神秘彩金活动截图/image 37.png';
+    img.src=(typeEl.value==='member')?'会员/2.png':'03-activity/BonusMystery/神秘彩金活动截图/image 37.png';
   }
   document.getElementById('preview-overlay').classList.add('show');
   document.getElementById('preview-overlay').classList.remove('maximized');
