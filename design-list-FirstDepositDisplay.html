@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>首笔充值在充值页展示奖励 · 设计稿清单</title>
+<style>
+:root{--page:#0d0d0f;--panel:#17171a;--edge:#26262b;--ink:#e8e8ec;--dim:#8e8e98;--yellow:#f6f542;--new:#3fb37a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65;padding:32px 28px 90px}
+.hd{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:24px 30px;margin-bottom:18px}
+.hd h1{font-size:24px;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#1f1f24;border:1px solid var(--edge);border-radius:999px;padding:3px 13px;font-size:12.5px;color:var(--dim)}
+.chip b{color:var(--ink);font-weight:600}
+.box{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:20px 30px;margin-bottom:22px}
+.box h3{font-size:15px;margin-bottom:10px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border:1px solid var(--edge);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#1f1f24;color:#c9c9d2;font-weight:600;white-space:nowrap}
+td b{color:var(--yellow);font-weight:600}
+.grp{margin-bottom:34px}
+.grp-hd{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:18px}
+.gid{width:30px;height:30px;border-radius:8px;background:var(--yellow);color:#15150a;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:center}
+.grp-hd h2{font-size:18px}
+.cnt{color:var(--dim);font-size:12.5px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.card{width:300px;border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.ct{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.code{background:#2b2b31;border:1px solid #3a3a42;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;color:var(--yellow)}
+.nm{font-size:13.5px;font-weight:600}
+.tg{margin-left:auto;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid rgba(63,179,122,.45);color:var(--new);background:rgba(63,179,122,.12);white-space:nowrap}
+.shot{width:270px;display:block;margin:0 auto;border-radius:22px}
+.ann{margin-top:13px;font-size:12.5px;line-height:1.6}
+.ann dl{display:grid;grid-template-columns:40px 1fr;gap:4px 8px}
+.ann dt{color:#7f7f8a}
+.ann dd{color:#cfcfd6}
+.ann dd b{color:var(--yellow);font-weight:600}
+.cp{margin-top:9px;padding-top:9px;border-top:1px dashed #33333a;color:#9aa6bd;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>首笔充值在充值页展示奖励 · 设计稿清单</h1>
+  <div class="meta">
+    <span class="chip">需出稿 <b>6 帧</b></span>
+    <span class="chip">涉及页面 <b>充值页、取款页、首笔充值活动页</b></span>
+    <span class="chip">作者 <b>Laura</b></span>
+    <span class="chip">日期 <b>2026-12-12</b></span>
+  </div>
+</div>
+
+<div class="box">
+  <h3>修改清单</h3>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:18%">修改</th><th>现状</th><th>改动</th><th style="width:14%">涉及帧</th></tr>
+    <tr><td>1</td><td>快捷金额角标</td><td>「+{比例}%」，方式 / 大类标签为赠送时显示</td><td>改为赠送金额「<b>+{金额}</b>」（如 +8,00）：选「领取」= 首笔档位奖励，低于最低档不显示；否则 = 按钮金额 × 返现比例，标签为赠送时显示</td><td>A1、A2、A3、A4、B1</td></tr>
+    <tr><td>2</td><td>首笔奖励领取选项</td><td>无</td><td>快捷金额下方新增两项单选「Receber bônus de depósito / Sem bônus」，默认选领取；领取项下两行小字：稽核要求、最低档说明</td><td>A1、A2、A3</td></tr>
+    <tr><td>3</td><td>结算栏（选「领取」）</td><td>「Bônus incluído」显示支付方式赠送</td><td>「Bônus incluído」显示首笔奖励金额，不显示规则问号；低于最低档不显示该行。样式沿用现有</td><td>A1、A2</td></tr>
+    <tr><td>4</td><td>首笔充值活动页</td><td>中间提示显示可领金额</td><td>选「不领取」后提示改为「Você optou por não receber o bônus deste primeiro depósito」，可领取 0、按钮置灰；活动规则新增第 2 条</td><td>C1</td></tr>
+  </table>
+</div>
+
+<div class="box">
+  <h3>看图说明</h3>
+  <table>
+    <tr><th>帧画面</th><td>截自本需求原型的对应状态；<span style="color:#ff6b6b">红色虚线框</span>为本次新增或改动处，框线不属于设计内容。</td></tr>
+    <tr><th>示例数据</th><td>首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍；PIX 优惠比例 10%；提款返现比例 5%。</td></tr>
+    <tr><th>文案语言</th><td>充值页、取款页帧内为葡语（上线语言）；活动页帧为中文原型，葡语见卡片下方。每帧下方给出中葡对照。</td></tr>
+    <tr><th>样式</th><td>角标、单选、结算栏颜色与尺寸沿用现网组件，只出新增的领取选项区块与活动页提示。</td></tr>
+  </table>
+</div>
+
+<div class="grp">
+  <div class="grp-hd"><span class="gid">A</span><h2>充值页</h2><span class="cnt">4 帧</span></div>
+  <div class="row">
+    <div class="card">
+      <div class="ct"><span class="code">A1</span><span class="nm">选「领取」· 达到档位</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-deposit-claim.png" alt="A1">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>有首笔充值活动且「在充值页展示金额 = 是」，本周期未完成首笔；输入 200</dd>
+        <dt>要点</dt><dd>角标为首笔档位奖励（20 低于最低档无角标）；领取项两行小字；结算栏 <b>Você recebe 208,00 / Bônus incluído +8,00</b>，无规则问号</dd>
+      </dl>
+      <div class="cp">领取充值奖励 = Receber bônus de depósito<br>投注要求：{n} 倍（含本金）= Requisito de aposta: {n}× (Incluindo valor principal)<br>（活动稽核为赠送部分时：投注要求：{n} 倍（不含本金）= Requisito de aposta: {n}× (Excluindo valor principal)）<br>充值低于 R$ {最低档金额} 不获得奖励 = Depósitos abaixo de R$ {最低档金额} não recebem bônus<br>不领取奖励 = Sem bônus</div></div>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="code">A2</span><span class="nm">选「领取」· 低于最低档</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-deposit-claim-below.png" alt="A2">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>同 A1，输入 20（低于最低档 50）</dd>
+        <dt>要点</dt><dd>20 按钮无角标；结算栏只有 <b>Você recebe 20,00</b>，无赠送行</dd>
+      </dl>
+      <div class="cp">文案同 A1</div></div>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="code">A3</span><span class="nm">选「不领取」</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-deposit-noclaim.png" alt="A3">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>同 A1，会员点选「Sem bônus」，PIX 标签为赠送</dd>
+        <dt>要点</dt><dd>角标改为按钮金额 × 优惠比例；结算栏沿用现有 <b>Bônus incluído +20,00</b>（带规则问号）</dd>
+      </dl>
+      <div class="cp">文案同 A1</div></div>
+    </div>
+    <div class="card">
+      <div class="ct"><span class="code">A4</span><span class="nm">无首笔领取选项 · 充值返现</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-deposit-cashback.png" alt="A4">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>没有展示金额的首笔活动（或本周期首笔已完成），PIX 标签为赠送</dd>
+        <dt>要点</dt><dd>只改角标：<b>+10%</b> 改为 <b>+{按钮金额 × 优惠比例}</b>；其余同现网</dd>
+      </dl>
+      <div class="cp">无新增文案</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="grp">
+  <div class="grp-hd"><span class="gid">B</span><h2>取款页</h2><span class="cnt">1 帧</span></div>
+  <div class="row">
+    <div class="card">
+      <div class="ct"><span class="code">B1</span><span class="nm">提款返现角标改金额</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-withdraw-badge.png" alt="B1">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>提现大类标签为赠送，提款返现比例 5%；输入 100</dd>
+        <dt>要点</dt><dd>只改快捷金额角标：<b>+5%</b> 改为 <b>+{按钮金额 × 提款返现比例}</b>；其余同现网</dd>
+      </dl>
+      <div class="cp">无新增文案</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="grp">
+  <div class="grp-hd"><span class="gid">C</span><h2>首笔充值活动页</h2><span class="cnt">1 帧</span></div>
+  <div class="row">
+    <div class="card">
+      <div class="ct"><span class="code">C1</span><span class="nm">已选择不领取</span><span class="tg">需出稿</span></div>
+      <img class="shot" src="fig-activity-optout.png" alt="C1">
+      <div class="ann"><dl>
+        <dt>触发</dt><dd>本周期首笔充值在充值页选了「不领取」</dd>
+        <dt>要点</dt><dd>可领取 R$0,00、领取按钮置灰；中间提示换文案；规则第 2 条为新增（「展示金额 = 是」时显示）</dd>
+      </dl>
+      <div class="cp">本期首充已选择不领取奖励 = Você optou por não receber o bônus deste primeiro depósito<br>可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励 = Na página de depósito, você pode escolher se deseja receber este bônus; se optar por não receber, o bônus deste primeiro depósito não será concedido</div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
