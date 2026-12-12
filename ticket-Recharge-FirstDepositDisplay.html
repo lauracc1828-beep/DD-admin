@@ -168,17 +168,17 @@ td.wrap{white-space:normal}
 <table>
 <thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>充值页 · 快捷金额角标（充值返现）</td><td>由「+{标签值}%」改为返现金额「+{按钮金额 × 当前支付方式优惠比例}」，与支付方式标签无关。显示首笔奖励领取选择且选「领取」时，按二、取首笔档位奖励</td></tr>
-<tr><td>取款页 · 快捷金额角标（提款返现）</td><td>由「+{提款返现比例}%」改为返现金额「+{按钮金额 × 当前提现大类提款返现比例}」，仍只在提现大类标签为「赠送」时显示</td></tr>
+<tr><td>充值页 · 快捷金额角标（充值返现）</td><td>由「+{标签值}%」改为返现金额「+{按钮金额 × 当前支付方式优惠比例}」，有充值返现（优惠比例 &gt; 0）就显示。显示首笔奖励领取选择且选「领取」时，按二、取首笔档位奖励</td></tr>
+<tr><td>取款页 · 快捷金额角标（提款返现）</td><td>由「+{提款返现比例}%」改为返现金额「+{按钮金额 × 当前提现大类提款返现比例}」，有提款返现（比例 &gt; 0）就显示</td></tr>
 </tbody>
 </table>
-<p class="rest">角标金额为 0 时不显示；不受「每日最高优惠」影响；保留两位小数，按葡语格式显示（如 +5,00）。其余不变（支付方式 / 提现大类按钮上的角标仍为百分比）。</p>
+<p class="rest">快捷金额角标只在有赠送时显示（充值返现、提款返现或首笔奖励），与支付方式 / 提现大类的标签（赠送 / 推荐 / 无）无关；角标金额为 0 时不显示；不受「每日最高优惠」影响；保留两位小数，按葡语格式显示（如 +5,00）。其余不变（支付方式 / 提现大类按钮上的角标仍为百分比）。</p>
 
 <div class="fig">
 <div class="fig-cap"><b>修改：</b>快捷金额角标改为返现金额 · <b>位置：</b>充值页、取款页 › 快捷金额（示例：PIX 优惠比例 10%；提款返现比例 5%）</div>
 <div class="fig-row">
   <div><img class="shot" src="fig-deposit-cashback.png" alt="充值页：充值返现角标" style="width:300px"><div class="fig-sub">充值页（无首笔领取选择）：按钮金额 × 优惠比例</div></div>
-  <div><img class="shot" src="fig-withdraw-badge.png" alt="取款页：提款返现角标" style="width:300px"><div class="fig-sub">取款页（提现大类标签为赠送）：按钮金额 × 提款返现比例</div></div>
+  <div><img class="shot" src="fig-withdraw-badge.png" alt="取款页：提款返现角标" style="width:300px"><div class="fig-sub">取款页：按钮金额 × 提款返现比例</div></div>
 </div>
 </div>
 </div>
