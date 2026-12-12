@@ -132,7 +132,7 @@ td.wrap{white-space:normal}
 <tbody>
 <tr><td>快捷金额角标</td><td>由「+{标签值}%」改为赠送金额「+{金额}」，取值见下方「金额取值」及三</td></tr>
 <tr><td>快捷金额下方</td><td>新增首笔奖励领取选择：「Receber bônus de depósito」/「Sem bônus」</td></tr>
-<tr><td>结算栏</td><td>选「领取」时：「Você recebe」只计充值金额；赠送行改为「首充奖励 +X R$」，不显示规则问号；金额低于最低档时不显示赠送行</td></tr>
+<tr><td>结算栏</td><td>选「领取」时：不计支付方式赠送，「Você recebe」只计充值金额，不显示赠送行</td></tr>
 <tr><td>限时充值返利生效时</td><td>不显示首笔领取选择</td></tr>
 </tbody>
 </table>
@@ -145,18 +145,17 @@ td.wrap{white-space:normal}
 <tr><td>领取选择显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账；④ 当前不处于限时充值返利生效状态。不满足时不显示，快捷金额角标按「不领取」取值。未登录不显示。</td></tr>
 <tr><td>领取选择</td><td class="wrap">两项单选，每次进入充值页默认选中「Receber bônus de depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
 <tr><td>金额取值</td><td class="wrap">
-  <b>选「领取」：</b>按钮角标 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额；结算栏首充奖励行按输入金额同样匹配。金额低于最低档时不显示角标，结算栏不显示赠送行。<br>
+  <b>选「领取」：</b>按钮角标 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额。金额低于最低档时不显示角标。<br>
   <b>选「不领取」或不显示领取选择：</b>按三、充值返现角标取值。<br>
   金额为 0 时不显示角标。
 </td></tr>
-<tr><td>结算栏（选「领取」）</td><td class="wrap">「Você recebe」= 充值金额。达到最低档时，下方一行「首充奖励」+ 奖励金额，该行不显示规则问号；低于最低档时不显示该行。</td></tr>
 </tbody>
 </table>
 
 <div class="fig">
 <div class="fig-cap"><b>新增：</b>首笔奖励领取选择、快捷金额角标改为金额 · <b>位置：</b>充值页 › 快捷金额下方（示例：首笔档位 50→3 / 100→8 / 500→50 / 1000→120；PIX 优惠比例 10%；输入 200）</div>
 <div class="fig-row">
-  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」：角标为首笔档位奖励，低于最低档不显示；结算栏单列首充奖励</div></div>
+  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」：角标为首笔档位奖励，低于最低档不显示；结算栏不显示赠送</div></div>
   <div><img class="shot" src="fig-deposit-noclaim.png" alt="充值页：选不领取" style="width:300px"><div class="fig-sub">选「不领取」：角标为按钮金额 × 优惠比例</div></div>
 </div>
 </div>
@@ -232,7 +231,6 @@ td.wrap{white-space:normal}
 <tr><td>充值页 · 领取选项说明（赠送部分）</td><td>投注要求：{n} 倍（不含本金）</td><td>Requisito de aposta: {n}× (Excluindo valor principal)</td></tr>
 <tr><td>充值页 · 领取选项说明（最低档）</td><td>充值低于 R$ {最低档金额} 不获得奖励</td><td>Depósitos abaixo de R$ {最低档金额} não recebem bônus</td></tr>
 <tr><td>充值页 · 不领取选项</td><td>不领取奖励</td><td>Sem bônus</td></tr>
-<tr><td>充值页 · 结算栏</td><td>首充奖励</td><td>Bônus do primeiro depósito</td></tr>
 <tr><td>活动页 · 中间提示</td><td>本期首充已选择不领取奖励</td><td>Você optou por não receber o bônus deste primeiro depósito</td></tr>
 <tr><td>活动规则 · 第 2 条</td><td>可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励</td><td>Na página de depósito, você pode escolher se deseja receber este bônus; se optar por não receber, o bônus deste primeiro depósito não será concedido</td></tr>
 </tbody>

@@ -320,7 +320,6 @@ var I18N={
   fdAuditIn:['投注要求：{n} 倍（含本金）','Requisito de aposta: {n}× (Incluindo valor principal)'],
   fdAuditEx:['投注要求：{n} 倍（不含本金）','Requisito de aposta: {n}× (Excluindo valor principal)'],
   fdMin:['充值低于 R$ {m} 不获得奖励','Depósitos abaixo de R$ {m} não recebem bônus'],
-  fdBonus:['首充奖励','Bônus do primeiro depósito'],
   nav:[['首页','Início'],['优惠','Promoção'],['邀请','Convidar'],['钱包','Carteira'],['我的','Perfil']],
   minErr:['最低取款 {n}','Saque mínimo {n}'],
   depText:['充值后 1~3 分钟到账，如未到账请联系客服。','O depósito é creditado em 1 a 3 minutos. Caso não seja creditado, entre em contato com o suporte.'],
@@ -534,11 +533,9 @@ function renderDepBar(){
     document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
     return;
   }
-  if(fdOn()&&S.fdClaim){   // 选「领取」：Você recebe 只计充值金额；达到最低档单列「首充奖励」行，不显示规则问号
-    var fb=amt?fdBonus(amt):0;
+  if(fdOn()&&S.fdClaim){   // 选「领取」：不发方式赠送，Você recebe 只计充值金额，不显示赠送行
     document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+
       '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(amt)+' R$</span></div>'+
-      (fb>0?'<div class="bottom-bar__row bottom-bar__row--bonus"><span class="bottom-bar__bonus-label">'+t('fdBonus')+'</span><span class="bottom-bar__bonus">+'+fmt(fb)+' R$</span></div>':'')+
       '</div><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
     return;
   }
@@ -662,7 +659,7 @@ function renderData(){
     h+='<h3>四、首笔充值奖励（展示金额 = 是）</h3><div class="blk">控制台切「首笔充值活动 · 在充值页展示金额 = 是」查看。完整规则见 PRD-Recharge 5.9 / 4.15。</div>'+tb(['项目','说明'],[
       ['显示条件','同时满足：有开启中、「是否在充值页展示金额 = 是」的首笔充值活动且在活动时间内；会员符合参与层级、参与条件；本周期还没有首笔充值到账；当前不处于限时充值返利生效状态。未登录不显示'],
       ['领取选择','两项单选，每次进入充值页默认「Receber bônus de depósito」；领取项下显示稽核要求（含本金 / 不含本金）和「Depósitos abaixo de R$ {最低档金额} não recebem bônus」'],
-      ['选「领取」','快捷金额角标 = 匹配到的首笔档位奖励，低于最低档不显示；结算栏「Você recebe」只计充值金额，达到最低档时单列「Bônus do primeiro depósito」行，不显示规则问号'],
+      ['选「领取」','快捷金额角标 = 匹配到的首笔档位奖励，低于最低档不显示；结算栏「Você recebe」只计充值金额，不显示赠送行（不发方式赠送）'],
       ['选「不领取」','快捷金额角标与结算栏按支付方式赠送显示（同「二」）'],
       ['发放','选「领取」即放弃该笔支付方式赠送：达到最低档发首笔奖励；未拿到首笔奖励（低于最低档、活动已关闭、首笔已被占用）两者都不发。选「不领取」只发支付方式赠送']
     ]);
@@ -672,7 +669,6 @@ function renderData(){
       ['领取选项说明（赠送部分）','投注要求：{n} 倍（不含本金）','Requisito de aposta: {n}× (Excluindo valor principal)'],
       ['领取选项说明（最低档）','充值低于 R$ {最低档金额} 不获得奖励','Depósitos abaixo de R$ {最低档金额} não recebem bônus'],
       ['不领取选项','不领取奖励','Sem bônus'],
-      ['结算栏','首充奖励','Bônus do primeiro depósito']
     ]);
   }else{
     h+='<h2>取款页（Saque）</h2><div class="sub">右侧说明跟随手机当前页签，切到 Depósito 查看存款页。</div>';
