@@ -555,7 +555,7 @@ function renderWd(){
   if(C.wg2!=='on') S.wg=0;
   var bp=wdBadge(), b=S.wg===1?null:bp, amt=num(S.wamt);   // 标签演示只配在 PIX 上，NewGPay 大类为「无」
   var quick=WD_QUICK.map(function(q){
-    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')">R$ '+fmt(q)+(b&&b.kind==='give'?'<span class="wd-cashback-badge">+'+WD_RATIO+'%</span>':'')+'</button>';
+    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')">R$ '+fmt(q)+(b&&b.kind==='give'&&q*WD_RATIO/100>0?'<span class="wd-cashback-badge">+'+fmt(q*WD_RATIO/100)+'</span>':'')+'</button>';
   }).join('');
   document.getElementById('body').innerHTML=
     '<section class="wd-section">'+
@@ -679,7 +679,7 @@ function renderData(){
       ['方式按钮','显示提现通道','改为显示<b>提现大类</b>，按前端排序从小到大；只有 1 个也显示按钮。只显示启用状态、且会员所在层级已勾选的大类'],
       ['方式按钮角标','按通道显示提款返现 / 推荐','改为按提现大类显示，每个按钮最多 1 个角标，见「二、角标规则」'],
       ['NewGPay 大类','NewGPay 是提现通道之一','作为第二个提现大类按钮与 PIX 并排；选中后收款信息区换成现有 NewGPay 钱包卡片（NGC 余额、打开钱包、1 NGC = 1 R$、通过 PIX 到账、教程），提交按钮文案为「Enviar para a carteira NewGPay」；手续费提示、提现文案、角标读 NewGPay 大类自己的配置'],
-      ['快捷金额角标','按通道的提款返现比例显示','标签为赠送时全部显示 +{提款返现比例}%，其他不显示'],
+      ['快捷金额角标','按通道的提款返现比例显示 +N%','改为显示<b>返现金额</b>「+{按钮金额 × 提款返现比例}」；标签为赠送时显示，其他不显示；金额为 0 不显示，不受每日最高优惠影响'],
       ['手续费提示','无','<b>新增</b>，显示在金额输入框上方，见「三、手续费提示」'],
       ['金额输入框','都能自己输入金额','当前大类不允许金额自定义时，输入框只读、不显示「Tudo」，只能点快捷金额选择'],
       ['提现文案','无','<b>新增</b>，显示在金额输入框下方：当前大类的提现文案（白色小字，原样换行），未输入金额时也显示；未填写不显示'],
@@ -688,7 +688,7 @@ function renderData(){
       ['规则问号弹窗','显示每日最高赠送、提现所需流水','配置了每日最高优惠时，显示「Bônus máximo diário」和提现所需流水；<b>未填写或为 0 时只显示提现所需流水</b>']
     ]);
     h+='<h3>二、角标规则</h3>'+tb(['提现大类标签','方式按钮角标','快捷金额角标'],[
-      ['赠送','+{提款返现比例}%','全部显示 +{提款返现比例}%'],
+      ['赠送','+{提款返现比例}%','+{按钮金额 × 提款返现比例}，金额为 0 不显示'],
       ['推荐','角标文案','不显示'],
       ['无','不显示','不显示']
     ]);

@@ -90,7 +90,7 @@ td.wrap{white-space:normal}
 <body>
 <div class="page">
 <h1>【站点/H5】充值活动 · 首笔充值支持在充值页展示奖励</h1>
-<div class="meta"><span>入口：福利中心 › 活动列表(新) › 充值；H5 充值页；H5 首笔充值活动页</span></div>
+<div class="meta"><span>入口：福利中心 › 活动列表(新) › 充值；H5 充值页、取款页；H5 首笔充值活动页</span></div>
 
 <!-- ================= 一、后台 ================= -->
 <div class="card">
@@ -130,7 +130,7 @@ td.wrap{white-space:normal}
 <table>
 <thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>快捷金额角标</td><td>由「+{标签值}%」改为赠送金额「+{金额}」，取值见下方「金额取值」</td></tr>
+<tr><td>快捷金额角标</td><td>由「+{标签值}%」改为赠送金额「+{金额}」，取值见下方「金额取值」及三</td></tr>
 <tr><td>快捷金额下方</td><td>新增首笔奖励领取选择：「Receber bônus de depósito」/「Sem bônus」</td></tr>
 <tr><td>结算栏</td><td>选「领取」时：「Você recebe」只计充值金额；赠送行改为「首充奖励 +X R$」，不显示规则问号；金额低于最低档时不显示赠送行</td></tr>
 <tr><td>限时充值返利生效时</td><td>不显示首笔领取选择</td></tr>
@@ -146,8 +146,8 @@ td.wrap{white-space:normal}
 <tr><td>领取选择</td><td class="wrap">两项单选，每次进入充值页默认选中「Receber bônus de depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
 <tr><td>金额取值</td><td class="wrap">
   <b>选「领取」：</b>按钮角标 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额；结算栏首充奖励行按输入金额同样匹配。金额低于最低档时不显示角标，结算栏不显示赠送行。<br>
-  <b>选「不领取」或不显示领取选择：</b>按钮角标 = 按钮金额 × 当前支付方式「优惠比例(%)」。<br>
-  角标与支付方式标签（赠送 / 推荐 / 无）无关；金额为 0 时不显示角标。角标金额不受「每日最高优惠」影响。金额保留两位小数，按葡语格式显示（如 +4,00）。
+  <b>选「不领取」或不显示领取选择：</b>按三、充值返现角标取值。<br>
+  金额为 0 时不显示角标。
 </td></tr>
 <tr><td>结算栏（选「领取」）</td><td class="wrap">「Você recebe」= 充值金额。达到最低档时，下方一行「首充奖励」+ 奖励金额，该行不显示规则问号；低于最低档时不显示该行。</td></tr>
 </tbody>
@@ -162,9 +162,30 @@ td.wrap{white-space:normal}
 </div>
 </div>
 
-<!-- ================= 三、H5 活动页 ================= -->
+<!-- ================= 三、充提返现角标 ================= -->
 <div class="card">
-<h2>三、H5：首笔充值活动页</h2>
+<h2>三、H5：充提页快捷金额角标（充值返现 / 提款返现）</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>充值页 · 快捷金额角标（充值返现）</td><td>由「+{标签值}%」改为返现金额「+{按钮金额 × 当前支付方式优惠比例}」，与支付方式标签无关。显示首笔奖励领取选择且选「领取」时，按二、取首笔档位奖励</td></tr>
+<tr><td>取款页 · 快捷金额角标（提款返现）</td><td>由「+{提款返现比例}%」改为返现金额「+{按钮金额 × 当前提现大类提款返现比例}」，仍只在提现大类标签为「赠送」时显示</td></tr>
+</tbody>
+</table>
+<p class="rest">角标金额为 0 时不显示；不受「每日最高优惠」影响；保留两位小数，按葡语格式显示（如 +5,00）。其余不变（支付方式 / 提现大类按钮上的角标仍为百分比）。</p>
+
+<div class="fig">
+<div class="fig-cap"><b>修改：</b>快捷金额角标改为返现金额 · <b>位置：</b>充值页、取款页 › 快捷金额（示例：PIX 优惠比例 10%；提款返现比例 5%）</div>
+<div class="fig-row">
+  <div><img class="shot" src="fig-deposit-cashback.png" alt="充值页：充值返现角标" style="width:300px"><div class="fig-sub">充值页（无首笔领取选择）：按钮金额 × 优惠比例</div></div>
+  <div><img class="shot" src="fig-withdraw-badge.png" alt="取款页：提款返现角标" style="width:300px"><div class="fig-sub">取款页（提现大类标签为赠送）：按钮金额 × 提款返现比例</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 四、H5 活动页 ================= -->
+<div class="card">
+<h2>四、H5：首笔充值活动页</h2>
 <table>
 <thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
@@ -180,9 +201,9 @@ td.wrap{white-space:normal}
 </div>
 </div>
 
-<!-- ================= 四、发放规则 ================= -->
+<!-- ================= 五、发放规则 ================= -->
 <div class="card">
-<h2>四、发放规则</h2>
+<h2>五、发放规则</h2>
 <p>每笔充值，活动奖励与支付方式赠送最多发其中一份。会员选「领取」即放弃该笔的支付方式赠送。</p>
 <table>
 <thead><tr><th style="width:40%">充值页显示领取选择时 · 会员选择</th><th>首笔充值奖励</th><th>支付方式赠送</th></tr></thead>
@@ -200,9 +221,9 @@ td.wrap{white-space:normal}
 </ul>
 </div>
 
-<!-- ================= 五、文案 ================= -->
+<!-- ================= 六、文案 ================= -->
 <div class="card">
-<h2>五、中葡文案</h2>
+<h2>六、中葡文案</h2>
 <table>
 <thead><tr><th style="width:22%">位置</th><th>中文</th><th>葡语</th></tr></thead>
 <tbody>
