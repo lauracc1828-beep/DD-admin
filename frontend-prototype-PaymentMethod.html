@@ -362,8 +362,9 @@ var S={tab:'dep',dg:0,dm:0,damt:'',wg:0,wamt:'',rules:false,optin:true,fdClaim:t
 var FD_TIERS=[[50,3],[100,8],[500,50],[1000,120]], FD_AUDIT=1, FD_BOTH=true;
 function fdOn(){return C.fd==='on'&&S.tab==='dep'&&S.dg===0&&!actOn()}   // 限时充值返利生效时不显示领取选择
 function fdBonus(a){var v=0;FD_TIERS.forEach(function(x){if(a>=x[0])v=x[1]});return v}   // 匹配 ≥ 档位金额的最高一档，低于最低档 = 0
-function quickBonus(q){   // 快捷金额角标金额：选领取 = 首笔档位奖励；否则 = 按钮金额 × 当前方式优惠比例
+function quickBonus(q){   // 快捷金额角标金额：选领取 = 首笔档位奖励；方式标签为赠送 = 按钮金额 × 优惠比例；推荐 / 无 = 没有赠送，不显示
   if(fdOn()&&S.fdClaim) return fdBonus(q);
+  var cur=methods()[S.dm]; if(!cur||cur.tag!=='give') return 0;
   return Math.round(q*DEP_RATIO)/100;
 }   // optin：限时充值返利「参加」勾选，UAT 默认勾选
 var NG_QUICK=[10,20,50,100,1000,5000], NG_LIMIT=[1,500000];   // 第二个大类 NewGPay：存款按 NGC 计（1 NGC = 1 R$），示例取自 UAT
@@ -479,7 +480,7 @@ function renderDep(){
   }).join('');
   var act=!!cur.act;
   var quick=DEP_QUICK.map(function(q){
-    var qv=quickBonus(q), qb=qv>0?'+'+fmt(qv):'';   // 角标改为金额，与方式标签无关；为 0 不显示
+    var qv=quickBonus(q), qb=qv>0?'+'+fmt(qv):'';   // 角标改为金额；有赠送才显示，为 0 不显示
     return '<div class="amount-button-cell '+(amt===q?'amount-button-cell--active':'amount-button-cell--inactive')+'" onclick="pickDamt('+q+')">'+(qb?'<span class="deposit-cashback-badge">'+qb+'</span>':'')+'<div class="amount-item">'+fmt(q)+' R$</div></div>';
   }).join('');
   // 限时充值返利生效（照搬 UAT）：快捷金额换成活动档位（热门置顶每行 2 个 + 其余每行 3 个）
@@ -523,7 +524,7 @@ function depBonus(){
   if(S.dg===1) return null;
   var ms=methods(),cur=ms[S.dm],b=depBadge(cur),amt=num(S.damt);
   if(!amt) return null;
-  if(!(b&&b.kind==='act')&&DEP_RATIO>0){var v=amt*DEP_RATIO/100;   // 有充值返现（优惠比例 > 0）就算，与方式标签无关
+  if(b&&b.kind==='give'){var v=amt*DEP_RATIO/100;   // 方式标签为赠送才有充值返现
    return depMax()>0?Math.min(v,depMax()):v;}
   return null;   // 限时充值返利的奖励按活动现有逻辑另行发放，结算栏沿用现状
 }
@@ -556,7 +557,7 @@ function renderWd(){
   if(C.wg2!=='on') S.wg=0;
   var bp=wdBadge(), b=S.wg===1?null:bp, amt=num(S.wamt);   // 标签演示只配在 PIX 上，NewGPay 大类为「无」
   var quick=WD_QUICK.map(function(q){
-    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')">R$ '+fmt(q)+(S.wg!==1&&q*WD_RATIO/100>0?'<span class="wd-cashback-badge">+'+fmt(q*WD_RATIO/100)+'</span>':'')+'</button>';
+    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')">R$ '+fmt(q)+(b&&b.kind==='give'&&q*WD_RATIO/100>0?'<span class="wd-cashback-badge">+'+fmt(q*WD_RATIO/100)+'</span>':'')+'</button>';
   }).join('');
   document.getElementById('body').innerHTML=
     '<section class="wd-section">'+
@@ -571,7 +572,7 @@ function renderWd(){
       '<div id="feeTip"></div>'+
       '<div class="wd-amount'+(S.wamt?' has-val':'')+'"><span class="wd-amount__prefix">R$</span><input id="wamt" inputmode="decimal" placeholder="'+fmt(WD_LIMIT[0])+'-'+fmt(WD_LIMIT[1])+'" value="'+S.wamt+'"'+(C.custom==='off'?' readonly':'')+' oninput="S.wamt=this.value;renderWdBar();renderFeeTip();renderQuickActive(\'wd\');renderData();this.parentNode.classList.toggle(\x27has-val\x27,!!this.value)"><button class="wd-clear" onclick="clearAmt(\x27wd\x27)"><img src="'+UI.wdClear+'"></button>'+(C.custom==='off'?'':'<button class="wd-amount__all" onclick="allIn()">'+t('all')+'</button>')+'</div>'+
       (C.text==='on'?'<p class="wd-remind">'+t('wdText')+'</p>':'')+
-      '<div class="wd-quick'+(S.wg!==1&&WD_RATIO>0?' wd-quick--tagged':'')+'" id="wquick">'+quick+'</div>'+
+      '<div class="wd-quick'+(b&&b.kind==='give'?' wd-quick--tagged':'')+'" id="wquick">'+quick+'</div>'+
     '</section>';
   renderFeeTip(); renderWdBar();
 }
@@ -582,7 +583,7 @@ function renderFeeTip(){
   el.innerHTML='<p class="wd-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>'+t('fee').replace('{fee}',fmt(f.fee))+'</span></p>';
 }
 function wdBonus(){
-  var amt=num(S.wamt); if(!amt||!(WD_RATIO>0)||S.wg===1) return null;   // 有提款返现（比例 > 0）就算，与大类标签无关
+  var amt=num(S.wamt); if(!amt||C.wtag!=='give'||S.wg===1) return null;   // 提现大类标签为赠送才有提款返现
   var v=amt*WD_RATIO/100;   // 按提款金额（扣手续费前）计算
   return wdMax()>0?Math.min(v,wdMax()):v;
 }
@@ -625,7 +626,7 @@ function renderData(){
       ['方式按钮角标','按渠道显示，多种角标按优先级互斥','改为按方式显示，每个按钮最多 1 个角标：<b>限时充值返利 ＞ 方式标签</b>'],
       ['方式说明','无','<b>新增</b>，显示在方式按钮下方：当前方式的说明（白字，原样换行）；未填写不显示'],
       ['Wallet 大类（NewGPay）','NewGPay 是存款渠道之一','切到 Wallet 页签后显示该大类下的方式（NewGPay）；方式按钮下方沿用现有 NewGPay 钱包卡片（NGC 余额、购买 NGC、1 NGC = 1 R$、教程），金额按 NGC 输入，其余结构不变'],
-      ['快捷金额角标','按渠道的充值返现比例显示 +N%','改为显示<b>赠送金额</b>「+{金额}」，与方式标签无关，见「二、角标规则」'],
+      ['快捷金额角标','按渠道的充值返现比例显示 +N%','改为显示<b>赠送金额</b>「+{金额}」，有赠送才显示，见「二、角标规则」'],
       ['首笔奖励领取选择','无','<b>新增</b>，首笔充值活动「是否在充值页展示金额 = 是」时显示在快捷金额下方，见「四、首笔充值奖励」'],
       ['金额输入框','都能自己输入金额','当前方式不允许输入金额时，输入框只读，只能点快捷金额选择'],
       ['结算栏「Bônus incluído」','按渠道的充值返现计算','改为 <b>充值金额 × 当前方式的优惠比例</b>；当前方式配置了每日最高优惠时，不超过该金额；未填写或为 0 时不限'],
@@ -640,10 +641,10 @@ function renderData(){
     h+='<h4>方式按钮与快捷金额</h4>'+tb(['当前方式','方式按钮角标','快捷金额角标'],[
       ['限时充值返利生效中','活动里该方式配置的角标文案；未配置时按方式标签显示','沿用活动现有显示'],
       ['标签 = 赠送','+{标签值}%','+{按钮金额 × 优惠比例}'],
-      ['标签 = 推荐','推荐文案（运营自定义）','+{按钮金额 × 优惠比例}'],
-      ['标签 = 无','不显示','+{按钮金额 × 优惠比例}']
+      ['标签 = 推荐','推荐文案（运营自定义）','不显示（无赠送）'],
+      ['标签 = 无','不显示','不显示（无赠送）']
     ]);
-    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>方式角标 +N% 取标签值(%)，只做展示；快捷金额角标与结算栏赠送按优惠比例(%)计算，两者分开配置。</li><li>快捷金额角标金额为 0 时不显示；不受每日最高优惠影响；保留两位小数，按葡语格式显示（如 +4,00）。首笔充值奖励展示时的取值见「四」。</li></ul>';
+    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>只有标签为赠送的方式有充值返现：方式角标 +N% 取标签值(%)，只做展示；快捷金额角标与结算栏赠送按优惠比例(%)计算。标签为推荐 / 无时没有赠送，快捷金额不显示角标、结算栏不显示赠送行。</li><li>快捷金额角标金额为 0 时不显示；不受每日最高优惠影响；保留两位小数，按葡语格式显示（如 +4,00）。首笔充值奖励展示时的取值见「四」。</li></ul>';
     h+='<h3>三、取值位置</h3>'+tb(['前台内容','读取的配置'],[
       ['大类页签（名称、顺序、角标）','支付管理 › 编辑支付大类 › 状态、排序、标签、标签值(%)、推荐文案'],
       ['方式按钮（名称、顺序）','支付管理 › 大类下启用的支付方式；编辑支付方式 › 前台显示名称、排序'],
@@ -680,7 +681,7 @@ function renderData(){
       ['方式按钮','显示提现通道','改为显示<b>提现大类</b>，按前端排序从小到大；只有 1 个也显示按钮。只显示启用状态、且会员所在层级已勾选的大类'],
       ['方式按钮角标','按通道显示提款返现 / 推荐','改为按提现大类显示，每个按钮最多 1 个角标，见「二、角标规则」'],
       ['NewGPay 大类','NewGPay 是提现通道之一','作为第二个提现大类按钮与 PIX 并排；选中后收款信息区换成现有 NewGPay 钱包卡片（NGC 余额、打开钱包、1 NGC = 1 R$、通过 PIX 到账、教程），提交按钮文案为「Enviar para a carteira NewGPay」；手续费提示、提现文案、角标读 NewGPay 大类自己的配置'],
-      ['快捷金额角标','按通道的提款返现比例显示 +N%','改为显示<b>返现金额</b>「+{按钮金额 × 提款返现比例}」，有提款返现（比例 &gt; 0）就显示，与大类标签无关；金额为 0 不显示，不受每日最高优惠影响'],
+      ['快捷金额角标','按通道的提款返现比例显示 +N%','改为显示<b>返现金额</b>「+{按钮金额 × 提款返现比例}」，标签为赠送时显示（推荐 / 无没有提款返现）；金额为 0 不显示，不受每日最高优惠影响'],
       ['手续费提示','无','<b>新增</b>，显示在金额输入框上方，见「三、手续费提示」'],
       ['金额输入框','都能自己输入金额','当前大类不允许金额自定义时，输入框只读、不显示「Tudo」，只能点快捷金额选择'],
       ['提现文案','无','<b>新增</b>，显示在金额输入框下方：当前大类的提现文案（白色小字，原样换行），未输入金额时也显示；未填写不显示'],
@@ -690,10 +691,10 @@ function renderData(){
     ]);
     h+='<h3>二、角标规则</h3>'+tb(['提现大类标签','方式按钮角标','快捷金额角标'],[
       ['赠送','+{提款返现比例}%','+{按钮金额 × 提款返现比例}'],
-      ['推荐','角标文案','+{按钮金额 × 提款返现比例}'],
-      ['无','不显示','+{按钮金额 × 提款返现比例}']
+      ['推荐','角标文案','不显示（无提款返现）'],
+      ['无','不显示','不显示（无提款返现）']
     ]);
-    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>标签只决定方式按钮上的角标；快捷金额角标和结算栏「Bônus extra」按提款返现比例计算，比例 &gt; 0 就显示，与标签无关。</li></ul>';
+    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：快捷金额角标和结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时都不显示。</li></ul>';
     h+='<h3>三、手续费提示</h3><ul>'+
       '<li>输入金额后，金额输入框上方显示一行黄色提示「para saques {手续费} Taxa de Manuseio」，手续费只显示数字（如 2,00）；未输入金额不显示。</li>'+
       '<li>手续费金额由后台返回，前台只展示；为 0 时也显示，金额为 0,00。</li>'+
