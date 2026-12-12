@@ -132,7 +132,7 @@ td.wrap{white-space:normal}
 <tbody>
 <tr><td>快捷金额角标</td><td>由「+{标签值}%」改为赠送金额「+{金额}」，取值见下方「金额取值」及三</td></tr>
 <tr><td>快捷金额下方</td><td>新增首笔奖励领取选择：「Receber bônus de depósito」/「Sem bônus」</td></tr>
-<tr><td>结算栏</td><td>选「领取」时：不计支付方式赠送，「Você recebe」只计充值金额，不显示赠送行</td></tr>
+<tr><td>结算栏</td><td>选「领取」时：「Bônus incluído」行显示首笔奖励金额（按输入金额匹配档位，不计支付方式赠送），不显示规则问号；「Você recebe」= 充值金额 + 首笔奖励；低于最低档时不显示该行</td></tr>
 <tr><td>限时充值返利生效时</td><td>不显示首笔领取选择</td></tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ td.wrap{white-space:normal}
 <div class="fig">
 <div class="fig-cap"><b>新增：</b>首笔奖励领取选择、快捷金额角标改为金额 · <b>位置：</b>充值页 › 快捷金额下方（示例：首笔档位 50→3 / 100→8 / 500→50 / 1000→120；PIX 优惠比例 10%；输入 200）</div>
 <div class="fig-row">
-  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」：角标为首笔档位奖励，低于最低档不显示；结算栏不显示赠送</div></div>
+  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」：角标为首笔档位奖励，低于最低档不显示；结算栏赠送行显示首笔奖励</div></div>
   <div><img class="shot" src="fig-deposit-noclaim.png" alt="充值页：选不领取" style="width:300px"><div class="fig-sub">选「不领取」：角标为按钮金额 × 优惠比例</div></div>
 </div>
 </div>

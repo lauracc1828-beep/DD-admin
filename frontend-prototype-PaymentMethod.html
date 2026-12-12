@@ -533,9 +533,11 @@ function renderDepBar(){
     document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
     return;
   }
-  if(fdOn()&&S.fdClaim){   // 选「领取」：不发方式赠送，Você recebe 只计充值金额，不显示赠送行
+  if(fdOn()&&S.fdClaim){   // 选「领取」：沿用「Bônus incluído」行，金额 = 首笔档位奖励（不计方式赠送），不显示规则问号；低于最低档不显示该行
+    var fb=amt?fdBonus(amt):0;
     document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+
-      '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(amt)+' R$</span></div>'+
+      '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(amt+fb)+' R$</span></div>'+
+      (fb>0?'<div class="bottom-bar__row bottom-bar__row--bonus"><span class="bottom-bar__bonus-label">'+t('bonusIn')+'</span><span class="bottom-bar__bonus">+'+fmt(fb)+' R$</span></div>':'')+
       '</div><button class="bottom-bar__btn"'+(amt>0?'':' disabled')+'>'+t('depBtn')+'</button></div>';
     return;
   }
@@ -659,7 +661,7 @@ function renderData(){
     h+='<h3>四、首笔充值奖励（展示金额 = 是）</h3><div class="blk">控制台切「首笔充值活动 · 在充值页展示金额 = 是」查看。完整规则见 PRD-Recharge 5.9 / 4.15。</div>'+tb(['项目','说明'],[
       ['显示条件','同时满足：有开启中、「是否在充值页展示金额 = 是」的首笔充值活动且在活动时间内；会员符合参与层级、参与条件；本周期还没有首笔充值到账；当前不处于限时充值返利生效状态。未登录不显示'],
       ['领取选择','两项单选，每次进入充值页默认「Receber bônus de depósito」；领取项下显示稽核要求（含本金 / 不含本金）和「Depósitos abaixo de R$ {最低档金额} não recebem bônus」'],
-      ['选「领取」','快捷金额角标 = 匹配到的首笔档位奖励，低于最低档不显示；结算栏「Você recebe」只计充值金额，不显示赠送行（不发方式赠送）'],
+      ['选「领取」','快捷金额角标 = 匹配到的首笔档位奖励，低于最低档不显示；结算栏沿用「Bônus incluído」行，金额为首笔档位奖励（不计方式赠送），不显示规则问号；「Você recebe」= 充值金额 + 首笔奖励；低于最低档不显示该行'],
       ['选「不领取」','快捷金额角标与结算栏按支付方式赠送显示（同「二」）'],
       ['发放','选「领取」即放弃该笔支付方式赠送：达到最低档发首笔奖励；未拿到首笔奖励（低于最低档、活动已关闭、首笔已被占用）两者都不发。选「不领取」只发支付方式赠送']
     ]);
