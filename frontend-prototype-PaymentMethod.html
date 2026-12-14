@@ -179,7 +179,9 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .wd-quick--tagged{row-gap:.28rem}
 .wd-quick__item{position:relative;min-height:.88rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.2rem 0 !important;padding:0;border:.02rem solid rgb(51,47,28);border-radius:.16rem;font-size:.28rem;font-weight:600;line-height:1;color:rgb(102,102,102);background-color:rgb(23,22,22);cursor:pointer}
 .wd-quick__item--active{border-color:rgb(247,251,68);color:rgb(247,251,68);background-color:rgba(247,251,68,.12)}
-.wd-quick__sub{font-size:.22rem;font-weight:500;color:rgb(230,150,27)}   /* 本次：固额手续费显示在金额下方，按钮按有无第二行自适应高度 */
+.wd-quick__sub{font-size:.22rem;font-weight:500;color:rgb(255,107,107)}   /* 本次：固额手续费显示在金额下方，红字区别于赠送 */
+.wd-cashback-badge.wd-fee-badge{background-color:rgb(64,62,60);color:rgb(255,107,107);border:.02rem solid rgba(255,107,107,.45)}   /* 本次：比例手续费角标，灰底红字区别于赠送（橙底） */
+.wd-quick--tall .wd-quick__item{min-height:1.16rem}   /* 本次：只要有一个按钮显示第二行，全部按钮统一拉高 */
 .wd-cashback-badge{position:absolute;top:-.22rem;right:.28rem;z-index:1;height:.4rem;padding:.08rem .12rem;background-color:rgb(230,150,27);color:rgb(23,22,22);font-size:.22rem;font-weight:600;line-height:.24rem;white-space:nowrap;border-radius:.12rem;pointer-events:none}
 .wd-channel .wd-cashback-badge{top:-.2rem;right:.16rem;background-color:red;color:#fff}
 
@@ -275,7 +277,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <div class="grp"><div class="lb">提现入口</div>
       <div class="seg" id="seg-entry"><button class="on" data-v="open">开启</button><button data-v="close">关闭入口（再点 Saque 页签）</button></div></div>
     <div class="grp"><div class="lb">提现大类 PIX 的提款手续费</div>
-      <div class="seg" id="seg-fee"><button class="on" data-v="tier">收取（0–100 固额 2；100.01 起 1,5%）</button><button data-v="none">未配置</button></div></div>
+      <div class="seg" id="seg-fee"><button class="on" data-v="tier">综合（0–100 固额 2；100.01 起 1,5%）</button><button data-v="ratio">全部比例（0–1000 为 2%；1000.01 起 1%）</button><button data-v="fixed">全部固额（0–100 为 2；100.01–1000 为 5；1000.01 起 10）</button><button data-v="none">未配置</button></div></div>
   </div>
 
   <!-- 手机 -->
@@ -395,7 +397,12 @@ function actDigits(){var s=Math.max(ACT_SECS,0),h=Math.floor(s/3600),m=Math.floo
 setInterval(function(){if(ACT_SECS>0)ACT_SECS--;var el=document.getElementById('actDigits');if(el)el.innerHTML=actDigitsHtml()},1000);
 function actDigitsHtml(){return actDigits().map(function(d,i){return (i?'<img class="deposit-rebate-offer__sep" src="'+UI.actColon+'">':'')+'<span class="deposit-rebate-offer__digit">'+d+'</span>'}).join('')}
 // 演示取值用（实际手续费由后台按配置计算，前台只展示）
-var FEE_TIERS=[{min:0,max:100,type:'fixed',value:2},{min:100.01,max:50000,type:'ratio',value:1.5}];
+var FEE_SETS={
+  tier:[{min:0,max:100,type:'fixed',value:2},{min:100.01,max:50000,type:'ratio',value:1.5}],   // 综合
+  ratio:[{min:0,max:1000,type:'ratio',value:2},{min:1000.01,max:50000,type:'ratio',value:1}],   // 全部比例
+  fixed:[{min:0,max:100,type:'fixed',value:2},{min:100.01,max:1000,type:'fixed',value:5},{min:1000.01,max:50000,type:'fixed',value:10}]   // 全部固额
+};
+function feeTiers(){return FEE_SETS[C.fee]||[]}
 
 function methods(){
   var a=[{name:'PIX',tag:C.dtag,act:C.act==='on'}];
@@ -419,11 +426,11 @@ function money(n){return 'R$ '+fmt(n)}
 function num(s){var v=parseFloat(String(s).replace(',','.'));return isNaN(v)?0:v}
 
 // 快捷金额所在手续费档位（未配置 / 不在档位 / 值为 0 = 不显示）
-function feeTier(q){if(C.fee==='none')return null;var r=null;FEE_TIERS.forEach(function(x){if(!r&&q>=x.min&&q<=x.max)r=x});return r&&r.value>0?r:null}
+function feeTier(q){if(C.fee==='none')return null;var r=null;feeTiers().forEach(function(x){if(!r&&q>=x.min&&q<=x.max)r=x});return r&&r.value>0?r:null}
 // 手续费：演示取值，实际以后台返回为准
 function calcFee(amount){
   if(!amount||amount<=0||C.fee==='none') return {fee:0};
-  var tier=null;FEE_TIERS.forEach(function(x){if(!tier&&amount>=x.min&&amount<=x.max)tier=x});
+  var tier=null;feeTiers().forEach(function(x){if(!tier&&amount>=x.min&&amount<=x.max)tier=x});
   if(!tier) return {fee:0};
   return {fee:Math.ceil(tier.type==='fixed'?tier.value:Math.floor(amount)*tier.value/100)};
 }
@@ -569,10 +576,11 @@ function pickDamt(q){S.damt=String(q);render()}
 function renderWd(){
   if(C.wg2!=='on') S.wg=0;
   var bp=wdBadge(), b=S.wg===1?null:bp, amt=num(S.wamt);   // 标签演示只配在 PIX 上，NewGPay 大类为「无」
+  var tall=S.wg!==1&&WD_QUICK.some(function(q){var x=feeTier(q);return x&&x.type==='fixed'});   // 有按钮显示第二行时，全部按钮统一拉高
   var quick=WD_QUICK.map(function(q){
     // 角标：提款返现 = +比例（标签为赠送）；手续费按该金额所在档位还原：比例 = 右上角 -比例，固额 = 金额下方一行 -金额；两者不会同时配置
     var ft=S.wg===1?null:feeTier(q), badge=b&&b.kind==='give'?'+'+WD_RATIO+'%':(ft&&ft.type==='ratio'?'-'+String(ft.value).replace('.',',')+'%':''), sub=ft&&ft.type==='fixed'?'-'+fmt(ft.value):'';
-    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')"><span>R$ '+fmt(q)+'</span>'+(sub?'<span class="wd-quick__sub">'+sub+'</span>':'')+(badge?'<span class="wd-cashback-badge">'+badge+'</span>':'')+'</button>';
+    return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')"><span>R$ '+fmt(q)+'</span>'+(sub?'<span class="wd-quick__sub">'+sub+'</span>':'')+(badge?'<span class="wd-cashback-badge'+(badge.charAt(0)==='-'?' wd-fee-badge':'')+'">'+badge+'</span>':'')+'</button>';
   }).join('');
   document.getElementById('body').innerHTML=
     '<section class="wd-section">'+
@@ -587,7 +595,7 @@ function renderWd(){
       '<div id="feeTip"></div>'+
       '<div class="wd-amount'+(S.wamt?' has-val':'')+'"><span class="wd-amount__prefix">R$</span><input id="wamt" inputmode="decimal" placeholder="'+fmt(WD_LIMIT[0])+'-'+fmt(WD_LIMIT[1])+'" value="'+S.wamt+'"'+(C.custom==='off'?' readonly':'')+' oninput="S.wamt=this.value;renderWdBar();renderFeeTip();renderQuickActive(\'wd\');renderData();this.parentNode.classList.toggle(\x27has-val\x27,!!this.value)"><button class="wd-clear" onclick="clearAmt(\x27wd\x27)"><img src="'+UI.wdClear+'"></button>'+(C.custom==='off'?'':'<button class="wd-amount__all" onclick="allIn()">'+t('all')+'</button>')+'</div>'+
       (C.text==='on'?'<p class="wd-remind">'+t('wdText')+'</p>':'')+
-      '<div class="wd-quick'+(b&&b.kind==='give'||(S.wg!==1&&C.fee==='tier')?' wd-quick--tagged':'')+'" id="wquick">'+quick+'</div>'+
+      '<div class="wd-quick'+(b&&b.kind==='give'||(S.wg!==1&&C.fee!=='none')?' wd-quick--tagged':'')+(tall?' wd-quick--tall':'')+'" id="wquick">'+quick+'</div>'+
     '</section>';
   renderFeeTip(); renderWdBar();
 }
@@ -702,7 +710,7 @@ function renderData(){
       ['方式按钮角标','按通道显示提款返现 / 推荐','改为按提现大类显示，每个按钮最多 1 个角标，见「二、角标规则」'],
       ['NewGPay 大类','NewGPay 是提现通道之一','作为第二个提现大类按钮与 PIX 并排；选中后收款信息区换成现有 NewGPay 钱包卡片（NGC 余额、打开钱包、1 NGC = 1 R$、通过 PIX 到账、教程），提交按钮文案为「Enviar para a carteira NewGPay」；手续费提示、提现文案、角标读 NewGPay 大类自己的配置'],
       ['快捷金额角标','按通道的提款返现比例显示 +N%','改为按提现大类显示：提款返现 +{比例}%；提款手续费按该按钮金额所在档位还原，<b>比例显示为右上角角标 -{比例}%</b>，<b>固额显示在按钮金额下方一行 -{金额}</b>，见「二、角标规则」'],
-      ['快捷金额按钮高度','固定高度','按有无第二行（固额手续费）自适应，同一排按最高的按钮对齐'],
+      ['快捷金额按钮高度','固定高度','只要有一个按钮显示第二行（固额手续费），<b>全部按钮统一拉高</b>；都没有第二行时保持现有高度'],
       ['手续费提示','无','<b>新增</b>，显示在金额输入框上方，见「三、手续费提示」'],
       ['金额输入框','都能自己输入金额','当前大类不允许金额自定义时，输入框只读、不显示「Tudo」，只能点快捷金额选择'],
       ['提现文案','无','<b>新增</b>，显示在金额输入框下方：当前大类的提现文案（白色小字，原样换行），未输入金额时也显示；未填写不显示'],
@@ -715,7 +723,7 @@ function renderData(){
       ['推荐','角标文案','按提款手续费显示（见下）'],
       ['无','不显示','按提款手续费显示（见下）']
     ]);
-    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时不显示。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}%」（如 -1,5%）；落在固额档位，按钮金额下方显示「-{金额}」（如 -2,00）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时，两者都已配置则提示先关闭其中一项。</li></ul>';
+    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时不显示。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}%」（如 -1,5%）；落在固额档位，按钮金额下方显示「-{金额}」（如 -2,00）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>手续费与赠送颜色区分：比例角标为<b>灰底红字</b>（赠送角标为橙底黑字），固额第二行为<b>红字</b>。</li><li>控制台「提现大类 PIX 的提款手续费」可切换：综合（固额 + 比例）、全部比例、全部固额、未配置。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时，两者都已配置则提示先关闭其中一项。</li></ul>';
     h+='<h3>三、手续费提示</h3><ul>'+
       '<li>输入金额后，金额输入框上方显示一行黄色提示「para saques {手续费} Taxa de Manuseio」，手续费只显示数字（如 2,00）；未输入金额不显示。</li>'+
       '<li>手续费金额由后台返回，前台只展示；为 0 时也显示，金额为 0,00。</li>'+
@@ -752,8 +760,8 @@ function bindSeg(id,key){
       if(['fd','dg2','gtag','dcount','dtag','act','dcustom','dtext','dmax'].indexOf(key)>-1) S.tab='dep';
       if(key==='fd') S.fdClaim=true;
       // 提款手续费与提款返现不能同时配置：打开一项时另一项自动关闭（后台保存时提示先关闭另一项）
-      if(key==='wtag'&&C.wtag==='give'&&C.fee==='tier'){C.fee='none';segOn('seg-fee','none');ftoast('提款返现与提款手续费不能同时配置，已关闭手续费')}
-      if(key==='fee'&&C.fee==='tier'&&C.wtag==='give'){C.wtag='none';segOn('seg-wtag','none');ftoast('提款手续费与提款返现不能同时配置，已把标签改为无')}
+      if(key==='wtag'&&C.wtag==='give'&&C.fee!=='none'){C.fee='none';segOn('seg-fee','none');ftoast('提款返现与提款手续费不能同时配置，已关闭手续费')}
+      if(key==='fee'&&C.fee!=='none'&&C.wtag==='give'){C.wtag='none';segOn('seg-wtag','none');ftoast('提款手续费与提款返现不能同时配置，已把标签改为无')}
       if(key==='dcustom'&&C.dcustom==='off'&&DEP_QUICK.indexOf(num(S.damt))<0) S.damt='';
       if(['wg2','wtag','fee','custom','text','wmax'].indexOf(key)>-1&&C.entry==='open') S.tab='wd';
       if(key==='entry'&&C.entry==='close') S.tab='dep';
