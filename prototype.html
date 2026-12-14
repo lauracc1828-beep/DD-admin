@@ -1240,7 +1240,7 @@ select.fs.ph{color:#bfbfbf}
         </div>
       </div>
       <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px">
-        <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包或变更封装马甲包域名池后，需重新打包方可生效；重新打包后，已使用该马甲包的推广渠道需重新保存方可生效；如需删除马甲包，请及时将使用该马甲包的推广渠道批量更换为其他马甲包。</span>
+        <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包或变更域名池后需重新打包，打包后关联的推广渠道需重新保存；删除前请先将推广渠道更换为其他马甲包。</span>
         <button class="btn btn-blue" onclick="openMafiaAdd()">新增</button>
         <button class="btn btn-blue" style="background:#52c41a;border-color:#52c41a" onclick="openMafiaUpload()">上传</button>
       </div>
@@ -6099,7 +6099,7 @@ function mafiaConfirmBuild(){
   if(!mafiaBuildRow){return;}
   const row=mafiaBuildRow;mafiaBuildRow=null;
   if(!mafiaPoolReady(row.children[1].textContent.trim())){
-    toast('封装马甲包域名池暂无可用域名，请先前往 系统管理-域名管理(新)-马甲包-封装马甲包域名池 加入有效域名后再打包',true);return;
+    toast('域名池暂无可用域名，请先在 域名管理(新)-封装马甲包域名池 加入有效域名',true);return;
   }
   const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.className='';progCell.style.color='#fa8c16';progCell.style.fontWeight='500';progCell.textContent='打包中';
