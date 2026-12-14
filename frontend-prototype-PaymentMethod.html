@@ -322,8 +322,8 @@ var I18N={
   fdRecv:['领取首笔充值奖励','Receber bônus do primeiro depósito'], fdNo:['不领取首笔充值奖励','Não receber bônus do primeiro depósito'],
   fdBonus:['首笔充值奖励','Bônus do primeiro depósito'],
   // 系统赠送说明（快捷金额上方，按配置自动生成）
-  giftBoth:['{m} 每笔充值赠送 {p}%，首笔充值再加送最高 R$ {x}','{m}: +{p}% de bônus em cada depósito, e mais até R$ {x} de bônus no primeiro depósito'],
-  giftM:['{m} 每笔充值赠送 {p}%','{m}: +{p}% de bônus em cada depósito'],
+  giftBoth:['每笔充值赠送 {p}%，首笔充值再加送最高 R$ {x}','Bônus de {p}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito'],
+  giftM:['每笔充值赠送 {p}%','Bônus de {p}% em cada depósito'],
   giftFd:['首笔充值赠送最高 R$ {x}','Bônus de até R$ {x} no primeiro depósito'],
   fdAuditIn:['投注要求：{n} 倍（含本金）','Requisito de aposta: {n}× (Incluindo valor principal)'],
   fdAuditEx:['投注要求：{n} 倍（不含本金）','Requisito de aposta: {n}× (Excluindo valor principal)'],
@@ -536,7 +536,7 @@ function giftNote(cur){
   var give=cur&&cur.tag==='give', fd=fdOn()&&S.fdClaim, x=fmt(FD_TIERS[FD_TIERS.length-1][1]), k;
   if(give&&fd) k='giftBoth'; else if(give) k='giftM'; else if(fd) k='giftFd'; else return '';
   return '<p class="gift-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>'+
-    t(k).replace('{m}',cur.name).replace('{p}',DEP_RATIO).replace('{x}',x)+'</span></p>';
+    t(k).replace('{p}',DEP_RATIO).replace('{x}',x)+'</span></p>';
 }
 function depBonus(){
   if(S.dg===1) return null;
@@ -678,14 +678,14 @@ function renderData(){
     h+='<h3>四、首笔充值奖励（展示金额 = 是）</h3><div class="blk">控制台切「首笔充值活动 · 在充值页展示金额 = 是」查看。完整规则见 PRD-Recharge 5.9 / 4.15。</div>'+tb(['项目','说明'],[
       ['显示条件','同时满足：有开启中、「是否在充值页展示金额 = 是」的首笔充值活动且在活动时间内；会员符合参与层级、参与条件；本周期还没有首笔充值到账；当前不处于限时充值返利生效状态。未登录不显示'],
       ['领取选择','两项单选，只针对首笔奖励，每次进入充值页默认「Receber bônus do primeiro depósito」；领取项下显示稽核要求（含本金 / 不含本金）和「Depósitos abaixo de R$ {最低档金额} não recebem bônus」'],
-      ['赠送说明','金额输入框下方一行，按配置自动生成：方式有赠送且首笔奖励展示中 = 「{方式}: +{优惠比例}% de bônus em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；只有方式赠送（含会员选「不领取」）= 「{方式}: +{优惠比例}% de bônus em cada depósito」；只有首笔 = 「Bônus de até R$ {最高档奖励} no primeiro depósito」；都没有不显示'],
+      ['赠送说明','金额输入框下方一行，按配置自动生成：方式有赠送且首笔奖励展示中 = 「Bônus de {优惠比例}% em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；只有方式赠送（含会员选「不领取」）= 「Bônus de {优惠比例}% em cada depósito」；只有首笔 = 「Bônus de até R$ {最高档奖励} no primeiro depósito」；都没有不显示'],
       ['选「领取」','快捷金额角标 = 首笔档位奖励金额 + 方式标签值，如「+8,00 +10%」；低于最低档只显示「+10%」；方式没有赠送时只显示首笔金额。结算栏「Bônus incluído」仍为方式赠送（带规则问号），下方新增「Bônus do primeiro depósito +{首笔奖励}」，低于最低档不显示该行；「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励'],
       ['选「不领取」','快捷金额角标与结算栏按支付方式赠送显示（同「二」）'],
       ['发放','首笔奖励与支付方式赠送叠加：选「领取」= 首笔奖励（达到最低档时）+ 方式赠送；选「不领取」= 只发方式赠送']
     ]);
     h+='<h3>五、文案对照（新增）</h3>'+tb(['位置','中文','葡语'],[
-      ['赠送说明（方式 + 首笔）','{方式} 每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}','{方式}: +{n}% de bônus em cada depósito, e mais até R$ {x} de bônus no primeiro depósito'],
-      ['赠送说明（只有方式）','{方式} 每笔充值赠送 {n}%','{方式}: +{n}% de bônus em cada depósito'],
+      ['赠送说明（方式 + 首笔）','每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}','Bônus de {n}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito'],
+      ['赠送说明（只有方式）','每笔充值赠送 {n}%','Bônus de {n}% em cada depósito'],
       ['赠送说明（只有首笔）','首笔充值赠送最高 R$ {x}','Bônus de até R$ {x} no primeiro depósito'],
       ['领取选项','领取首笔充值奖励','Receber bônus do primeiro depósito'],
       ['领取选项说明（本金+赠送）','投注要求：{n} 倍（含本金）','Requisito de aposta: {n}× (Incluindo valor principal)'],

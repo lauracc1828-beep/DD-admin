@@ -638,12 +638,12 @@ code{background:#eaf2fb;color:#0961BD;padding:1px 5px;border-radius:3px;font-siz
     <tbody>
       <tr><td>领取选择显示条件</td><td>同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账（周期按活动重置方式）；④ 当前不处于限时充值返利生效状态（生效判断沿用现有：倒计时内且选中生效支付方式）。未登录不显示。</td></tr>
       <tr><td>领取选择</td><td>两项单选，只针对首笔奖励，每次进入充值页默认选中「Receber bônus do primeiro depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
-      <tr><td>系统赠送说明</td><td>位置：金额输入框下方、快捷金额上方，前面带 ⓘ 图标。按当前支付方式和首笔奖励自动生成：<br>① 方式标签为「赠送」且显示领取选择、选「领取」：「{方式名称}: +{优惠比例}% de bônus em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；<br>② 只有方式赠送（无领取选择，或会员选「不领取」）：「{方式名称}: +{优惠比例}% de bônus em cada depósito」；<br>③ 只有首笔奖励（方式标签为推荐 / 无，选「领取」）：「Bônus de até R$ {最高档奖励} no primeiro depósito」；<br>④ 都没有：不显示。<br>{最高档奖励} 取活动奖励配置中金额最大一档的奖励；切换支付方式、切换领取选择时实时更新。</td></tr>
+      <tr><td>系统赠送说明</td><td>位置：金额输入框下方、快捷金额上方，前面带 ⓘ 图标。按当前支付方式和首笔奖励自动生成：<br>① 方式标签为「赠送」且显示领取选择、选「领取」：「Bônus de {优惠比例}% em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；<br>② 只有方式赠送（无领取选择，或会员选「不领取」）：「Bônus de {优惠比例}% em cada depósito」；<br>③ 只有首笔奖励（方式标签为推荐 / 无，选「领取」）：「Bônus de até R$ {最高档奖励} no primeiro depósito」；<br>④ 都没有：不显示。<br>{最高档奖励} 取活动奖励配置中金额最大一档的奖励；切换支付方式、切换领取选择时实时更新。</td></tr>
       <tr><td>快捷金额角标（选「领取」）</td><td>首笔奖励金额 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额，显示在原有方式赠送角标前，如「+8,00 +10%」，金额保留两位小数、按葡语格式显示。按钮金额低于最低档时只显示方式赠送角标；方式没有赠送时只显示首笔奖励金额；两者都没有不显示。选「不领取」或不显示领取选择时，角标同现有。</td></tr>
       <tr><td>结算栏（选「领取」）</td><td>「Bônus incluído」仍为支付方式赠送（带规则问号）；下方新增「Bônus do primeiro depósito +{首笔奖励}」，按输入金额匹配档位，不显示规则问号，低于最低档时不显示该行。「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励。</td></tr>
     </tbody>
   </table>
-  <p class="legend">示例（首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍；PIX 标签赠送、优惠比例 10%）：选「领取」时，赠送说明为「PIX: +10% de bônus em cada depósito, e mais até R$ 120,00 de bônus no primeiro depósito」；20 按钮角标「+10%」，50 / 100 / 200 / 500 / 1000 按钮分别为「+3,00 +10%」/「+8,00 +10%」/「+8,00 +10%」/「+50,00 +10%」/「+120,00 +10%」；输入 200 时结算栏「Você recebe 228,00 R$」「Bônus incluído +20,00 R$」「Bônus do primeiro depósito +8,00 R$」。选「不领取」时，赠送说明为「PIX: +10% de bônus em cada depósito」，角标均为「+10%」，结算栏「Você recebe 220,00 R$」「Bônus incluído +20,00 R$」。</p>
+  <p class="legend">示例（首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍；PIX 标签赠送、优惠比例 10%）：选「领取」时，赠送说明为「Bônus de 10% em cada depósito, e mais até R$ 120,00 de bônus no primeiro depósito」；20 按钮角标「+10%」，50 / 100 / 200 / 500 / 1000 按钮分别为「+3,00 +10%」/「+8,00 +10%」/「+8,00 +10%」/「+50,00 +10%」/「+120,00 +10%」；输入 200 时结算栏「Você recebe 228,00 R$」「Bônus incluído +20,00 R$」「Bônus do primeiro depósito +8,00 R$」。选「不领取」时，赠送说明为「Bônus de 10% em cada depósito」，角标均为「+10%」，结算栏「Você recebe 220,00 R$」「Bônus incluído +20,00 R$」。</p>
 </div>
 
 <!-- 六 中葡对照 -->
@@ -703,8 +703,8 @@ code{background:#eaf2fb;color:#0961BD;padding:1px 5px;border-radius:3px;font-siz
       <tr><td>暂无记录</td><td>Sem Registros</td></tr>
       <tr><td>时间 / 活动名称 / 奖励 / 来源</td><td>Tempo / Nome do Evento / Evento de Recompensa / Fonte</td></tr>
       <tr><td>本期首充已选择不领取奖励（首笔·活动页）</td><td>Você optou por não receber o bônus deste primeiro depósito</td></tr>
-      <tr><td>{方式} 每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}（充值页·赠送说明）</td><td>{方式}: +{n}% de bônus em cada depósito, e mais até R$ {x} de bônus no primeiro depósito</td></tr>
-      <tr><td>{方式} 每笔充值赠送 {n}%（充值页·赠送说明）</td><td>{方式}: +{n}% de bônus em cada depósito</td></tr>
+      <tr><td>每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}（充值页·赠送说明）</td><td>Bônus de {n}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito</td></tr>
+      <tr><td>每笔充值赠送 {n}%（充值页·赠送说明）</td><td>Bônus de {n}% em cada depósito</td></tr>
       <tr><td>首笔充值赠送最高 R$ {x}（充值页·赠送说明）</td><td>Bônus de até R$ {x} no primeiro depósito</td></tr>
       <tr><td>领取首笔充值奖励（充值页·领取选项）</td><td>Receber bônus do primeiro depósito</td></tr>
       <tr><td>投注要求：{n} 倍（含本金）（充值页·本金+赠送）</td><td>Requisito de aposta: {n}× (Incluindo valor principal)</td></tr>
