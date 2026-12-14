@@ -1240,7 +1240,7 @@ select.fs.ph{color:#bfbfbf}
         </div>
       </div>
       <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px">
-        <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包并重新打包后，已使用该马甲包的推广渠道需重新保存方可生效；如需删除马甲包，请及时将使用该马甲包的推广渠道批量更换为其他马甲包。</span>
+        <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包或变更封装马甲包域名池后，需重新打包方可生效；重新打包后，已使用该马甲包的推广渠道需重新保存方可生效；如需删除马甲包，请及时将使用该马甲包的推广渠道批量更换为其他马甲包。</span>
         <button class="btn btn-white" onclick="openM('m-mafia-guide')">操作说明</button>
         <button class="btn btn-blue" onclick="openMafiaAdd()">新增</button>
         <button class="btn btn-blue" style="background:#52c41a;border-color:#52c41a" onclick="openMafiaUpload()">上传</button>
@@ -1423,7 +1423,7 @@ select.fs.ph{color:#bfbfbf}
         </div>
         <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-bottom:12px">
           <span class="dm-tip-wrap"><span class="dm-tip-link">说明提示</span>
-            <div class="dm-tip-pop">1. 域名池与马甲包：域名池是马甲包可用的访问域名列表。将域名加入域名池后，马甲包启动时会自动从池内读取一个可用域名打开站点，更换域名无需重新打包。<br>2. 防封：只要池内有可正常访问的域名，即使部分域名被封，马甲包仍可继续使用；发现域名被封后请及时补充新域名。<br>3. 建议数量：建议至少加入 5 条域名，多个域名可提高可用性和稳定性。域名建议随机注册（如 qwe.com、asd.com、zxc.com），只解析一个前缀，不建议使用 www 或 @。</div>
+            <div class="dm-tip-pop">1. 域名池与马甲包：域名池是马甲包可用的访问域名列表。打包时，池内「已加入」且有效、可正常访问的域名会写入安装包，马甲包启动时从包内域名中选取一个可用域名打开站点。域名池变更后需重新打包才会生效。<br>2. 防封：只要包内有可正常访问的域名，即使部分域名被封，马甲包仍可继续使用；发现域名被封后请及时补充新域名并重新打包。<br>3. 建议数量：建议至少加入 5 条域名，多个域名可提高可用性和稳定性。域名建议随机注册（如 qwe.com、asd.com、zxc.com），只解析一个前缀，不建议使用 www 或 @。</div>
           </span>
           <span class="dm-batch">
             <button class="btn btn-blue" onclick="dmOpenBatch()">批量操作</button>
@@ -4365,7 +4365,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
     <div class="mh"><span class="mt">操作说明</span><span class="mc" onclick="closeM('m-mafia-guide')">×</span></div>
     <div class="mb" style="font-size:13px;color:#595959;line-height:1.9">
       <p><b>新增：</b>填写马甲包配置信息（地区/商户/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图（APK包名称全局唯一，不读取，仍需点击「随机生成」）；保存后生成「待打包」记录。</p>
-      <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条已加入的域名（系统管理-域名管理(新)）。</p>
+      <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条可用域名（已加入且有效性为「有效」、访问有效性为「正常」，系统管理-域名管理(新)）；打包时写入当时全部可用域名，之后域名池变更需重新打包才生效。</p>
       <p><b>打包进度：</b>确认打包后进入「打包中」，由系统自动推进：正在准备打包素材 → 等待打包 → 打包完成 / 打包失败（打包服务异常未生成安装包，可直接重新打包）。<b>↻ 刷新</b> 用于查看该条最新进度；<b>⊗ 取消</b> 可在打包中任意阶段终止本次打包，状态回到「待打包」，备注显示「已取消打包」。</p>
       <p><b>选择马甲包：</b>首次打包成功生成下载地址后，即可在推广渠道管理中选择；之后重新打包、打包失败或取消打包，原下载地址继续可用。</p>
       <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存（APP名称、APK包名称不可修改）；修改后需重新打包才会进入安装包。已使用该马甲包的推广渠道需重新保存方可生效。</p>
@@ -6101,9 +6101,9 @@ function mafiaAutoOpPackaging(){
   return '<span class="op-ic" onclick="mafiaRefreshStatus(this)" onmouseenter="showTip(this,\'刷新\')" onmouseleave="hideTip()" style="color:#0961BD">↻</span>'+
     '<span class="op-ic" onclick="mafiaAskCancel(this)" onmouseenter="showTip(this,\'取消打包\')" onmouseleave="hideTip()" style="color:#ff4d4f">⊗</span>';
 }
-// 打包前置校验：所属商户的封装马甲包域名池至少 1 条「已加入」域名
+// 打包前置校验：所属商户的封装马甲包域名池至少 1 条可用域名（已加入 + 有效性=有效 + 访问有效性=正常）
 function mafiaPoolReady(merchant){
-  return dmData.some(function(d){return d.cls==='马甲包域名'&&d.merchant===merchant&&d.joined;});
+  return dmData.some(function(d){return d.cls==='马甲包域名'&&d.merchant===merchant&&d.joined&&d.valid==='有效'&&d.access==='正常';});
 }
 function mafiaAskBuild(el){
   mafiaBuildRow=el.closest('tr');
@@ -6116,7 +6116,7 @@ function mafiaConfirmBuild(){
   if(!mafiaBuildRow){return;}
   const row=mafiaBuildRow;mafiaBuildRow=null;
   if(!mafiaPoolReady(row.children[1].textContent.trim())){
-    toast('封装马甲包域名池暂无已加入的域名，请先前往 系统管理-域名管理(新)-马甲包-封装马甲包域名池 加入后再打包',true);return;
+    toast('封装马甲包域名池暂无可用域名，请先前往 系统管理-域名管理(新)-马甲包-封装马甲包域名池 加入有效域名后再打包',true);return;
   }
   const progCell=row.children[10], remarkCell=row.children[11], opCell=row.children[15];
   progCell.className='';progCell.style.color='#fa8c16';progCell.style.fontWeight='500';progCell.textContent='打包中';
