@@ -1241,6 +1241,7 @@ select.fs.ph{color:#bfbfbf}
       </div>
       <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px">
         <span id="mafia-red-tip" style="margin-right:auto;color:#ff4d4f;font-size:13px">编辑马甲包或变更域名池后需重新打包，打包后关联的推广渠道需重新保存；删除前请先将推广渠道更换为其他马甲包。</span>
+        <button class="btn btn-white" onclick="openM('m-mafia-guide')">操作说明</button>
         <button class="btn btn-blue" onclick="openMafiaAdd()">新增</button>
         <button class="btn btn-blue" style="background:#52c41a;border-color:#52c41a" onclick="openMafiaUpload()">上传</button>
       </div>
@@ -4358,6 +4359,23 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
   </div>
 </div>
 
+
+<!-- 马甲包管理：操作说明 -->
+<div class="overlay" id="m-mafia-guide">
+  <div class="modal" style="width:520px">
+    <div class="mh"><span class="mt">操作说明</span><span class="mc" onclick="closeM('m-mafia-guide')">×</span></div>
+    <div class="mb" style="font-size:13px;color:#595959;line-height:1.9">
+      <p><b>新增：</b>填写马甲包配置信息（地区/商户/后台显示名称/APP名称/APK包名称/APP图标/APP启动图），支持「读取配置」快速复用已有配置的 APP图标与APP启动图；APK包名称全局唯一、不随读取配置带入，新建时需点击「随机生成」写入，编辑时不可修改；保存后生成「待打包」记录。</p>
+      <p><b>🔧 打包 / 重新打包：</b>「待打包」记录点击扳手发起打包；「打包完成」「打包失败」记录点击扳手重新打包。打包前需所属商户的「封装马甲包域名池」至少有 1 条已加入的域名（系统管理-域名管理(新)）。</p>
+      <p><b>打包进度：</b>确认打包后进入「打包中」，由系统自动推进：正在准备打包素材 → 等待打包 → 打包完成 / 打包失败（打包服务异常未生成安装包，可直接重新打包）。<b>↻ 刷新</b> 用于查看该条最新进度；<b>⊗ 取消</b> 可在打包中任意阶段终止本次打包，状态回到「待打包」，备注显示「已取消打包」。</p>
+      <p><b>选择马甲包：</b>首次打包成功生成下载地址后，即可在推广渠道管理中选择；之后重新打包、打包失败或取消打包，原下载地址继续可用。</p>
+      <p><b>✎ 编辑：</b>可修改该条配置信息并重新保存；修改后需重新打包才会进入安装包。已使用该马甲包的推广渠道需重新保存方可生效。</p>
+      <p><b>🗑 删除：</b>删除该条配置；若已被推广渠道或官方渠道关联则不允许删除，请先在推广渠道中更换为其他马甲包。</p>
+      <p><b>上传：</b>与「新增」不同，「上传」用于直接上传本地已成品的 APK 包，无需打包，上传后即刻可用。</p>
+    </div>
+    <div class="mf"><button class="btn btn-blue" onclick="closeM('m-mafia-guide')">我知道了</button></div>
+  </div>
+</div>
 
 <!-- 域名管理(新)：添加域名（照 UAT，字段随域名类型切换） -->
 <div class="overlay" id="m-dm-add">
