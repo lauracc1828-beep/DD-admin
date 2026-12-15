@@ -146,11 +146,11 @@ td.wrap{white-space:normal}
 <tr><td>领取选择显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账；④ 当前不处于限时充值返利生效状态。未登录不显示。</td></tr>
 <tr><td>领取选择</td><td class="wrap">两项单选，只针对首笔奖励，每次进入充值页默认选中「Receber bônus do primeiro depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
 <tr><td>系统赠送说明</td><td class="wrap">
-  位置：金额输入框下方、快捷金额上方，前面带 ⓘ 图标。按当前支付方式和首笔奖励自动生成：<br>
-  ① 方式标签为「赠送」且显示领取选择、选「领取」：「Bônus de {优惠比例}% em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；<br>
-  ② 只有方式赠送（无领取选择，或会员选「不领取」）：「Bônus de {优惠比例}% em cada depósito」；<br>
-  ③ 只有首笔奖励（方式标签为推荐 / 无，选「领取」）：「Bônus de até R$ {最高档奖励} no primeiro depósito」；<br>
-  ④ 都没有：不显示。<br>
+  只在显示首笔领取选择时出现，不显示领取选择时（无活动、本周期首笔已完成、限时充值返利生效等）不显示。位置：金额输入框下方、快捷金额上方，前面带 ⓘ 图标。按当前支付方式和领取选择自动生成：<br>
+  ① 选「领取」，方式标签为「赠送」：「Bônus de {优惠比例}% em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；<br>
+  ② 选「不领取」，方式标签为「赠送」：「Bônus de {优惠比例}% em cada depósito」；<br>
+  ③ 选「领取」，方式标签为推荐 / 无：「Bônus de até R$ {最高档奖励} no primeiro depósito」；<br>
+  ④ 选「不领取」，方式标签为推荐 / 无：不显示。<br>
   {最高档奖励} 取活动奖励配置中金额最大一档的奖励；切换支付方式、切换领取选择时实时更新。
 </td></tr>
 <tr><td>快捷金额角标（选「领取」）</td><td class="wrap">首笔奖励金额 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额，显示在原有方式赠送角标前，如「+8,00 +10%」。按钮金额低于最低档时只显示方式赠送角标；方式没有赠送时只显示首笔奖励金额；两者都没有不显示。</td></tr>
@@ -211,9 +211,9 @@ td.wrap{white-space:normal}
 <table>
 <thead><tr><th style="width:22%">位置</th><th>中文</th><th>葡语</th></tr></thead>
 <tbody>
-<tr><td>充值页 · 赠送说明（方式 + 首笔）</td><td>每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}</td><td>Bônus de {n}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito</td></tr>
-<tr><td>充值页 · 赠送说明（只有方式）</td><td>每笔充值赠送 {n}%</td><td>Bônus de {n}% em cada depósito</td></tr>
-<tr><td>充值页 · 赠送说明（只有首笔）</td><td>首笔充值赠送最高 R$ {x}</td><td>Bônus de até R$ {x} no primeiro depósito</td></tr>
+<tr><td>充值页 · 赠送说明（选领取）</td><td>每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}</td><td>Bônus de {n}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito</td></tr>
+<tr><td>充值页 · 赠送说明（选不领取）</td><td>每笔充值赠送 {n}%</td><td>Bônus de {n}% em cada depósito</td></tr>
+<tr><td>充值页 · 赠送说明（方式无赠送）</td><td>首笔充值赠送最高 R$ {x}</td><td>Bônus de até R$ {x} no primeiro depósito</td></tr>
 <tr><td>充值页 · 领取选项</td><td>领取首笔充值奖励</td><td>Receber bônus do primeiro depósito</td></tr>
 <tr><td>充值页 · 领取选项说明（本金+赠送）</td><td>投注要求：{n} 倍（含本金）</td><td>Requisito de aposta: {n}× (Incluindo valor principal)</td></tr>
 <tr><td>充值页 · 领取选项说明（赠送部分）</td><td>投注要求：{n} 倍（不含本金）</td><td>Requisito de aposta: {n}× (Excluindo valor principal)</td></tr>
