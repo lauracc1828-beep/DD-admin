@@ -179,8 +179,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .wd-quick--tagged{row-gap:.28rem}
 .wd-quick__item{position:relative;min-height:.88rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.2rem 0 !important;padding:0;border:.02rem solid rgb(51,47,28);border-radius:.16rem;font-size:.28rem;font-weight:600;line-height:1;color:rgb(102,102,102);background-color:rgb(23,22,22);cursor:pointer}
 .wd-quick__item--active{border-color:rgb(247,251,68);color:rgb(247,251,68);background-color:rgba(247,251,68,.12)}
-.wd-quick__sub{font-size:.22rem;font-weight:600;color:rgb(251,198,61)}   /* 本次：固额手续费显示在金额下方，用手续费提示同款琥珀色 */
-.wd-cashback-badge.wd-fee-badge{top:0;right:0;height:auto;padding:.06rem .14rem;border-radius:0 .14rem 0 .14rem;background-color:rgba(251,198,61,.16);color:rgb(251,198,61);font-size:.2rem;font-weight:600;line-height:.24rem;border:0}   /* 本次：比例手续费角标贴按钮右上角内侧，淡琥珀底琥珀字，与输入框上方手续费提示同色，区别于赠送（橙底浮出角标） */
+.wd-quick__sub{font-size:.22rem;font-weight:600;color:rgb(230,150,27)}   /* 本次：固额手续费显示在金额下方，用线上充提页统一的橙色 */
+.wd-cashback-badge.wd-fee-badge{top:0;right:0;height:auto;padding:.06rem .14rem;border-radius:0 .14rem 0 .14rem;background-color:rgba(230,150,27,.18);color:rgb(230,150,27);font-size:.2rem;font-weight:600;line-height:.24rem;border:0}   /* 本次：比例手续费角标贴按钮右上角内侧，淡橙底橙字，用线上充提页统一的橙色，区别于赠送（橙底浮出角标） */
 .wd-quick--tall .wd-quick__item{min-height:1.16rem}   /* 本次：只要有一个按钮显示第二行，全部按钮统一拉高 */
 .wd-cashback-badge{position:absolute;top:-.22rem;right:.28rem;z-index:1;height:.4rem;padding:.08rem .12rem;background-color:rgb(230,150,27);color:rgb(23,22,22);font-size:.22rem;font-weight:600;line-height:.24rem;white-space:nowrap;border-radius:.12rem;pointer-events:none}
 .wd-channel .wd-cashback-badge{top:-.2rem;right:.16rem;background-color:red;color:#fff}
@@ -196,7 +196,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 /* ===== UAT CSS 结束 ===== */
 
 /* 本次新增，参照熊猫实际页面（取款页）：手续费提示在金额输入框正上方，黄色；提现文案在输入框正下方，白色小字 */
-.wd-fee{display:flex;align-items:center;gap:.08rem;margin:0 0 .2rem;font-size:.24rem;font-weight:500;color:rgb(251,198,61);line-height:1.4}
+.wd-fee{display:flex;align-items:center;gap:.08rem;margin:0 0 .2rem;font-size:.24rem;font-weight:500;color:rgb(230,150,27);line-height:1.4}
 .dep-desc{margin:0 0 .2rem;font-size:.26rem;line-height:1.5;color:#fff;white-space:pre-line}
 .dq-head{display:flex;align-items:baseline;justify-content:space-between;margin:.4rem 0 -.2rem;font-size:.28rem;font-weight:600;color:#fff}
 .dq-head__legend{font-size:.22rem;font-weight:600;color:rgb(230,150,27)}
@@ -761,9 +761,9 @@ function renderData(){
       ['推荐','角标文案','按提款手续费显示（见下）'],
       ['无','不显示','按提款手续费显示（见下）']
     ]);
-    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时不显示。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}% taxa」（如 -1,5% taxa）；落在固额档位，按钮金额下方显示「-R$ {金额} taxa」（如 -R$ 2,00 taxa）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>手续费与赠送样式区分：比例角标<b>贴在按钮右上角内侧</b>（右上、左下圆角，淡琥珀底琥珀字），赠送角标为浮出按钮的橙底黑字；固额第二行为<b>琥珀色字</b>。手续费统一用输入框上方手续费提示的琥珀色 rgb(251,198,61)。</li><li>控制台「提现大类 PIX 的提款手续费」可切换：综合（固额 + 比例）、全部比例、全部固额、未配置。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时，两者都已配置则提示先关闭其中一项。</li></ul>';
+    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时不显示。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}% taxa」（如 -1,5% taxa）；落在固额档位，按钮金额下方显示「-R$ {金额} taxa」（如 -R$ 2,00 taxa）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>手续费与赠送样式区分：比例角标<b>贴在按钮右上角内侧</b>（右上、左下圆角，淡橙底橙字），赠送角标为浮出按钮的橙底黑字；固额第二行为<b>橙字</b>。充提页橙色统一用线上返现角标的橙色 rgb(230,150,27)（#E6961B）。</li><li>控制台「提现大类 PIX 的提款手续费」可切换：综合（固额 + 比例）、全部比例、全部固额、未配置。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时，两者都已配置则提示先关闭其中一项。</li></ul>';
     h+='<h3>三、手续费提示</h3><ul>'+
-      '<li>输入金额后，金额输入框上方显示一行黄色提示「para saques {手续费} Taxa de Manuseio」，手续费只显示数字（如 2,00）；未输入金额不显示。</li>'+
+      '<li>输入金额后，金额输入框上方显示一行橙色提示「para saques {手续费} Taxa de Manuseio」，手续费只显示数字（如 2,00）；未输入金额不显示。</li>'+
       '<li>手续费金额由后台返回，前台只展示；为 0 时也显示，金额为 0,00。</li>'+
       '<li>金额变化后提示实时更新。</li>'+
       '<li>最低出款、单笔限额校验的是提款金额（扣手续费前）。</li></ul>';
