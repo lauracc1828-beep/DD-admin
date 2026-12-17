@@ -648,7 +648,7 @@ function renderWdBar(){
   var rules=S.rules&&bonus!==null?'<div class="cashback-rules">'+(wdMax()>0?'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('maxDaily')+'</span><span class="cashback-rules__value">'+money(wdMax())+'</span></div>':'')+'<div class="cashback-rules__row"><span class="cashback-rules__label">'+t('audit')+'</span><span class="cashback-rules__value">'+t('auditV').replace('{n}',WD_AUDIT)+'</span></div></div>':'';
   var ok=amt>=WD_LIMIT[0]&&amt<=Math.min(WD_LIMIT[1],BAL);
   document.getElementById('bar').innerHTML='<div class="bottom-bar__inner"><div class="bottom-bar__summary">'+rules+
-    '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total">'+fmt(net)+' R$</span></div>'+
+    '<div class="bottom-bar__row"><span class="bottom-bar__label">'+t('receive')+'</span><span class="bottom-bar__total bottom-bar__total--big">R$ '+fmt(net)+'</span></div>'+
     (bonus!==null?'<div class="bottom-bar__row bottom-bar__row--bonus"><span class="bottom-bar__bonus-label">'+t('bonusEx')+helpIcon()+'</span><span class="bottom-bar__bonus">+'+fmt(bonus)+' R$</span></div>':'')+
     '</div><button class="bottom-bar__btn"'+(ok?'':' disabled')+' onclick="submitWd()">'+(S.wg===1?t('ngWdBtn'):t('wdBtn'))+'</button></div>';
 }
