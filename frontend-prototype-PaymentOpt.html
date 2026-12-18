@@ -407,7 +407,7 @@ var S={tab:'dep',dg:0,dm:0,damt:'',wg:0,wamt:'',rules:false,optin:true,fdClaim:t
 var FD_TIERS=[[50,3],[100,8],[500,50],[1000,120]], FD_AUDIT=1, FD_BOTH=true;
 function fdOn(){return C.fd==='on'&&S.tab==='dep'&&S.dg===0&&!actOn()}   // 限时充值返利生效时不显示领取选择
 function fdBonus(a){var v=0;FD_TIERS.forEach(function(x){if(a>=x[0])v=x[1]});return v}   // 匹配 ≥ 档位金额的最高一档，低于最低档 = 0
-function giftOf(a){var cur=methods()[S.dm]; if(!a||!cur||cur.tag!=='give') return 0; var v=a*DEP_RATIO/100; return depMax()>0?Math.min(v,depMax()):v}   // 方式赠送金额 = 金额 × 优惠比例（有每日上限时封顶）
+function giftOf(a){var cur=methods()[S.dm]; if(!a||!cur||cur.tag!=='give') return 0;if(actOn()&&S.optin) return 0; var v=a*DEP_RATIO/100; return depMax()>0?Math.min(v,depMax()):v}   // 方式赠送金额 = 金额 × 优惠比例（有每日上限时封顶）
 function fdOf(a){return fdOn()&&S.fdClaim?fdBonus(a):0}   // 开关打开且达到最低档才有首笔奖励
 function quickBonus(q){return giftOf(q)+fdOf(q)}   // 快捷金额第二行：本次可得奖励合计（方式赠送 + 首笔奖励）   // optin：限时充值返利「参加」勾选，UAT 默认勾选
 var NG_QUICK=[10,20,50,100,1000,5000], NG_LIMIT=[1,500000];   // 第二个大类 NewGPay：存款按 NGC 计（1 NGC = 1 R$），示例取自 UAT
@@ -528,7 +528,7 @@ function renderDep(){
   var list=ms.map(function(m,i){
     return '<div class="pix-button-wrap"><div class="deposit-channel-btn'+(i===S.dm?'':' deposit-channel-btn--inactive')+'" onclick="pickDm('+i+')">'+m.name+'</div>'+badgeHtml(depBadge(m),'deposit-channel-badge')+'</div>';
   }).join('');
-  var act=!!cur.act;
+  var act=!!cur.act, actQ=act&&S.optin;   // 限时生效：勾选参加时用限时档位；取消勾选时恢复方式赠送显示
   var anyB=DEP_QUICK.some(function(q){return quickBonus(q)>0});   // 有一个按钮有奖励，全部按钮统一拉高
   var quick=DEP_QUICK.map(function(q){
     var qb=quickBonus(q);
@@ -541,7 +541,7 @@ function renderDep(){
       (S.optin?'<span class="deposit-cashback-badge">+'+x.rate+'%</span>':'')+
       '<span class="deposit-amount-option__value">'+fmt(x.amount)+' R$</span></button>';
   }
-  if(act){
+  if(actQ){
     var hot=ACT_TIERS.filter(function(x){return x.hot}), reg=ACT_TIERS.filter(function(x){return !x.hot}), rows='';
     for(var i=0;i<hot.length;i+=2) rows+='<div class="deposit-hot-options__row">'+hot.slice(i,i+2).map(actOpt).join('')+'</div>';
     quick='<div class="deposit-amount-options">'+(rows?'<div class="deposit-hot-options">'+rows+'</div>':'')+'<div class="deposit-regular-options">'+reg.map(actOpt).join('')+'</div></div>';
@@ -557,7 +557,7 @@ function renderDep(){
         '<p class="deposit-receive-preview__hint"><img class="deposit-receive-preview__hint-icon" src="'+UI.actHint+'">'+t('actHintTxt').replace('{n}',ACT_AUDIT)+'</p></div>':'')+
       '<div class="deposit-amount-field'+(S.damt?' has-val':'')+'"><label>R$</label><input id="damt" inputmode="decimal" placeholder="'+fmt(DEP_LIMIT[0])+'-'+fmt(DEP_LIMIT[1])+'" value="'+S.damt+'"'+(C.dcustom==='off'&&S.dm===0?' readonly':'')+' oninput="S.damt=this.value;'+'render();var el=document.getElementById(\'damt\');el.focus();el.setSelectionRange(el.value.length,el.value.length)'+'"><button class="dep-clear" onclick="clearAmt(\'dep\')"><img src="'+UI.depClear+'"></button>'+
         (ex>0?'<span class="deposit-extra-hint"><span class="deposit-extra-hint__label">'+t('actExtra')+'</span><span class="deposit-extra-hint__value">+'+fmt(ex)+'</span></span>':'')+'</div>'+
-      (act?quick:(anyB?'<div class="dq-head"><span>'+t('quickTitle')+'</span><span class="dq-head__legend">'+t('bonusTotal')+'</span></div>':'')+'<div class="amount-button-grid'+(anyB?' amount-button-grid--tall':'')+'" id="dquick">'+quick+'</div>'+bonusCard(cur,amt))+
+      (actQ?quick:(anyB?'<div class="dq-head"><span>'+t('quickTitle')+'</span><span class="dq-head__legend">'+t('bonusTotal')+'</span></div>':'')+'<div class="amount-button-grid'+(anyB?' amount-button-grid--tall':'')+'" id="dquick">'+quick+'</div>'+bonusCard(cur,amt))+
       (act?'<div class="deposit-rebate-section">'+
         (S.optin?'<div class="deposit-rebate-offer"><p class="deposit-rebate-offer__title">'+t('actTitle')+'</p><p class="deposit-rebate-offer__label">'+t('actLabel')+'</p>'+
           '<div class="deposit-rebate-offer__timer"><img class="deposit-rebate-offer__icon" src="'+UI.actStopwatch+'"><div class="deposit-rebate-offer__digits" id="actDigits">'+actDigitsHtml()+'</div></div></div>':'')+
@@ -692,7 +692,7 @@ function renderData(){
       ['方式说明','无','<b>新增</b>，显示在方式按钮下方：当前方式的说明（白字，原样换行）；未填写不显示'],
       ['Wallet 大类（NewGPay）','NewGPay 是存款渠道之一','切到 Wallet 页签后显示该大类下的方式（NewGPay）；方式按钮下方沿用现有 NewGPay 钱包卡片（NGC 余额、购买 NGC、1 NGC = 1 R$、教程），金额按 NGC 输入，其余结构不变'],
       ['金额输入框','都能自己输入金额','当前方式不允许输入金额时，输入框只读，只能点快捷金额选择'],
-      ['快捷金额标题行','无','<b>新增</b>，有奖励时在快捷金额上方显示：左「Escolha o valor」，右黄字「+ bônus total」（说明第二行是奖励合计）；没有任何奖励时不显示'],
+      ['快捷金额标题行','无','<b>新增</b>，有奖励时在快捷金额上方显示：左「Escolha o valor」，右橙字「+ bônus total」（说明第二行是奖励合计）；没有任何奖励时不显示'],
       ['快捷金额按钮','右上角按渠道显示 +N% 角标','<b>去掉右上角角标</b>，改为两行：第一行「R$ {金额}」，第二行橙字「+R$ {该金额本次可得奖励合计}」= 方式赠送 + 首笔奖励（开关打开且达到档位时）；合计为 0 不显示第二行。只要有一个按钮显示第二行，<b>全部按钮统一拉高</b>。卡片样式与取款页统一，见下方「快捷金额卡片（充提统一）」'],
       ['奖励卡片','无','<b>新增</b>，快捷金额下方，列出本次充值的奖励，见「二、奖励卡片」；方式没有赠送且不显示首笔奖励时不显示'],
       ['结算栏','「Você recebe」+「Bônus incluído（问号）」两行','<b>只留「Você recebe」一行，金额放大</b>：R$ {充值金额 + 方式赠送 + 首笔奖励}；奖励明细改在奖励卡片里看'],
@@ -700,7 +700,7 @@ function renderData(){
     ]);
     h+='<h3>二、奖励卡片</h3><div class="blk">标题「{n} bônus neste depósito」，n = 本次实际能拿到的奖励项数；一项都没有时显示「Sem bônus neste depósito」。</div>'+tb(['行','显示条件','右侧金额','下方小字'],[
       ['方式赠送：币堆图标 +「{优惠比例}% em todo depósito」+ 问号','当前方式标签为赠送','+R$ {充值金额 × 优惠比例}（有每日最高优惠时封顶）；未选金额不显示','点问号展开：配置了每日最高优惠时先显示「Bônus máximo diário」，再显示提现所需流水'],
-      ['首笔奖励：礼物图标 +「Bônus do 1º depósito」+ 开关','首笔充值活动「是否在充值页展示金额 = 是」且会员符合条件（见「五」）','开关打开且达到档位：黄字 +R$ {档位奖励}；关闭或低于最低档：灰字 R$ 0,00','打开：「Aposta {n}× (incl. depósito)」；关闭：「Não receber」；低于最低档：「A partir de R$ {最低档金额}」，开关置灰不能打开']
+      ['首笔奖励：礼物图标 +「Bônus do 1º depósito」+ 开关','首笔充值活动「是否在充值页展示金额 = 是」且会员符合条件（见「五」）','开关打开且达到档位：橙字 +R$ {档位奖励}；关闭或低于最低档：灰字 R$ 0,00','打开：「Aposta {n}× (incl. depósito)」；关闭：「Não receber」；低于最低档：「A partir de R$ {最低档金额}」，开关置灰不能打开']
     ]);
     h+='<ul><li>开关默认打开，每次进入充值页重置为打开；切换后快捷金额第二行、卡片金额、结算栏「Você recebe」同步变化。</li><li>输入或选择金额后卡片实时更新。</li></ul>';
     h+='<h3>三、角标规则</h3>';
@@ -710,7 +710,7 @@ function renderData(){
       ['无','不显示']
     ]);
     h+='<h4>方式按钮</h4>'+tb(['当前方式','方式按钮角标'],[
-      ['限时充值返利生效中','活动里该方式配置的角标文案；未配置时按方式标签显示（快捷金额沿用活动现有显示）'],
+      ['限时充值返利生效中','活动里该方式配置的角标文案；未配置时按方式标签显示（勾选参加时快捷金额、结算栏沿用活动现有显示，只发限时返利；取消勾选时恢复方式赠送显示，快捷金额第二行、奖励卡片方式赠送行、结算栏按方式赠送计算，只发方式赠送）'],
       ['标签 = 赠送','+{标签值}%'],
       ['标签 = 推荐','推荐文案（运营自定义）'],
       ['标签 = 无','不显示']

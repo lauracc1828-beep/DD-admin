@@ -90,7 +90,7 @@ td.wrap{white-space:normal}
 <body>
 <div class="page">
 <h1>【站点/H5】充值活动 · 首笔充值支持在充值页展示奖励</h1>
-<div class="meta"><span>入口：福利中心 › 活动列表(新) › 充值；H5 充值页；H5 首笔充值活动页</span></div>
+<div class="meta"><span>入口：福利中心 › 活动列表(新) › 充值；H5 充值页、取款页；H5 首笔充值活动页</span></div>
 
 <!-- ================= 一、后台 ================= -->
 <div class="card">
@@ -110,7 +110,7 @@ td.wrap{white-space:normal}
 <thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td>是否在充值页展示金额</td><td class="wrap">单选，必填：是 / 否，默认「否」；已有的首笔充值活动均为「否」。活动条件切换为单笔 / 累计 / 连续天数时隐藏，按「否」保存。活动进行中可修改，保存后充值页按新值显示。</td></tr>
-<tr><td>字段说明（ⓘ）</td><td class="wrap">选择「是」：客户端充值页的快捷金额显示对应的首笔奖励金额，并显示「领取 / 不领取奖励」选项，会员选择不领取时该笔首笔充值不发放奖励。<br>选择「否」：充值页不显示首笔奖励和领取选项，首笔奖励按活动规则正常发放。</td></tr>
+<tr><td>字段说明（ⓘ）</td><td class="wrap">选择「是」：客户端充值页的快捷金额显示对应的首笔奖励金额，并在奖励卡片显示首笔奖励开关，会员关闭开关（不领取）时该笔首笔充值不发放奖励。<br>选择「否」：充值页不显示首笔奖励和开关，首笔奖励按活动规则正常发放。</td></tr>
 <tr><td>开启校验</td><td class="wrap">以下两种操作时校验：① 开启一个「是」的首笔充值活动；② 进行中的首笔充值活动把该字段改为「是」后保存。已有其他开启中的「是」活动时拦截，提示「已有开启中的首笔充值活动在充值页展示金额（活动ID：{ID}），请先关闭该活动或将其改为「否」」。</td></tr>
 <tr><td>规则说明（系统默认）</td><td class="wrap">「是」时在第 1 条后插入新的第 2 条：「可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励」；原第 2~5 条顺延为第 3~6 条。「否」时不显示该条。规则说明选「自定义」时不自动插入。</td></tr>
 </tbody>
@@ -128,13 +128,58 @@ td.wrap{white-space:normal}
 <div class="card">
 <h2>二、H5：充值页</h2>
 <table>
-<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
+<thead><tr><th style="width:24%">位置</th><th>现状</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>金额输入框下方</td><td>新增一行系统赠送说明，按配置自动生成；运营填写的支付方式说明保持不变</td></tr>
-<tr><td>快捷金额角标</td><td>选「领取」时，在原有「+{标签值}%」前加上首笔奖励金额，如「+8,00 +10%」</td></tr>
-<tr><td>快捷金额下方</td><td>新增首笔奖励领取选择：「Receber bônus do primeiro depósito」/「Não receber bônus do primeiro depósito」</td></tr>
-<tr><td>结算栏</td><td>选「领取」且达到最低档时，「Bônus incluído」下方新增一行「Bônus do primeiro depósito +{首笔奖励}」，「Você recebe」加上首笔奖励</td></tr>
-<tr><td>限时充值返利生效时</td><td>不显示首笔领取选择和系统赠送说明</td></tr>
+<tr><td>快捷金额标题行</td><td>无</td><td>新增，快捷金额上方：左「Escolha o valor」，右橙字「+ bônus total」；有任一按钮显示奖励时才显示</td></tr>
+<tr><td>快捷金额按钮</td><td>右上角「+{标签值}%」角标</td><td>去掉角标，改两行：「R$ {金额}」+ 橙字「+R$ {该金额本次可得奖励合计}」</td></tr>
+<tr><td>快捷金额下方</td><td>无</td><td>新增奖励卡片：方式赠送行、首笔奖励行（带开关）</td></tr>
+<tr><td>结算栏</td><td>「Você recebe」+「Bônus incluído（问号）」两行</td><td>只留「Você recebe」一行，金额放大；奖励明细改在奖励卡片里看</td></tr>
+<tr><td>充值按钮</td><td>「Recarregar agora」</td><td>选了金额后改为「Depositar R$ {金额}」；未选金额不变</td></tr>
+</tbody>
+</table>
+<p class="rest">其余不变。限时充值返利生效时的显示见下方补充说明。</p>
+
+<h3>补充说明</h3>
+<table>
+<thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>快捷金额第二行</td><td class="wrap">奖励合计 = 方式赠送 + 首笔奖励。方式赠送 = 按钮金额 × 当前方式优惠比例（配置了每日最高优惠时不超过该金额），只有方式标签为「赠送」时有；首笔奖励 = 首笔奖励开关打开时，按钮金额匹配到的首笔档位（≥ 档位金额的最高一档）奖励，低于最低档为 0。合计为 0 时不显示第二行；只要有一个按钮显示第二行，全部按钮统一拉高。</td></tr>
+<tr><td>奖励卡片</td><td class="wrap">标题「{n} bônus neste depósito」，n = 本次实际能拿到的奖励项数；一项都没有时显示「Sem bônus neste depósito」。方式没有赠送、且不显示首笔奖励行时，不显示卡片。输入或选择金额后实时更新；未输入金额时各行不显示金额。</td></tr>
+<tr><td>方式赠送行</td><td class="wrap">当前方式标签为「赠送」时显示：币堆图标 +「{优惠比例}% em todo depósito」+ 问号，右侧「+R$ {方式赠送}」。点问号在行下展开提现所需流水「Requisito de apostas para saque: {n}× o valor do bônus」，配置了每日最高优惠时上面多一行「Bônus máximo diário: R$ {上限}」；再点收起。</td></tr>
+<tr><td>首笔奖励行显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账；④ 当前不处于限时充值返利生效状态。未登录不显示。</td></tr>
+<tr><td>首笔奖励开关</td><td class="wrap">礼物图标 +「Bônus do 1º depósito」+ 金额 + 开关。每次进入充值页默认打开；打开 = 领取首笔奖励，关闭 = 不领取。<br>
+① 打开且达到最低档：橙字「+R$ {档位奖励}」，下方小字为稽核要求，本金+赠送 =「Aposta {n}× (incl. depósito)」，赠送部分 =「Aposta {n}× (excl. depósito)」，{n} 取活动稽核倍数；<br>
+② 关闭：灰字「R$ 0,00」，下方小字「Não receber」；<br>
+③ 输入金额低于最低档：灰字「R$ 0,00」，开关置灰不能点，下方小字「A partir de R$ {最低档金额}」；金额达到最低档后恢复为会员之前的选择；<br>
+④ 未输入金额：不显示金额，开关打开时小字为「稽核要求 · A partir de R$ {最低档金额}」。<br>
+切换开关后，快捷金额第二行、卡片标题、结算栏「Você recebe」同步变化。</td></tr>
+<tr><td>结算栏</td><td class="wrap">「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励，金额写作「R$ 118,00」，字号 .44rem 粗体（与取款页一致）。</td></tr>
+<tr><td>限时充值返利生效时</td><td class="wrap">生效 = 限时充值返利倒计时内，且当前选中的支付方式在活动的生效支付方式里（沿用现有判断）。<br>
+① 勾选参加（默认）：方式角标、快捷金额、结算栏沿用限时充值返利现有显示，不显示快捷金额标题行和奖励卡片；到账只发限时返利，不发方式赠送。<br>
+② 取消勾选：恢复方式赠送——快捷金额第二行、奖励卡片的方式赠送行、结算栏「Você recebe」按方式赠送计算；到账发方式赠送，不发限时返利。首笔奖励行仍不显示。<br>
+③ 切换到不在生效范围的支付方式：按该方式正常显示（方式赠送、首笔奖励行照常）。<br>
+限时生效期间充值页不展示首笔奖励，到账后首笔奖励按活动规则照发。</td></tr>
+</tbody>
+</table>
+
+<div class="fig">
+<div class="fig-cap"><b>修改：</b>快捷金额、奖励卡片、结算栏 · <b>位置：</b>充值页（示例：首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍；PIX 标签赠送、优惠比例 10%）</div>
+<div class="fig-row">
+  <div><img class="shot" src="fig-opt-dep-on.png" alt="充值页：开关打开" style="width:260px"><div class="fig-sub">开关打开，输入 100：第二行 +R$ 18,00（10,00 + 8,00），Você recebe R$ 118,00</div></div>
+  <div><img class="shot" src="fig-opt-dep-off.png" alt="充值页：开关关闭" style="width:260px"><div class="fig-sub">开关关闭：只算方式赠送，Você recebe R$ 110,00</div></div>
+  <div><img class="shot" src="fig-opt-dep-below.png" alt="充值页：低于最低档" style="width:260px"><div class="fig-sub">输入 20，低于最低档 50：开关置灰，提示起领金额</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 三、H5 取款页 ================= -->
+<div class="card">
+<h2>三、H5：取款页</h2>
+<table>
+<thead><tr><th style="width:24%">位置</th><th>现状</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td>快捷金额按钮</td><td>只显示提款返现角标</td><td>新增显示提款手续费：固额档在金额下方一行「-R$ {金额} taxa」，比例档在按钮右上角「-{比例}% taxa」</td></tr>
+<tr><td>结算栏「Você recebe」</td><td>普通字号，写作「98,00 R$」</td><td>与充值页一致：.44rem 粗体，写作「R$ 98,00」</td></tr>
 </tbody>
 </table>
 <p class="rest">其余不变。</p>
@@ -143,83 +188,112 @@ td.wrap{white-space:normal}
 <table>
 <thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td>领取选择显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账；④ 当前不处于限时充值返利生效状态。未登录不显示。</td></tr>
-<tr><td>领取选择</td><td class="wrap">两项单选，只针对首笔奖励，每次进入充值页默认选中「Receber bônus do primeiro depósito」。领取项下方显示稽核要求，按活动稽核方式：本金+赠送 =「Requisito de aposta: {n}× (Incluindo valor principal)」；赠送部分 =「Requisito de aposta: {n}× (Excluindo valor principal)」，{n} 取活动稽核倍数。稽核要求下方再显示一行「Depósitos abaixo de R$ {最低档金额} não recebem bônus」，{最低档金额} 取活动奖励配置中最小的充值金额。</td></tr>
-<tr><td>系统赠送说明</td><td class="wrap">
-  只在显示首笔领取选择时出现，不显示领取选择时（无活动、本周期首笔已完成、限时充值返利生效等）不显示。位置：金额输入框下方、快捷金额上方，前面带 ⓘ 图标。按当前支付方式和领取选择自动生成：<br>
-  ① 选「领取」，方式标签为「赠送」：「Bônus de {优惠比例}% em cada depósito, e mais até R$ {最高档奖励} de bônus no primeiro depósito」；<br>
-  ② 选「不领取」，方式标签为「赠送」：「Bônus de {优惠比例}% em cada depósito」；<br>
-  ③ 选「领取」，方式标签为推荐 / 无：「Bônus de até R$ {最高档奖励} no primeiro depósito」；<br>
-  ④ 选「不领取」，方式标签为推荐 / 无：不显示。<br>
-  {最高档奖励} 取活动奖励配置中金额最大一档的奖励；切换支付方式、切换领取选择时实时更新。
-</td></tr>
-<tr><td>快捷金额角标（选「领取」）</td><td class="wrap">首笔奖励金额 = 按钮金额匹配到的首笔奖励档位（≥ 档位金额的最高一档）的奖励金额，显示在原有方式赠送角标前，如「+8,00 +10%」。按钮金额低于最低档时只显示方式赠送角标；方式没有赠送时只显示首笔奖励金额；两者都没有不显示。</td></tr>
-<tr><td>结算栏（选「领取」）</td><td class="wrap">「Bônus incluído」仍为支付方式赠送（带规则问号）；下方新增「Bônus do primeiro depósito +{首笔奖励}」，按输入金额匹配档位，不显示规则问号，低于最低档时不显示该行。「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励。</td></tr>
+<tr><td>快捷金额手续费</td><td class="wrap">按按钮金额所在的提现手续费档位显示；未配置手续费、不在任何档位、或该档为 0 时不显示。比例角标贴在按钮右上角内侧（右上、左下圆角，淡橙底 rgba(230,150,27,.18) 橙字），固额第二行为橙字。只要有一个按钮显示手续费，全部按钮统一拉高。提款返现角标仍为浮出按钮的「+{比例}%」橙底角标。</td></tr>
+<tr><td>手续费与返现互斥</td><td class="wrap">同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时两者都已配置，提示「提款手续费与提款返现不能同时配置，请先关闭其中一项」，不保存。</td></tr>
 </tbody>
 </table>
 
 <div class="fig">
-<div class="fig-cap"><b>新增：</b>系统赠送说明、首笔奖励领取选择、结算栏首笔奖励行 · <b>位置：</b>充值页（示例：首笔档位 50→3 / 100→8 / 500→50 / 1000→120；PIX 优惠比例 10%）</div>
+<div class="fig-cap"><b>修改：</b>快捷金额手续费、结算栏金额 · <b>位置：</b>取款页（示例：PIX 手续费 0–100,00 固额 2,00，100,01 以上比例 1,5%）</div>
 <div class="fig-row">
-  <div><img class="shot" src="fig-deposit-claim.png" alt="充值页：选领取" style="width:300px"><div class="fig-sub">选「领取」，输入 200：角标为首笔奖励 + 方式赠送；结算栏两行赠送</div></div>
-  <div><img class="shot" src="fig-deposit-noclaim.png" alt="充值页：选不领取" style="width:300px"><div class="fig-sub">选「不领取」：赠送说明只写方式赠送，角标、结算栏同现网</div></div>
+  <div><img class="shot" src="fig-opt-wd-fee.png" alt="取款页：快捷金额手续费" style="width:260px"><div class="fig-sub">固额档「-R$ 2,00 taxa」、比例档「-1,5% taxa」</div></div>
 </div>
 </div>
 </div>
 
-<!-- ================= 三、H5 活动页 ================= -->
+<!-- ================= 四、充提快捷金额卡片统一 ================= -->
 <div class="card">
-<h2>三、H5：首笔充值活动页</h2>
+<h2>四、H5：充值页、取款页快捷金额卡片统一</h2>
+<table>
+<thead><tr><th style="width:24%">项目</th><th>统一后</th></tr></thead>
+<tbody>
+<tr><td>排列</td><td class="wrap">每行 3 个，横竖间距 .2rem；取款页有浮出的返现角标时行距 .28rem，避免压到上一行</td></tr>
+<tr><td>尺寸</td><td class="wrap">高 .88rem；有第二行或手续费角标时全部 1.16rem；圆角 .16rem；金额 .28rem，第二行 .22rem</td></tr>
+<tr><td>未选中</td><td class="wrap">深色底 rgb(23,22,22)、边框 rgb(51,47,28)、金额白字</td></tr>
+<tr><td>选中</td><td class="wrap">亮黄边框 rgb(247,251,68)、淡黄底、金额亮黄字</td></tr>
+<tr><td>第二行</td><td class="wrap">选中和未选中都为橙色 #E6961B（充提页奖励、手续费的橙色统一用现网返现角标的橙色）</td></tr>
+<tr><td>交互</td><td class="wrap">点按钮选中并填入输入框；输入的金额与某个按钮相同时，该按钮自动显示为选中</td></tr>
+</tbody>
+</table>
+<div class="fig">
+<div class="fig-row">
+  <div><img class="shot" src="fig-opt-wd-give.png" alt="取款页：卡片统一" style="width:260px"><div class="fig-sub">取款页提款返现：卡片样式与充值页一致，返现保持 +5% 角标</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 五、H5 活动页 ================= -->
+<div class="card">
+<h2>五、H5：首笔充值活动页</h2>
 <table>
 <thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>中间提示</td><td>本周期首笔充值选择了「不领取」时，改为「本期首充已选择不领取奖励」</td></tr>
+<tr><td>中间提示</td><td>本周期首笔充值下单时关闭了首笔奖励开关（不领取），改为「本期首充已选择不领取奖励」</td></tr>
 <tr><td>活动规则</td><td>规则说明为系统默认且「是否在充值页展示金额 = 是」时，显示新增的第 2 条（见一、后台）</td></tr>
 </tbody>
 </table>
-<p class="rest">其余不变。选择「不领取」后：可领取 R$0,00，领取按钮不可点，不进入待领取页；周期重置后恢复为正常提示。</p>
+<p class="rest">其余不变。不领取后：可领取 R$0,00，领取按钮不可点，不进入待领取页；周期重置后恢复为正常提示。</p>
 
 <div class="fig">
-<div class="fig-cap"><b>修改：</b>选择不领取后的提示、活动规则第 2 条 · <b>位置：</b>首笔充值活动页 › 可领取金额下方、活动规则</div>
-<img class="shot" src="fig-activity-optout.png" alt="活动页：选择不领取后" style="width:300px">
+<div class="fig-cap"><b>修改：</b>不领取后的提示、活动规则第 2 条 · <b>位置：</b>首笔充值活动页 › 可领取金额下方、活动规则</div>
+<img class="shot" src="fig-activity-optout.png" alt="活动页：不领取后" style="width:300px">
 </div>
 </div>
 
-<!-- ================= 四、发放规则 ================= -->
+<!-- ================= 六、发放规则 ================= -->
 <div class="card">
-<h2>四、发放规则</h2>
-<p>首笔奖励与支付方式赠送叠加发放：「领取 / 不领取」只决定是否发首笔奖励，支付方式赠送按现有规则照发。</p>
+<h2>六、发放规则</h2>
+<h3>叠加关系</h3>
 <table>
-<thead><tr><th style="width:40%">充值页显示领取选择时 · 会员选择</th><th>首笔充值奖励</th><th>支付方式赠送</th></tr></thead>
+<thead><tr><th style="width:40%">组合</th><th>关系</th></tr></thead>
 <tbody>
-<tr><td>领取，且达到最低档</td><td>发</td><td>发</td></tr>
-<tr><td>领取，未拿到首笔奖励</td><td>不发</td><td>发</td></tr>
-<tr><td>不领取</td><td>不发</td><td>发</td></tr>
+<tr><td>支付方式赠送 + 充值活动（首笔、单笔、累计、连续）</td><td>叠加，各自按规则发</td></tr>
+<tr><td>支付方式赠送 + 限时充值返利</td><td>不叠加：限时生效且勾选参加时只发限时返利；取消勾选时只发方式赠送</td></tr>
+<tr><td>充值活动 + 限时充值返利</td><td>叠加，充值活动按活动规则照发</td></tr>
 </tbody>
 </table>
 <ul>
-<li>会员的选择随充值订单记录，以下单时的选择为准。本周期首笔 = 本周期第一笔到账记录，按该笔订单的选择处理。</li>
+<li>是否参加限时充值返利随充值订单记录，以下单时为准；参加了的订单到账后不补发方式赠送，到账时限时活动已结束的处理沿用限时活动现有规则。</li>
+<li>参加限时充值返利的订单不占方式赠送的每日最高优惠额度。</li>
+</ul>
+<h3>首笔奖励开关</h3>
+<p>首笔奖励与支付方式赠送叠加发放：首笔奖励开关只决定是否发首笔奖励，支付方式赠送按现有规则照发。</p>
+<table>
+<thead><tr><th style="width:40%">充值页显示首笔奖励行时 · 开关状态</th><th>首笔充值奖励</th><th>支付方式赠送</th></tr></thead>
+<tbody>
+<tr><td>打开（领取），且达到最低档</td><td>发</td><td>发</td></tr>
+<tr><td>打开（领取），未拿到首笔奖励</td><td>不发</td><td>发</td></tr>
+<tr><td>关闭（不领取）</td><td>不发</td><td>发</td></tr>
+</tbody>
+</table>
+<ul>
+<li>开关状态随充值订单记录，以下单时的状态为准。本周期首笔 = 本周期第一笔到账记录，按该笔订单的状态处理。</li>
 <li>「领取，未拿到首笔奖励」包括：充值金额低于最低档；到账时活动已关闭或不在活动时间内；该订单到账时本周期首笔已由其他到账记录占用。</li>
-<li>选择「不领取」或金额低于最低档，该笔仍为本周期首笔，本周期后续充值不再获得首笔奖励。</li>
+<li>关闭开关或金额低于最低档，该笔仍为本周期首笔，本周期后续充值不再获得首笔奖励。</li>
 <li>后台人工存入不经过充值页，按「领取」处理。</li>
 </ul>
 </div>
 
-<!-- ================= 五、文案 ================= -->
+<!-- ================= 七、文案 ================= -->
 <div class="card">
-<h2>五、中葡文案</h2>
+<h2>七、中葡文案</h2>
 <table>
 <thead><tr><th style="width:22%">位置</th><th>中文</th><th>葡语</th></tr></thead>
 <tbody>
-<tr><td>充值页 · 赠送说明（选领取）</td><td>每笔充值赠送 {n}%，首笔充值再加送最高 R$ {x}</td><td>Bônus de {n}% em cada depósito, e mais até R$ {x} de bônus no primeiro depósito</td></tr>
-<tr><td>充值页 · 赠送说明（选不领取）</td><td>每笔充值赠送 {n}%</td><td>Bônus de {n}% em cada depósito</td></tr>
-<tr><td>充值页 · 赠送说明（方式无赠送）</td><td>首笔充值赠送最高 R$ {x}</td><td>Bônus de até R$ {x} no primeiro depósito</td></tr>
-<tr><td>充值页 · 领取选项</td><td>领取首笔充值奖励</td><td>Receber bônus do primeiro depósito</td></tr>
-<tr><td>充值页 · 领取选项说明（本金+赠送）</td><td>投注要求：{n} 倍（含本金）</td><td>Requisito de aposta: {n}× (Incluindo valor principal)</td></tr>
-<tr><td>充值页 · 领取选项说明（赠送部分）</td><td>投注要求：{n} 倍（不含本金）</td><td>Requisito de aposta: {n}× (Excluindo valor principal)</td></tr>
-<tr><td>充值页 · 领取选项说明（最低档）</td><td>充值低于 R$ {最低档金额} 不获得奖励</td><td>Depósitos abaixo de R$ {最低档金额} não recebem bônus</td></tr>
-<tr><td>充值页 · 不领取选项</td><td>不领取首笔充值奖励</td><td>Não receber bônus do primeiro depósito</td></tr>
-<tr><td>充值页 · 结算栏</td><td>首笔充值奖励</td><td>Bônus do primeiro depósito</td></tr>
+<tr><td>充值页 · 快捷金额标题</td><td>选择金额</td><td>Escolha o valor</td></tr>
+<tr><td>充值页 · 快捷金额标题右侧</td><td>+ 奖励合计</td><td>+ bônus total</td></tr>
+<tr><td>充值页 · 奖励卡片标题</td><td>本次送 {n} 项</td><td>{n} bônus neste depósito</td></tr>
+<tr><td>充值页 · 奖励卡片标题（无奖励）</td><td>本次没有奖励</td><td>Sem bônus neste depósito</td></tr>
+<tr><td>充值页 · 方式赠送行</td><td>每笔充值送 {n}%</td><td>{n}% em todo depósito</td></tr>
+<tr><td>充值页 · 方式赠送问号</td><td>每日最高赠送</td><td>Bônus máximo diário</td></tr>
+<tr><td>充值页 · 方式赠送问号</td><td>提现所需流水：赠送金额的 {n} 倍</td><td>Requisito de apostas para saque: {n}× o valor do bônus</td></tr>
+<tr><td>充值页 · 首笔奖励行</td><td>首笔充值奖励</td><td>Bônus do 1º depósito</td></tr>
+<tr><td>充值页 · 首笔奖励说明（本金+赠送）</td><td>投注 {n} 倍（含本金）</td><td>Aposta {n}× (incl. depósito)</td></tr>
+<tr><td>充值页 · 首笔奖励说明（赠送部分）</td><td>投注 {n} 倍（不含本金）</td><td>Aposta {n}× (excl. depósito)</td></tr>
+<tr><td>充值页 · 首笔奖励说明（关闭）</td><td>不领取</td><td>Não receber</td></tr>
+<tr><td>充值页 · 首笔奖励说明（低于最低档）</td><td>满 R$ {最低档金额} 可领</td><td>A partir de R$ {最低档金额}</td></tr>
+<tr><td>充值页 · 充值按钮（已选金额）</td><td>充值 R$ {金额}</td><td>Depositar R$ {金额}</td></tr>
+<tr><td>取款页 · 快捷金额手续费</td><td>手续费</td><td>taxa</td></tr>
 <tr><td>活动页 · 中间提示</td><td>本期首充已选择不领取奖励</td><td>Você optou por não receber o bônus deste primeiro depósito</td></tr>
 <tr><td>活动规则 · 第 2 条</td><td>可在充值页选择是否领取本奖励，选择不领取则本次首笔充值不发放奖励</td><td>Na página de depósito, você pode escolher se deseja receber este bônus; se optar por não receber, o bônus deste primeiro depósito não será concedido</td></tr>
 </tbody>
