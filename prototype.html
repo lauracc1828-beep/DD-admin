@@ -370,6 +370,20 @@ select.fs.ph{color:#bfbfbf}
 .aa-req-star{color:#ff4d4f;margin-right:2px;display:none}
 .aa-req-star.show{display:inline}
 .aa-err{color:#ff4d4f;font-size:12px;line-height:1.5;margin-top:6px;display:none}
+/* 红包雨（神秘矿场）专属 */
+.rr-wave-hd{display:flex;align-items:center;gap:8px;font-size:12px;color:#8c8c8c;margin-bottom:6px}
+.rr-wave-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rr-btn{width:24px;height:24px;border:1px solid #d9d9d9;border-radius:4px;background:#fff;cursor:pointer;font-size:14px;line-height:22px;padding:0;color:#595959}
+.rr-btn.pri{background:#1677ff;border-color:#1677ff;color:#fff}
+.rr-btn:disabled{opacity:.4;cursor:not-allowed}
+.rr-link{color:#ff4d4f;font-size:12px;cursor:pointer;margin-left:16px}
+.rr-grid{display:grid;grid-template-columns:repeat(2,220px);column-gap:36px;row-gap:10px}
+.rr-grid label{display:block;font-size:12px;color:rgba(0,0,0,.65);margin-bottom:4px}
+.rr-grid .fin{width:100%;box-sizing:border-box}
+.rr-thr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:rgba(0,0,0,.65)}
+.rr-tier-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rr-tier-row .fin{width:130px}
+.rr-tier-row .fin:disabled{background:#f5f5f5;color:rgba(0,0,0,.25)}
 .aa-err.show{display:block}
 /* ── 活动 新建/编辑/查看 弹窗：整体字号缩小一号 + 行距对齐 ── */
 #m-add-activity .aa-fl,#m-view-activity .aa-fl,#m-view-member .aa-fl{font-size:12px}
@@ -1816,7 +1830,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
         <div style="background:#fff;padding:12px 20px;border-bottom:1px solid #f0f0f0">
           <div class="filter-row" style="margin-bottom:0">
             <div class="filter-item"><span class="filter-label">活动分类：</span><select class="f-select"><option>全部</option><option>综合</option><option>存款</option></select></div>
-            <div class="filter-item"><span class="filter-label">活动类型：</span><select class="f-select"><option>全部</option><option>神秘彩金</option><option>签到</option><option>救援金</option><option>会员答谢</option><option>充值</option></select></div>
+            <div class="filter-item"><span class="filter-label">活动类型：</span><select class="f-select"><option>全部</option><option>神秘彩金</option><option>签到</option><option>救援金</option><option>会员答谢</option><option>充值</option><option>红包雨</option></select></div>
             <div class="filter-item"><span class="filter-label">活动名称：</span><input class="f-input" placeholder="请输入" style="min-width:130px"></div>
             <div class="filter-item"><span class="filter-label">活动状态：</span><select class="f-select" id="al-f-status"><option value="">全部</option><option value="draft">草稿</option><option value="pending">待生效</option><option value="running">进行中</option><option value="ended">已结束</option><option value="closed">已关闭</option></select></div>
             <button class="btn btn-white" style="margin-left:4px" onclick="alFilterReset()">重置</button>
@@ -1876,6 +1890,11 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
                 <tr id="chg-row-5" data-type="charge" data-status="running" data-idx="5" data-end="" data-start=""><td>8</td><td>7243</td><td>综合</td><td class="chg-name">每日单笔充值加赠</td><td>充值</td><td class="chg-cond">单笔充值</td>
                   <td>全部会员</td><td>1</td><td>永久</td><td>永久</td><td class="al-st"></td>
                   <td><label class="sw"><input type="checkbox" class="sw-input"><span class="sw-track"></span><span class="sw-knob"></span></label></td><td>admin001</td><td>2026-11-13 10:00:00</td>
+                  <td class="al-ops"></td>
+                </tr>
+                <tr data-type="redrain" data-status="running" data-idx="0" data-end="" data-start=""><td>9</td><td>7244</td><td>综合</td><td>神秘矿场</td><td>红包雨</td><td>赠送部分</td>
+                  <td>全部会员</td><td>1</td><td>永久</td><td>永久</td><td class="al-st"></td>
+                  <td><label class="sw"><input type="checkbox" class="sw-input"><span class="sw-track"></span><span class="sw-knob"></span></label></td><td>admin001</td><td>2026-12-19 10:00:00</td>
                   <td class="al-ops"></td>
                 </tr>
               </tbody>
@@ -2936,6 +2955,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
               <option value="mystery" selected>神秘彩金</option>
               <option value="member">会员答谢</option>
               <option value="charge">充值</option>
+              <option value="redrain">红包雨</option>
             </select>
           </div>
         </div>
@@ -3101,7 +3121,7 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
           </div>
         </div>
         <!-- 参与条件 -->
-        <div class="aa-fi" style="align-items:flex-start">
+        <div class="aa-fi" id="aa-participant-row" style="align-items:flex-start">
           <span class="aa-fl" style="line-height:22px;padding-top:0">参与条件：</span>
           <div class="aa-fc">
             <div class="radio-g" style="margin-bottom:6px">
@@ -3282,6 +3302,72 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
               </div>
               <div id="aa-charge-tier-list"></div>
               <div class="aa-err" id="err-charge-reward">请完整填写奖励配置</div>
+            </div>
+          </div>
+        </div>
+        <!-- ══ 红包雨（神秘矿场）专属配置区块 (仅活动类型=红包雨时显示) ══ -->
+        <div id="aa-redrain-sec" style="display:none">
+          <!-- 派奖次数 -->
+          <div class="aa-fi" id="rr-waves-row" style="align-items:flex-start">
+            <span class="aa-fl" style="line-height:22px;padding-top:0"><span class="aa-req-star show">*</span>派奖次数：</span>
+            <div class="aa-fc">
+              <div class="rr-wave-hd"><span style="width:130px">派奖时间</span><span style="width:120px">持续时间(分)</span><span class="rr-link" id="rr-fold" onclick="rrFold()">收缩</span></div>
+              <div id="rr-waves"></div>
+            </div>
+          </div>
+          <!-- 派奖设置 -->
+          <div class="aa-fi" style="align-items:flex-start">
+            <span class="aa-fl" style="line-height:22px;padding-top:0"><span class="aa-req-star show">*</span>派奖设置：</span>
+            <div class="aa-fc">
+              <div class="rr-grid">
+                <div><label>每波派奖上限(实际生效)</label><input class="fin" type="number" id="rr-wave-cap" value="0" placeholder="0"></div>
+                <div><label>每波派奖上限(前端展示)</label><input class="fin" type="number" id="rr-wave-cap-show" value="0" placeholder="0"></div>
+                <div><label>单红包上限(实际生效)</label><input class="fin" type="number" id="rr-pkt-cap" value="0" placeholder="0"></div>
+                <div><label>单红包上限(前端展示)</label><input class="fin" type="number" id="rr-pkt-cap-show" value="0" placeholder="0"></div>
+                <div><label>单用户每日领取上限次数</label><input class="fin" type="number" id="rr-daily-limit" value="0" placeholder="填0表示不限制"></div>
+              </div>
+            </div>
+          </div>
+          <!-- 派奖用户 -->
+          <div class="aa-fi" style="align-items:flex-start">
+            <span class="aa-fl" style="display:flex;align-items:center;justify-content:flex-end;line-height:22px;padding-top:0"><span class="aa-req-star show">*</span>派奖用户<span class="has-tip" style="margin-left:2px;font-size:13px;color:#8c8c8c">ⓘ<span class="tip-box"><div>1.奖励条件为"满足任意一个"、"必须全部满足"、"充值后领取"时，若不满足条件，则需满足条件后领取。</div><div>2.奖励条件为"无限制"时，则可以直接领取。</div></span></span>：</span>
+            <div class="aa-fc">
+              <div class="radio-g">
+                <label class="radio-item"><input type="radio" name="rr-user" value="any" onchange="rrUserChange()"> 满足任意一个</label>
+                <label class="radio-item"><input type="radio" name="rr-user" value="all" checked onchange="rrUserChange()"> 必须全部满足</label>
+                <label class="radio-item"><input type="radio" name="rr-user" value="none" onchange="rrUserChange()"> 无限制</label>
+                <label class="radio-item"><input type="radio" name="rr-user" value="deposit" onchange="rrUserChange()"> 充值后可领取</label>
+              </div>
+              <div class="rr-thr">
+                <span>充值：</span><input class="fin" type="number" id="rr-thr-dep" value="0" placeholder="充值金额" style="width:150px">
+                <span style="margin-left:12px">投注：</span><input class="fin" type="number" id="rr-thr-bet" value="0" placeholder="投注金额" style="width:150px">
+              </div>
+            </div>
+          </div>
+          <!-- 奖励类型 -->
+          <div class="aa-fi">
+            <span class="aa-fl">奖励类型：</span>
+            <div class="aa-fc">
+              <div class="radio-g">
+                <label class="radio-item"><input type="radio" name="rr-rtype" value="fixed" checked onchange="rrRenderTiers()"> 固定金额</label>
+                <label class="radio-item"><input type="radio" name="rr-rtype" value="random" onchange="rrRenderTiers()"> 随机金额</label>
+                <label class="radio-item"><input type="radio" name="rr-rtype" value="fixed-pct" onchange="rrRenderTiers()"> 固定比例</label>
+                <label class="radio-item"><input type="radio" name="rr-rtype" value="random-pct" onchange="rrRenderTiers()"> 随机比例</label>
+              </div>
+            </div>
+          </div>
+          <!-- 奖励金额 -->
+          <div class="aa-fi" style="align-items:flex-start">
+            <span class="aa-fl" style="display:flex;align-items:center;justify-content:flex-end;line-height:22px;padding-top:0"><span class="aa-req-star show">*</span>奖励金额<span class="has-tip" style="margin-left:2px;font-size:13px;color:#8c8c8c">ⓘ<span class="tip-box">选择盈亏后，在盈亏金额中，输入正数表示盈利，输入负数表示亏损。</span></span>：</span>
+            <div class="aa-fc">
+              <div class="radio-g" style="margin-bottom:8px">
+                <label class="radio-item"><input type="radio" name="rr-cond" value="charge" checked onchange="rrRenderTiers()"> 充值</label>
+                <label class="radio-item"><input type="radio" name="rr-cond" value="pnl" onchange="rrRenderTiers()"> 盈亏</label>
+                <label class="radio-item"><input type="radio" name="rr-cond" value="none" onchange="rrRenderTiers()"> 无限制</label>
+                <label class="radio-item"><input type="radio" name="rr-cond" value="bet" onchange="rrRenderTiers()"> 有效投注</label>
+              </div>
+              <div id="rr-time-row" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:rgba(0,0,0,.65)">选择时间：<select class="fs" style="width:120px"><option>历史</option><option>今日</option></select></div>
+              <div id="rr-tiers"></div>
             </div>
           </div>
         </div>
@@ -6848,7 +6934,8 @@ function actSecTab(el, tabId){
 var AL_TYPES={
   mystery:{label:'神秘彩金',mode:'single'},
   member:{label:'会员答谢',mode:'single'},
-  charge:{label:'充值',mode:'multi'}
+  charge:{label:'充值',mode:'multi'},
+  redrain:{label:'红包雨',mode:'single'}
 };
 var AL_STATUS={draft:'草稿',pending:'待生效',running:'进行中',ended:'已结束',closed:'已关闭'};
 var alCfAction=null, alCurRow=null;
@@ -6908,7 +6995,7 @@ function alView(tr){
 }
 function alEdit(tr){
   var t=tr.getAttribute('data-type'), i=parseInt(tr.getAttribute('data-idx'),10);
-  if(t==='charge') openEditCharge(i); else if(t==='member') openEditMember(); else openEditActivity(i);
+  if(t==='charge') openEditCharge(i); else if(t==='member') openEditMember(); else if(t==='redrain') openEditRedrain(); else openEditActivity(i);
 }
 // 复制：打开新增活动页并预填原活动配置；清空活动时间/显示时间；活动名称不变；保存后生成新活动
 function alCopy(tr){
@@ -7374,6 +7461,7 @@ function aaNameToggle(val){
     inp.disabled=true; inp.style.background='#f5f5f5';
     if(typeVal==='member') inp.value='会员答谢活动';
     else if(typeVal==='charge') inp.value=aaChargeDefaultName();
+    else if(typeVal==='redrain') inp.value='神秘矿场';
     else inp.value='神秘彩金活动';
   } else {
     inp.disabled=false; inp.style.background='#fff'; inp.value='';
@@ -7434,7 +7522,16 @@ function updateRuleText(){
   var days=daysInp?(parseInt(daysInp.value)||0):0;
   var auditEl=document.getElementById('aa-audit-mult');
   var auditN=auditEl?(parseInt(auditEl.value)||1):1;
-  if(type==='member'){
+  if(type==='redrain'){
+    // ── 系统默认规则联动（红包雨）：N=派奖次数行数，M=各波持续时间最小值，X=稽核倍数（0 照常显示）──
+    var rrRows=document.querySelectorAll('#rr-waves .rr-wave-row');
+    var rrN=rrRows.length, rrM=null;
+    rrRows.forEach(function(r){ var d=parseInt((r.querySelector('.rr-dur')||{}).value,10); if(isNaN(d)) d=0; if(rrM===null||d<rrM) rrM=d; });
+    if(rrM===null) rrM=0;
+    var rrX=parseFloat((document.getElementById('aa-audit-mult')||{}).value); if(isNaN(rrX)) rrX=0;
+    var rrL=['本活动每日定时开启'+rrN+'次，每次持续'+rrM+'分钟，开采到的水晶石自动转换为彩金；','彩金需要手动领取，过期后彩金将作废；','彩金（不含本金）需 '+rrX+' 倍有效投注才能提现；','仅限账号本人进行正常的人为操作，否则将取消或扣除奖励、冻结、甚至拉入黑名单；','为避免文字理解差异，平台将保留本活动最终解释权。'];
+    [l1,l2,l3,l4,l5,l6].forEach(function(el,i){ if(!el) return; if(rrL[i]){ el.textContent=(i+1)+'. '+rrL[i]; el.style.display=''; } else { el.textContent=''; el.style.display='none'; } });
+  } else if(type==='member'){
     var resetEl=document.querySelector('input[name="aa-reset-mem"]:checked');
     var resetVal=resetEl?resetEl.value:'month';
     var pMap={daily:'日',week:'周',month:'月'};
@@ -7595,8 +7692,97 @@ function aaAllTier(checked){
 var ACTIVITY_EXPIRE_CONFIG = {
   mystery: { enabled: [1,2,3,4], default: 2 },  // 神秘彩金：全部可选
   member:  { enabled: [1,2],     default: 2 },   // 会员答谢：1/2可选，3/4置灰
-  charge:  { enabled: [1,2,3,4], default: 1 }    // 充值：全部可选，默认过期自动派发
+  charge:  { enabled: [1,2,3,4], default: 1 },   // 充值：全部可选，默认过期自动派发
+  redrain: { enabled: [2],       default: 2 }    // 红包雨：仅过期作废
 };
+
+// ═══════════ 红包雨（神秘矿场）专属逻辑 ═══════════
+var RR_HOURS=[]; for(var _h=0;_h<24;_h++) RR_HOURS.push(_h+'点');
+function rrWaveRow(hour,dur){
+  var opts=RR_HOURS.map(function(h,i){ return '<option'+(i===hour?' selected':'')+'>'+h+'</option>'; }).join('');
+  return '<div class="rr-wave-row"><select class="fs" style="width:130px">'+opts+'</select>'+
+    '<input class="fin rr-dur" type="number" style="width:120px" value="'+dur+'" placeholder="请输入内容" oninput="updateRuleText()">'+
+    '<button type="button" class="rr-btn pri" onclick="rrAddWave(this)">+</button>'+
+    '<button type="button" class="rr-btn" onclick="rrDelWave(this)">−</button></div>';
+}
+function rrSetWaves(list){
+  var box=document.getElementById('rr-waves'); if(!box) return;
+  box.innerHTML=list.map(function(w){ return rrWaveRow(w[0],w[1]); }).join('');
+  rrWaveBtns(); updateRuleText();
+}
+function rrWaveBtns(){
+  var rows=document.querySelectorAll('#rr-waves .rr-wave-row');
+  rows.forEach(function(r){ var d=r.querySelectorAll('.rr-btn')[1]; if(d) d.disabled=(rows.length<=1); });
+}
+// 点「+」新增一行：持续时间默认 0，占位提示「请输入内容」
+function rrAddWave(btn){
+  var row=btn.closest('.rr-wave-row'); var sel=row.querySelector('select');
+  var next=Math.min(23,(sel?sel.selectedIndex:0)+1);
+  row.insertAdjacentHTML('afterend',rrWaveRow(next,0));
+  rrWaveBtns(); updateRuleText();
+}
+function rrDelWave(btn){
+  var rows=document.querySelectorAll('#rr-waves .rr-wave-row'); if(rows.length<=1) return;
+  btn.closest('.rr-wave-row').remove(); rrWaveBtns(); updateRuleText();
+}
+function rrFold(){
+  var box=document.getElementById('rr-waves'), lk=document.getElementById('rr-fold'); if(!box) return;
+  var folded=box.getAttribute('data-fold')==='1';
+  box.querySelectorAll('.rr-wave-row').forEach(function(r,i){ r.style.display=(!folded&&i>0)?'none':''; });
+  box.setAttribute('data-fold',folded?'0':'1'); if(lk) lk.textContent=folded?'收缩':'展开';
+}
+// 派奖用户：无限制 / 充值后可领取 → 门槛置灰
+function rrUserChange(){
+  var v=(document.querySelector('input[name="rr-user"]:checked')||{}).value;
+  var off=(v==='none'||v==='deposit');
+  ['rr-thr-dep','rr-thr-bet'].forEach(function(id){ var e=document.getElementById(id); if(!e) return; e.disabled=off; e.style.background=off?'#f5f5f5':''; });
+}
+// 奖励金额阶梯：列随「奖励金额」条件与「奖励类型」变化
+function rrTierRow(){
+  var cond=(document.querySelector('input[name="rr-cond"]:checked')||{}).value||'charge';
+  var rt=(document.querySelector('input[name="rr-rtype"]:checked')||{}).value||'fixed';
+  var c1ph={charge:'充值金额',pnl:'盈亏金额',bet:'投注金额',none:'金额'}[cond];
+  var c1='<input class="fin" type="number" placeholder="'+c1ph+'"'+(cond==='none'?' disabled':'')+'>';
+  var rw;
+  if(rt==='random') rw='<input class="fin" type="number" placeholder="最小金额"><span>~</span><input class="fin" type="number" placeholder="最大金额">';
+  else if(rt==='fixed-pct') rw='<input class="fin" type="number" placeholder="奖励比例(%)">';
+  else if(rt==='random-pct') rw='<input class="fin" type="number" placeholder="最小比例(%)"><span>~</span><input class="fin" type="number" placeholder="最大比例(%)">';
+  else rw='<input class="fin" type="number" placeholder="奖励金额">';
+  var btns=(cond==='none')?'':'<button type="button" class="rr-btn pri" onclick="rrAddTier(this)">+</button><button type="button" class="rr-btn" onclick="rrDelTier(this)">−</button>';
+  return '<div class="rr-tier-row">'+c1+rw+btns+'</div>';
+}
+function rrRenderTiers(){
+  var cond=(document.querySelector('input[name="rr-cond"]:checked')||{}).value||'charge';
+  var tr=document.getElementById('rr-time-row'); if(tr) tr.style.display=(cond==='none')?'none':'flex';
+  var box=document.getElementById('rr-tiers'); if(box) box.innerHTML=rrTierRow();
+}
+function rrAddTier(btn){ btn.closest('.rr-tier-row').insertAdjacentHTML('afterend',rrTierRow()); }
+function rrDelTier(btn){ var rows=document.querySelectorAll('#rr-tiers .rr-tier-row'); if(rows.length>1) btn.closest('.rr-tier-row').remove(); }
+// 新增态默认值：派奖用户「必须全部满足」，门槛与派奖设置预填 0，首行 0点 / 60 分钟
+function rrInit(){
+  rrSetWaves([[0,60]]);
+  ['rr-wave-cap','rr-wave-cap-show','rr-pkt-cap','rr-pkt-cap-show','rr-daily-limit','rr-thr-dep','rr-thr-bet'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value='0'; });
+  var u=document.querySelector('input[name="rr-user"][value="all"]'); if(u) u.checked=true; rrUserChange();
+  var rt=document.querySelector('input[name="rr-rtype"][value="fixed"]'); if(rt) rt.checked=true;
+  var rc=document.querySelector('input[name="rr-cond"][value="charge"]'); if(rc) rc.checked=true;
+  rrRenderTiers();
+  var am=document.getElementById('aa-audit-mult'); if(am && am.value==='') am.value='1';
+}
+// 修改态示例（演示数据）
+function openEditRedrain(){
+  openAddActivity();
+  document.getElementById('aa-modal-title').textContent='修改活动';
+  aaTypeChange('redrain');
+  rrSetWaves([[0,59],[2,59],[4,59],[6,59],[8,59],[10,59],[12,59],[14,59],[16,59],[18,59],[20,59],[22,59]]);
+  var v={'rr-wave-cap':'100.00','rr-wave-cap-show':'188.00','rr-pkt-cap':'1.00','rr-pkt-cap-show':'1888.00','rr-daily-limit':'0','rr-thr-dep':'100','rr-thr-bet':'0'};
+  Object.keys(v).forEach(function(id){ var e=document.getElementById(id); if(e) e.value=v[id]; });
+  var u=document.querySelector('input[name="rr-user"][value="deposit"]'); if(u){ u.checked=true; rrUserChange(); }
+  var rc=document.querySelector('input[name="rr-cond"][value="none"]'); if(rc){ rc.checked=true; rrRenderTiers(); }
+  var rv=document.querySelector('#rr-tiers .rr-tier-row input:not([disabled])'); if(rv) rv.value='1.00';
+  document.querySelectorAll('#aa-terminal-sec input[type=checkbox]').forEach(function(cb){ cb.checked=true; });
+  updateRuleText();
+  aaSetEditMode(true);
+}
 
 function aaTypeChange(val){
   var typeSel=document.getElementById('aa-type');
@@ -7604,6 +7790,7 @@ function aaTypeChange(val){
   const isMystery=(val==='mystery');
   const isMember=(val==='member');
   const isCharge=(val==='charge');
+  const isRedrain=(val==='redrain');
   document.getElementById('aa-reset-mystery').style.display=isMystery?'flex':'none';
   document.getElementById('aa-reset-normal').style.display=(!isMystery&&!isMember)?'flex':'none';
   document.getElementById('aa-reset-member').style.display=isMember?'block':'none';
@@ -7611,6 +7798,13 @@ function aaTypeChange(val){
   document.getElementById('aa-member-reward-sec').style.display=isMember?'block':'none';
   var chargeSec=document.getElementById('aa-charge-sec');
   if(chargeSec) chargeSec.style.display=isCharge?'block':'none';
+  // 红包雨：专属区块；无「参与条件」；重置方式仅「每日」可选
+  var rrSec=document.getElementById('aa-redrain-sec');
+  if(rrSec) rrSec.style.display=isRedrain?'block':'none';
+  var partRow=document.getElementById('aa-participant-row');
+  if(partRow) partRow.style.display=isRedrain?'none':'';
+  ['none','week'].forEach(function(v){ var r=document.getElementById('aa-reset-n-'+v); if(!r) return; r.disabled=isRedrain; var lb=r.closest('label'); if(lb){ lb.style.opacity=isRedrain?'0.4':''; lb.style.cursor=isRedrain?'not-allowed':''; } });
+  if(isRedrain){ var rd=document.getElementById('aa-reset-n-day'); if(rd) rd.checked=true; rrInit(); }
   if(isMember){
     const resetSel=document.querySelector('input[name="aa-reset-mem"]:checked');
     const resetVal=resetSel?resetSel.value:'daily';
@@ -7628,8 +7822,8 @@ function aaTypeChange(val){
   const autoLbl=document.getElementById('aa-claim-auto');
   const autoLabel=autoLbl&&autoLbl.closest('label');
   const manualLbl=document.getElementById('aa-claim-manual');
-  if(isMember||isCharge){
-    // 会员答谢/充值：仅手动领取
+  if(isMember||isCharge||isRedrain){
+    // 会员答谢/充值/红包雨：仅手动领取
     if(autoLbl){ autoLbl.disabled=true; }
     if(autoLabel){ autoLabel.style.opacity='0.4'; autoLabel.style.pointerEvents='none'; }
     if(manualLbl){ manualLbl.checked=true; aaClaimToggle('manual'); }
@@ -8162,6 +8356,15 @@ function aaSave(){
       // 奖励金额：大于0
       var n2=Number(cv2);
       if(cv2===''||!(n2>0)){ fail(null,'奖励金额必须大于0',null,'aa-charge-tier-list'); break; }
+    }
+  }
+
+  // 红包雨：持续时间须为正整数（沿用现有校验）
+  if((document.getElementById('aa-type')||{}).value==='redrain'){
+    var rrW=document.querySelectorAll('#rr-waves .rr-wave-row');
+    for(var wi=0;wi<rrW.length;wi++){
+      var dv=(rrW[wi].querySelector('.rr-dur')||{}).value, dn2=Number(dv);
+      if(dv===''||!Number.isInteger(dn2)||dn2<=0){ fail(null,'派奖时段 第'+(wi+1)+'行：请输入正整数',null,'rr-waves-row'); break; }
     }
   }
 
