@@ -106,8 +106,8 @@ td.wrap{white-space:normal}
 <tr><td>6</td><td>H5 · 充值页</td><td class="wrap">结算栏只留「Você recebe」并放大；选了金额后按钮改为「Depositar R$ {金额}」</td><td>二</td></tr>
 <tr><td>7</td><td>H5 · 充值页</td><td class="wrap">限时充值返利生效时，页面沿用限时充值返利现有显示不改动；发放上勾选参加只发限时返利，取消勾选发方式赠送</td><td>二、六</td></tr>
 <tr><td>8</td><td>H5 · 取款页</td><td class="wrap">快捷金额显示提款手续费：固额档第二行「-R$ x taxa」，比例档角标「-x% taxa」</td><td>三</td></tr>
-<tr><td>9</td><td>H5 · 取款页</td><td class="wrap">结算栏金额字号、写法与充值页一致</td><td>三</td></tr>
-<tr><td>10</td><td>H5 · 充值页、取款页</td><td class="wrap">快捷金额卡片统一（间距、尺寸、选中 / 未选中样式、金额写法）；奖励与手续费统一用橙色 #E6961B</td><td>四</td></tr>
+<tr><td>9</td><td>H5 · 取款页</td><td class="wrap">结算栏金额与充值页同一样式，写作「R$ 98,00」</td><td>三</td></tr>
+<tr><td>10</td><td>H5 · 充值页、取款页</td><td class="wrap">快捷金额卡片统一为同一套样式（以 UI 稿为准），金额统一写作「R$ 100,00」</td><td>四</td></tr>
 <tr><td>11</td><td>H5 · 首笔充值活动页</td><td class="wrap">不领取后的中间提示；活动规则显示新增的第 2 条</td><td>五</td></tr>
 <tr><td>12</td><td>发放</td><td class="wrap">首笔奖励开关只决定是否发首笔奖励；方式赠送、充值活动、限时充值返利三者的叠加关系</td><td>六</td></tr>
 </tbody>
@@ -150,13 +150,13 @@ td.wrap{white-space:normal}
 <div class="card">
 <h2>二、H5：充值页</h2>
 <table>
-<thead><tr><th style="width:24%">位置</th><th>现状</th><th>改动</th></tr></thead>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>快捷金额标题行</td><td>无</td><td>新增，快捷金额上方：左「Escolha o valor」，右橙字「+ bônus total」；有任一按钮显示奖励时才显示</td></tr>
-<tr><td>快捷金额按钮</td><td>「{金额} R$」+ 右上角「+{标签值}%」角标</td><td>去掉角标，改两行：「R$ {金额}」+ 橙字「+R$ {该金额本次可得奖励合计}」</td></tr>
-<tr><td>快捷金额下方</td><td>无</td><td>新增奖励卡片：方式赠送行、首笔奖励行（带开关）</td></tr>
-<tr><td>结算栏</td><td>「Você recebe」+「Bônus incluído（问号）」两行</td><td>只留「Você recebe」一行，金额放大；奖励明细改在奖励卡片里看</td></tr>
-<tr><td>充值按钮</td><td>「Recarregar agora」</td><td>选了金额后改为「Depositar R$ {金额}」；未选金额不变</td></tr>
+<tr><td>快捷金额上方</td><td>新增标题行：左「Escolha o valor」，右「+ bônus total」；有任一按钮显示奖励时才显示</td></tr>
+<tr><td>快捷金额按钮</td><td>去掉「+{标签值}%」角标，改两行：「R$ {金额}」+「+R$ {该金额本次可得奖励合计}」</td></tr>
+<tr><td>快捷金额下方</td><td>新增奖励卡片：方式赠送行、首笔奖励行（带开关）</td></tr>
+<tr><td>结算栏</td><td>去掉「Bônus incluído」行，只留「Você recebe」一行并放大金额；奖励明细改在奖励卡片里看</td></tr>
+<tr><td>充值按钮</td><td>选了金额后改为「Depositar R$ {金额}」；未选金额不变</td></tr>
 </tbody>
 </table>
 <p class="rest">其余不变。限时充值返利生效时页面沿用现有显示，见下方补充说明。</p>
@@ -170,12 +170,12 @@ td.wrap{white-space:normal}
 <tr><td>方式赠送行</td><td class="wrap">当前方式标签为「赠送」时显示：币堆图标 +「{优惠比例}% em todo depósito」+ 问号，右侧「+R$ {方式赠送}」。点问号在行下展开提现所需流水「Requisito de apostas para saque: {n}× o valor do bônus」，配置了每日最高优惠时上面多一行「Bônus máximo diário: R$ {上限}」；再点收起。</td></tr>
 <tr><td>首笔奖励行显示条件</td><td class="wrap">同时满足才显示：① 有开启中、「是否在充值页展示金额 = 是」的首笔充值活动，且在活动时间内；② 会员符合该活动的参与层级、参与条件；③ 会员本周期内还没有首笔充值到账；④ 当前不处于限时充值返利生效状态。未登录不显示。</td></tr>
 <tr><td>首笔奖励开关</td><td class="wrap">礼物图标 +「Bônus do 1º depósito」+ 金额 + 开关。每次进入充值页默认打开；打开 = 领取首笔奖励，关闭 = 不领取。<br>
-① 打开且达到最低档：橙字「+R$ {档位奖励}」，下方小字为稽核要求，本金+赠送 =「Aposta {n}× (incl. depósito)」，赠送部分 =「Aposta {n}× (excl. depósito)」，{n} 取活动稽核倍数；<br>
-② 关闭：灰字「R$ 0,00」，下方小字「Não receber」；<br>
-③ 输入金额低于最低档：灰字「R$ 0,00」，开关置灰不能点，下方小字「A partir de R$ {最低档金额}」；金额达到最低档后恢复为会员之前的选择；<br>
+① 打开且达到最低档：「+R$ {档位奖励}」，下方小字为稽核要求，本金+赠送 =「Aposta {n}× (incl. depósito)」，赠送部分 =「Aposta {n}× (excl. depósito)」，{n} 取活动稽核倍数；<br>
+② 关闭：「R$ 0,00」，下方小字「Não receber」；<br>
+③ 输入金额低于最低档：「R$ 0,00」，开关禁用不能点，下方小字「A partir de R$ {最低档金额}」；金额达到最低档后恢复为会员之前的选择；<br>
 ④ 未输入金额：不显示金额，开关打开时小字为「稽核要求 · A partir de R$ {最低档金额}」。<br>
 切换开关后，快捷金额第二行、卡片标题、结算栏「Você recebe」同步变化。</td></tr>
-<tr><td>结算栏</td><td class="wrap">「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励，金额写作「R$ 118,00」，字号 .44rem 粗体（与取款页一致）。</td></tr>
+<tr><td>结算栏</td><td class="wrap">「Você recebe」= 充值金额 + 方式赠送 + 首笔奖励，金额写作「R$ 118,00」，与取款页结算栏同一样式。</td></tr>
 <tr><td>限时充值返利生效时</td><td class="wrap">生效 = 限时充值返利倒计时内，且当前选中的支付方式在活动的生效支付方式里（沿用现有判断）。<br>
 页面：方式角标、快捷金额、限时优惠区块、结算栏均沿用限时充值返利现有显示，勾选与取消勾选参加都不改动；不显示快捷金额标题行、奖励卡片和首笔奖励开关。<br>
 发放：勾选参加只发限时返利，不发方式赠送；取消勾选发方式赠送，不发限时返利（见六、发放规则）。<br>
@@ -198,11 +198,11 @@ td.wrap{white-space:normal}
 <div class="card">
 <h2>三、H5：取款页</h2>
 <table>
-<thead><tr><th style="width:24%">位置</th><th>现状</th><th>改动</th></tr></thead>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>快捷金额按钮</td><td>只显示提款返现角标</td><td>新增显示提款手续费：固额档在金额下方一行「-R$ {金额} taxa」，比例档在按钮右上角「-{比例}% taxa」</td></tr>
-<tr><td>结算栏「Você recebe」</td><td>普通字号，写作「98,00 R$」</td><td>与充值页一致：.44rem 粗体，写作「R$ 98,00」</td></tr>
-<tr><td>后台 · 提现设置 · 保存</td><td>无此校验</td><td>新增校验：同一提现大类不能同时配置提款手续费和提款返现（见补充说明）</td></tr>
+<tr><td>快捷金额按钮</td><td>新增显示提款手续费：固额档在金额下方一行「-R$ {金额} taxa」，比例档在按钮右上角「-{比例}% taxa」</td></tr>
+<tr><td>结算栏「Você recebe」</td><td>与充值页结算栏同一样式，金额写作「R$ 98,00」</td></tr>
+<tr><td>后台 · 提现设置 · 保存</td><td>新增校验：同一提现大类不能同时配置提款手续费和提款返现（见补充说明）</td></tr>
 </tbody>
 </table>
 <p class="rest">其余不变。</p>
@@ -211,7 +211,7 @@ td.wrap{white-space:normal}
 <table>
 <thead><tr><th style="width:24%">项目</th><th>说明</th></tr></thead>
 <tbody>
-<tr><td>快捷金额手续费</td><td class="wrap">按按钮金额所在的提现手续费档位显示；未配置手续费、不在任何档位、或该档为 0 时不显示。比例角标贴在按钮右上角内侧（右上、左下圆角，淡橙底 rgba(230,150,27,.18) 橙字），固额第二行为橙字。只要有一个按钮显示手续费，全部按钮统一拉高。提款返现角标仍为浮出按钮的「+{比例}%」橙底角标。</td></tr>
+<tr><td>快捷金额手续费</td><td class="wrap">按按钮金额所在的提现手续费档位显示；未配置手续费、不在任何档位、或该档为 0 时不显示。只要有一个按钮显示手续费，全部按钮统一拉高。提款返现仍为「+{比例}%」角标。</td></tr>
 <tr><td>手续费与返现互斥</td><td class="wrap">同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时两者都已配置，提示「提款手续费与提款返现不能同时配置，请先关闭其中一项」，不保存。</td></tr>
 </tbody>
 </table>
@@ -228,15 +228,11 @@ td.wrap{white-space:normal}
 <div class="card">
 <h2>四、H5：充值页、取款页快捷金额卡片统一</h2>
 <table>
-<thead><tr><th style="width:14%">项目</th><th style="width:34%">现状</th><th>统一后</th></tr></thead>
+<thead><tr><th style="width:24%">位置</th><th>改动</th></tr></thead>
 <tbody>
-<tr><td>排列</td><td class="wrap">每行 3 个；充值页横距 .19rem、行距 .28rem，取款页间距 .2rem</td><td class="wrap">每行 3 个，横竖间距 .2rem；取款页有浮出的返现角标时行距 .28rem，避免压到上一行</td></tr>
-<tr><td>尺寸</td><td class="wrap">高 .88rem，圆角 .16rem，金额 .28rem；只有一行金额</td><td class="wrap">高 .88rem；有第二行或手续费角标时全部 1.16rem；圆角 .16rem；金额 .28rem，第二行 .22rem</td></tr>
-<tr><td>金额写法</td><td class="wrap">充值页「100,00 R$」，取款页「R$ 100,00」</td><td class="wrap">统一为「R$ 100,00」</td></tr>
-<tr><td>未选中</td><td class="wrap">深色底 rgb(23,22,22)、边框 rgb(51,47,28)、金额灰字 rgb(102,102,102)</td><td class="wrap">金额改白字，底色、边框不变</td></tr>
-<tr><td>选中</td><td class="wrap">亮黄边框 rgb(247,251,68)、淡黄底、金额亮黄字</td><td class="wrap">不变</td></tr>
-<tr><td>第二行</td><td class="wrap">无</td><td class="wrap">选中和未选中都为橙色 #E6961B（充提页奖励、手续费的橙色统一用现网返现角标的橙色）</td></tr>
-<tr><td>交互</td><td class="wrap">点按钮选中并填入输入框</td><td class="wrap">不变；输入的金额与某个按钮相同时，该按钮自动显示为选中</td></tr>
+<tr><td>快捷金额卡片样式</td><td>充值页、取款页用同一套卡片（排列、尺寸、选中 / 未选中、第二行、角标），样式以 UI 稿为准</td></tr>
+<tr><td>金额写法</td><td>统一为「R$ 100,00」</td></tr>
+<tr><td>选中联动</td><td>输入的金额与某个按钮相同时，该按钮自动显示为选中</td></tr>
 </tbody>
 </table>
 <div class="fig">
