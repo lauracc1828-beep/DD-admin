@@ -834,7 +834,7 @@ select.fs.ph{color:#bfbfbf}
     <div class="submenu-item" id="si-sharemoney" onclick="switchPage('sharemoney',this)">推荐好友领彩金</div>
     <div class="submenu-item disabled">VIP管理</div>
     <div class="submenu-item" id="si-activity-list" onclick="switchPage('activity-list',this)">活动列表(新)</div>
-    <div class="submenu-item disabled">活动统计</div>
+    <div class="submenu-item" id="si-actstat" onclick="switchPage('actstat',this)">活动统计</div>
     <div class="submenu-item disabled">优惠统计</div>
     <div class="submenu-item disabled">兑换码</div>
   </div>
@@ -1806,6 +1806,43 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
 
     </div>
     <!-- ══════════ PAGE: ACTIVITY LIST ══════════ -->
+    <!-- ══════════ 福利中心 / 活动统计 ══════════ -->
+    <div id="pg-actstat" style="display:none">
+      <div class="page-tabs-bar"><div class="page-tab-btn">活动统计</div></div>
+      <div style="background:#fff;padding:10px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:flex-end;gap:10px">
+        <div class="filter-item"><span class="filter-label">地区：</span><select class="f-select" style="min-width:110px"><option>巴西站</option></select></div>
+        <div class="filter-item"><span class="filter-label">商户：</span><select class="f-select" style="min-width:110px"><option>762</option></select></div>
+      </div>
+      <div class="sec-tabs-bar" id="as-tabs">
+        <div class="sec-tab" onclick="asTab(this,'charge')">充值活动</div>
+        <div class="sec-tab" onclick="asTab(this,'rescue')">救援金</div>
+        <div class="sec-tab" onclick="asTab(this,'promo')">推广有奖</div>
+        <div class="sec-tab" onclick="asTab(this,'assist')">助力领现金</div>
+        <div class="sec-tab active" onclick="asTab(this,'redrain')">红包雨</div>
+        <div class="sec-tab" onclick="asTab(this,'wheel')">幸运转盘</div>
+        <div class="sec-tab" onclick="asTab(this,'regwheel')">注册引导转盘</div>
+      </div>
+      <div style="background:#fff;padding:12px 20px;border-bottom:1px solid #f0f0f0">
+        <div class="filter-row" style="margin-bottom:0">
+          <div class="filter-item"><span class="filter-label">期号：</span><input class="f-input" id="as-f-no" type="number" placeholder="请输入" style="min-width:130px"></div>
+          <div class="filter-item"><span class="filter-label">活动名称：</span><input class="f-input" id="as-f-name" placeholder="请输入" style="min-width:130px"></div>
+          <div style="margin-left:auto;display:flex;gap:4px">
+            <button class="btn btn-white" onclick="asReset()">重置</button>
+            <button class="btn btn-query" onclick="asRender()">查询</button>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fff">
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>地区</th><th>商户</th><th>活动名称</th><th>活动时间</th><th>期号</th><th>参与人数</th><th>累计奖金</th><th>操作</th></tr></thead>
+            <tbody id="as-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination"><div class="pg-info" id="as-count">共 0 条数据</div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
+      </div>
+    </div>
+
     <div id="pg-activity-list" style="display:none">
       <!-- Page tab -->
       <div class="page-tabs-bar">
@@ -2928,6 +2965,40 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
         <div class="ub-ctl"><div class="rb-cnt-wrap"><input class="ub-in" id="rb-wc-badge" oninput="rbBadgeInput('wc')"><span class="rb-cnt" id="rb-wc-badge-c">0/8</span></div><div class="ub-err" id="rb-wc-badge-h" style="display:none"></div></div></div>
     </div>
     <div class="ub-ft rb-ft"><button class="ub-btn" onclick="rbWcClose()">取 消</button><button class="ub-btn pri" onclick="rbWcSave()">确 认</button></div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL: 活动统计 · 统计明细 ══════════ -->
+<div class="overlay" id="m-as-detail">
+  <div class="modal modal-flex" style="width:860px;border-radius:8px">
+    <div class="mh"><span class="mt">统计明细</span><span class="mc" onclick="closeM('m-as-detail')">×</span></div>
+    <div class="modal-scroll" style="padding:16px 20px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <span class="filter-label">会员ID</span><input class="f-input" id="as-d-mid" placeholder="请输入" style="width:180px">
+        <div style="margin-left:auto;display:flex;gap:4px"><button class="btn btn-white" onclick="document.getElementById('as-d-mid').value='';asDetailRender()">重置</button><button class="btn btn-query" onclick="asDetailRender()">查询</button></div>
+      </div>
+      <table>
+        <thead><tr><th>期号</th><th>会员ID</th><th>渠道</th><th>累计奖金</th><th>操作</th></tr></thead>
+        <tbody id="as-d-tbody"></tbody>
+      </table>
+      <div class="pagination"><div class="pg-info" id="as-d-count"></div><div class="pg-controls"><div class="pg-btn active">1</div><select class="pg-size"><option>50 条/页</option></select></div></div>
+    </div>
+  </div>
+</div>
+<!-- ══════════ MODAL: 活动统计 · 查看（奖励明细） ══════════ -->
+<div class="overlay" id="m-as-view">
+  <div class="modal modal-flex" style="width:760px;border-radius:8px">
+    <div class="mh"><span class="mt">查看</span><span class="mc" onclick="closeM('m-as-view')">×</span></div>
+    <div class="modal-scroll" style="padding:16px 20px">
+      <div style="font-size:13px;line-height:2.2;color:rgba(0,0,0,.65)">活动名称：<span id="as-v-name" style="color:rgba(0,0,0,.88)"></span><br>活动周期：<span id="as-v-period" style="color:rgba(0,0,0,.88)"></span></div>
+      <div style="border:1px solid #f0f0f0;border-radius:6px;padding:12px 14px;margin-top:10px">
+        <div style="font-weight:600;font-size:13px;margin-bottom:8px">奖励明细</div>
+        <table>
+          <thead><tr><th>领取时间</th><th>领取时充值金额（当日）</th><th>领取时投注（当日）</th><th>领取时盈亏（当日）</th><th>领取金额</th></tr></thead>
+          <tbody id="as-v-tbody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -5889,7 +5960,7 @@ function apkMethod(radioEl, actId, addrId, nameId){
 const _origSwitchPage = switchPage;
 function switchPage(page, el){
   // hide all pages
-  ['pg-channel','pg-effect','pg-guide','pg-activity-list','pg-appstore','pg-account','pg-mafia','pg-withdraw','pg-cashback','pg-maudit','pg-worder','pg-warec','pg-announce','pg-inbox','pg-mlist','pg-mlog','pg-dorder','pg-sharemoney','pg-ufb','pg-paymethod','pg-sitecfg','pg-emdet','pg-domain'].forEach(function(id){
+  ['pg-channel','pg-effect','pg-guide','pg-activity-list','pg-actstat','pg-appstore','pg-account','pg-mafia','pg-withdraw','pg-cashback','pg-maudit','pg-worder','pg-warec','pg-announce','pg-inbox','pg-mlist','pg-mlog','pg-dorder','pg-sharemoney','pg-ufb','pg-paymethod','pg-sitecfg','pg-emdet','pg-domain'].forEach(function(id){
     var p=document.getElementById(id); if(p) p.style.display='none';
   });
   // show requested
@@ -5906,6 +5977,7 @@ function switchPage(page, el){
     'effect':'推广渠道管理 / 推广效果报表',
     'guide':'推广渠道管理 / 安装引导',
     'activity-list':'福利中心 / 活动列表(新)',
+    'actstat':'福利中心 / 活动统计',
     'appstore':'推广渠道管理 / 仿应用商店',
     'account':'系统管理 / 账号管理',
     'mafia':'系统管理 / 马甲包管理',
@@ -5926,7 +5998,7 @@ function switchPage(page, el){
     'emdet':'会员管理 / 会员详情',
     'domain':'系统管理 / 域名管理(新)'
   };
-  const bcSec = {'channel':'DD后台管理','effect':'DD后台管理','guide':'DD后台管理','activity-list':'DD后台管理','appstore':'DD后台管理','account':'DD后台管理','mafia':'DD后台管理','withdraw':'DD后台管理','cashback':'DD后台管理','maudit':'DD后台管理','worder':'DD后台管理','warec':'DD后台管理','announce':'DD后台管理','inbox':'DD后台管理','mlist':'DD后台管理','mlog':'DD后台管理','dorder':'DD后台管理','sharemoney':'DD后台管理','ufb':'DD后台管理','paymethod':'DD后台管理','sitecfg':'DD后台管理','emdet':'DD后台管理','domain':'DD后台管理'};
+  const bcSec = {'channel':'DD后台管理','effect':'DD后台管理','guide':'DD后台管理','activity-list':'DD后台管理','actstat':'DD后台管理','appstore':'DD后台管理','account':'DD后台管理','mafia':'DD后台管理','withdraw':'DD后台管理','cashback':'DD后台管理','maudit':'DD后台管理','worder':'DD后台管理','warec':'DD后台管理','announce':'DD后台管理','inbox':'DD后台管理','mlist':'DD后台管理','mlog':'DD后台管理','dorder':'DD后台管理','sharemoney':'DD后台管理','ufb':'DD后台管理','paymethod':'DD后台管理','sitecfg':'DD后台管理','emdet':'DD后台管理','domain':'DD后台管理'};
   const bcEl = document.getElementById('breadcrumb');
   if(bcEl){
     const txt = document.getElementById('bc-text');
@@ -5935,6 +6007,7 @@ function switchPage(page, el){
     if(sec) sec.textContent = bcSec[page]||'';
   }
   if(page==='appstore') asRenderTable();
+  if(page==='actstat') asRender();
   if(page==='account') acctRender();
   if(page==='withdraw') wmRender();
   if(page==='domain') dmRenderAll();
@@ -6879,6 +6952,79 @@ function ngLogRender(){
       + '<td class="ng-addr" style="font-size:12px">'+br(l.before)+'</td><td class="ng-addr" style="font-size:12px">'+br(l.after)+'</td>'
       + '<td>'+l.note+'</td><td>'+l.op+'</td></tr>';
   }).join('') : '<tr><td colspan="9" style="text-align:center;color:#8c8c8c;padding:30px">暂无数据</td></tr>';
+}
+
+// ═══════════ 福利中心 / 活动统计 ═══════════
+// 红包雨（神秘矿场）按日分期：每天为一期，第 N 期 = 活动第 N 天（站点时区 00:00:00~23:59:59），每期单独统计参与人数、累计奖金
+// 其余活动类型统计口径不变（演示数据）
+var AS_DATA={
+  redrain:[{name:'神秘矿场',time:'永久',periods:[
+    {no:3,date:'2026-12-19',people:5,bonus:'7.50'},
+    {no:2,date:'2026-12-18',people:8,bonus:'12.04'},
+    {no:1,date:'2026-12-17',people:6,bonus:'18.00'}]}],
+  charge:[{name:'首笔充值奖励',time:'永久',periods:[{no:1,people:6,bonus:'606.00'}]},{name:'每日累计充值奖励',time:'永久',periods:[{no:1,people:12,bonus:'240.00'}]}],
+  rescue:[{name:'每日救援金',time:'永久',periods:[{no:1,people:3,bonus:'30.00'}]}],
+  promo:[{name:'推广有奖',time:'永久',periods:[{no:1,people:2,bonus:'20.00'}]}],
+  assist:[{name:'助力领现金',time:'永久',periods:[{no:1,people:4,bonus:'400.00'}]}],
+  wheel:[{name:'每周幸运转盘',time:'永久',periods:[{no:1,people:9,bonus:'45.00'}]}],
+  regwheel:[{name:'注册引导转盘',time:'永久',periods:[{no:1,people:5,bonus:'25.00'}]}]
+};
+var asCurTab='redrain', asCurAct=null, asCurPeriod=null;
+function asTab(el,key){
+  el.closest('.sec-tabs-bar').querySelectorAll('.sec-tab').forEach(function(t){ t.classList.remove('active'); });
+  el.classList.add('active'); asCurTab=key; asRender();
+}
+function asReset(){ document.getElementById('as-f-no').value=''; document.getElementById('as-f-name').value=''; asRender(); }
+function asPeriodHtml(pd){ return '第'+pd.no+'期<br>'+(pd.date?pd.date:'永久'); }
+function asRender(){
+  var no=(document.getElementById('as-f-no')||{}).value||'', nm=((document.getElementById('as-f-name')||{}).value||'').trim();
+  var rows=[];
+  (AS_DATA[asCurTab]||[]).forEach(function(a,ai){
+    if(nm && a.name.indexOf(nm)===-1) return;
+    a.periods.forEach(function(pd,pi){
+      if(no && String(pd.no)!==String(no)) return;
+      rows.push('<tr><td>巴西</td><td>762</td><td>'+a.name+'</td><td>'+a.time+'</td><td style="line-height:1.6">'+asPeriodHtml(pd)+'</td><td>'+pd.people+'</td><td>'+pd.bonus+'</td>'+
+        '<td><span class="tbl-icon has-tip tip-bottom" style="cursor:pointer;color:#1677ff" onclick="asOpenDetail(\''+asCurTab+'\','+ai+','+pi+')">☰<span class="tip-box">统计明细</span></span></td></tr>');
+    });
+  });
+  var tb=document.getElementById('as-tbody'); if(!tb) return;
+  tb.innerHTML=rows.length?rows.join(''):'<tr><td colspan="8" style="text-align:center;color:#8c8c8c;padding:30px">暂无数据</td></tr>';
+  document.getElementById('as-count').textContent='共 '+rows.length+' 条数据';
+}
+// 演示会员：按期生成，累计奖金之和 = 该期累计奖金
+function asMembers(pd){
+  var ids=['85090322','82326787','70183447','76572832','26894081','80955918','44659806','58296828','72109686'];
+  var off=(pd.no*3)%ids.length, n=pd.people, total=Math.round(parseFloat(pd.bonus)*100), list=[];
+  for(var i=0;i<n;i++){
+    var share=(i===n-1)?total-list.reduce(function(s,m){return s+m.c;},0):Math.floor(total/n/50)*50||50;
+    list.push({mid:ids[(off+i)%ids.length], ch:(i%4===3)?'-':'官方渠道', c:share});
+  }
+  return list.sort(function(a,b){ return b.c-a.c; });
+}
+function asOpenDetail(tab,ai,pi){
+  asCurAct=AS_DATA[tab][ai]; asCurPeriod=asCurAct.periods[pi];
+  document.getElementById('as-d-mid').value='';
+  asDetailRender(); openM('m-as-detail');
+}
+function asDetailRender(){
+  var q=(document.getElementById('as-d-mid').value||'').trim();
+  var ms=asMembers(asCurPeriod).filter(function(m){ return !q||m.mid.indexOf(q)!==-1; });
+  document.getElementById('as-d-tbody').innerHTML=ms.length?ms.map(function(m){
+    return '<tr><td>第'+asCurPeriod.no+'期</td><td style="color:#1677ff">'+m.mid+'</td><td>'+m.ch+'</td><td>'+(m.c/100).toFixed(2)+'</td>'+
+      '<td><span style="cursor:pointer;color:#1677ff" onclick="asOpenView(\''+m.mid+'\','+m.c+')">👁</span></td></tr>';
+  }).join(''):'<tr><td colspan="5" style="text-align:center;color:#8c8c8c;padding:30px">暂无数据</td></tr>';
+  document.getElementById('as-d-count').textContent='共 '+ms.length+' 条数据';
+}
+// 查看：活动周期显示期号与当天起止时间；奖励明细只含该期（当天）的领取记录
+function asOpenView(mid,cents){
+  var pd=asCurPeriod;
+  document.getElementById('as-v-name').textContent=asCurAct.name;
+  document.getElementById('as-v-period').textContent=pd.date?('第'+pd.no+'期（'+pd.date+' 00:00:00 ~ '+pd.date+' 23:59:59）'):('第'+pd.no+'期');
+  var day=pd.date||'2026-11-18', parts=(cents>100)?[cents-100,100]:[cents], hrs=['03:57:44','10:02:15','16:20:31'];
+  document.getElementById('as-v-tbody').innerHTML=parts.map(function(c,i){
+    return '<tr><td>'+day+' '+hrs[i]+'</td><td>'+(i===0?'100.00':'100.00')+'</td><td>0.00</td><td>0.00</td><td>'+(c/100).toFixed(2)+'</td></tr>';
+  }).join('');
+  openM('m-as-view');
 }
 
 // ─── HASH ROUTING — deep-link support ───
