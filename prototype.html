@@ -2216,22 +2216,81 @@ var chEl=document.getElementById('ch-pcs');if(chEl)PcsSelect(chEl);
         <div class="sm-tab active" data-k="rpt" onclick="smTab(this)">存款&amp;流水奖励报表</div>
       </div>
 
-      <!-- 活动配置：仅演示与有效下级判定相关的配置项，其余配置项沿用现有 -->
+      <!-- 活动配置：按 UAT 完整结构；t106399 新增「活动时间」「开启时间」，直属限制「仅限新注册」按开启时间判断 -->
       <div class="sm-panel hidden sm-cfg" id="sm-p-cfg">
+        <style>
+        #sm-p-cfg .sm-row>label{width:210px}
+        #sm-p-cfg .sm-other,#sm-p-cfg .sm-save{margin-left:210px}
+        #sm-p-cfg .sm-tg{display:inline-block;min-width:52px;height:22px;border-radius:11px;background:#1890ff;position:relative;cursor:pointer;font-size:12px;color:#fff;line-height:22px;padding:0 26px 0 8px;box-sizing:border-box;user-select:none}
+        #sm-p-cfg .sm-tg::after{content:'';position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+        #sm-p-cfg .sm-tg.off{background:#bfbfbf;padding:0 8px 0 26px}
+        #sm-p-cfg .sm-tg.off::after{right:auto;left:2px}
+        #sm-p-cfg .sm-q{display:inline-block;width:13px;height:13px;border:1px solid #8c8c8c;border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:#8c8c8c;margin-left:3px;cursor:help}
+        #sm-p-cfg .sm-cur{border-bottom:1px solid #f0f0f0;margin:0 0 16px;max-width:770px}
+        #sm-p-cfg .sm-cur span{display:inline-block;padding:8px 16px;color:#1890ff;border:1px solid #f0f0f0;border-bottom:1px solid #fff;margin-bottom:-1px;border-radius:2px 2px 0 0}
+        #sm-p-cfg .sm-dt{height:32px;border:1px solid #d9d9d9;border-radius:4px;padding:0 10px;font-size:13px;width:200px;outline:none;color:#333;background:#fff}
+        #sm-p-cfg .sm-open{margin-left:16px;color:#595959;white-space:nowrap}
+        #sm-p-cfg .sm-rd label,#sm-p-cfg .sm-ck label{white-space:nowrap}
+        #sm-p-cfg .sm-tier{border:1px solid #f0f0f0;border-collapse:collapse;width:480px;font-size:13px}
+        #sm-p-cfg .sm-tier th{background:#fafafa;padding:10px 8px;text-align:left;font-weight:500;border-bottom:1px solid #f0f0f0}
+        #sm-p-cfg .sm-tier td{padding:6px 8px;border-bottom:1px solid #f0f0f0;text-align:left}
+        #sm-p-cfg .sm-tier input{width:100%;height:30px;border:1px solid #d9d9d9;border-radius:4px;padding:0 8px;box-sizing:border-box;font-size:13px}
+        #sm-p-cfg .sm-ck{display:flex;flex-wrap:wrap;gap:6px 16px;max-width:620px}
+        #sm-p-cfg .sm-ck label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+        #sm-p-cfg .sm-lim{display:flex;flex-direction:column;gap:8px}
+        #sm-p-cfg .sm-lim .f-input{width:180px;background:#f5f5f5}
+        #sm-p-cfg textarea{width:540px;border:1px solid #d9d9d9;border-radius:4px;padding:8px 10px;font-size:13px;font-family:inherit;resize:vertical}
+        #sm-p-cfg .sm-cnt{width:540px;text-align:right;font-size:12px;color:#8c8c8c}
+        </style>
         <h3>存款&amp;流水奖励</h3>
-        <h4>推广有效人数规则</h4>
-        <div class="sm-desc">按币种配置：累计充值、累计有效投注达标后，计为「计算有效人数数量」名有效客户。（BRL）</div>
-        <div class="sm-row"><label>计算有效人数数量：</label><input class="f-input" value="1" disabled style="background:#f5f5f5;cursor:not-allowed"></div>
-        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>累计充值：</label><input class="f-input" id="sm-c-dep"></div>
-        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>累计有效投注：</label><input class="f-input" id="sm-c-bet"></div>
-        <div class="sm-row" style="align-items:flex-start"><label style="line-height:32px">选取平台：</label>
+        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>活动时间：</label>
+          <div class="sm-rd" style="align-items:center"><label><input type="radio" name="sm-c-tm" value="perm" onchange="smTimeMode()">永久</label><label><input type="radio" name="sm-c-tm" value="custom" onchange="smTimeMode()">自定义</label></div>
+          <span id="sm-c-trange" style="margin-left:12px;display:none"><input class="sm-dt" id="sm-c-ts" type="datetime-local" step="1"> <span style="margin:0 6px;color:#8c8c8c">~</span> <input class="sm-dt" id="sm-c-te" type="datetime-local" step="1"></span>
+          <span class="sm-open">开启时间：<span id="sm-c-open"></span></span>
+        </div>
+        <div class="sm-row"><label>存款&amp;流水开关<span class="sm-q" title="开启后，受邀会员满足有效人数规则时，推广者可按返佣规则获得奖励。">?</span>：</label><span class="sm-tg" id="sm-c-on" data-t="启用" data-f="禁用" onclick="smTg(this)">启用</span></div>
+        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>奖励稽核倍数：</label><input class="f-input" id="sm-c-audit" placeholder="只可以输入整数" style="width:150px"><span style="margin-left:8px">倍</span></div>
+        <div class="sm-row"><label>每次领取推广返佣后清除奖励<span class="sm-q" title="用户领取推广奖励返佣后（不是有效投注返佣），则从第一级开始重新累计">?</span>：</label><span class="sm-tg off" id="sm-c-clr" data-t="启用" data-f="禁用" onclick="smTg(this)">禁用</span></div>
+        <h4>推广有效人数规则 <span class="sm-q" title="单个会员满足多个币种的有效人数数量时，也计算1，也就是说1个会员最多只能计算1次有效人数的计算。">?</span></h4>
+        <div class="sm-desc">按币种配置：累计充值、累计有效投注达标后，计为「计算有效人数数量」名有效客户。</div>
+        <div class="sm-cur"><span>BRL</span></div>
+        <div class="sm-row"><label>计算有效人数数量：</label><input class="f-input" value="1" disabled style="background:#f5f5f5;cursor:not-allowed;width:200px"></div>
+        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>累计充值：</label><input class="f-input" id="sm-c-dep" placeholder="请输入累计充值" style="width:400px"><span class="sm-tg" id="sm-c-depon" data-t="启" data-f="关" onclick="smTg(this);smCondOn()" style="margin-left:12px">启</span></div>
+        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>累计有效投注：</label><input class="f-input" id="sm-c-bet" placeholder="请输入累计有效投注" style="width:400px"><span class="sm-tg" id="sm-c-beton" data-t="启" data-f="关" onclick="smTg(this);smCondOn()" style="margin-left:12px">启</span></div>
+        <div class="sm-row" style="align-items:flex-start"><label style="line-height:32px">选取平台<span class="sm-q" title="上面「累计有效投注」要在指定游戏平台投注，才算有效投注。">?</span>：</label>
           <div>
             <div class="sm-rd" style="height:32px;align-items:center"><label><input type="radio" name="sm-c-pm" value="all" onchange="smPlatMode()">全部平台</label><label><input type="radio" name="sm-c-pm" value="pick" onchange="smPlatMode()">指定平台</label></div>
             <div class="sm-plat" id="sm-c-plat"></div>
           </div>
         </div>
-        <div class="sm-row"><label>满足有效条件：</label><div class="sm-rd"><label><input type="radio" name="sm-c-cond" value="and">同时满足</label><label><input type="radio" name="sm-c-cond" value="or">满足任意一种</label></div></div>
-        <div class="sm-row"><label>统计限制：</label><span style="margin-right:8px">同注册IP上限</span><input class="f-input" id="sm-c-ip" placeholder="请输入（0表示不限制）" style="width:180px;margin-right:20px"><span style="margin-right:8px">同注册设备上限</span><input class="f-input" id="sm-c-dev" placeholder="请输入（0表示不限制）" style="width:180px"></div>
+        <div class="sm-row"><label>满足有效条件<span class="sm-q" title="累计充值、累计有效投注，是否要同时满足，还是满足任意一种。">?</span>：</label><div class="sm-rd"><label><input type="radio" name="sm-c-cond" value="and">同时满足</label><label><input type="radio" name="sm-c-cond" value="or">满足任意一种</label></div></div>
+        <div class="sm-row"><label>直属限制：</label><div class="sm-rd"><label><input type="radio" name="sm-c-dl" value="new">仅限新注册</label><label><input type="radio" name="sm-c-dl" value="all">所有会员</label></div></div>
+        <div class="sm-row" style="align-items:flex-start"><label style="line-height:32px"><span style="color:#ff4d4f">* </span>统计限制：</label>
+          <div class="sm-lim" style="gap:8px">
+            <div><span style="display:inline-block;width:100px;text-align:right;margin-right:8px">同注册IP上限</span><input class="f-input" id="sm-c-ip" placeholder="0表示不限制" style="width:400px;background:#fff;cursor:text"></div>
+            <div><span style="display:inline-block;width:100px;text-align:right;margin-right:8px">同注册设备上限</span><input class="f-input" id="sm-c-dev" placeholder="0表示不限制" style="width:400px;background:#fff;cursor:text"></div>
+          </div>
+        </div>
+        <h4>推广奖励返佣规则</h4>
+        <table class="sm-tier"><thead><tr><th style="width:30%">有效人数</th><th style="width:45%">奖励金额</th><th style="text-align:center">操作</th></tr></thead><tbody id="sm-c-tier"></tbody></table>
+        <div class="sm-row" style="margin-top:20px"><label>申领终端：</label><div class="sm-ck" id="sm-c-term"></div></div>
+        <div class="sm-row" style="align-items:flex-start"><label>申领限制：</label>
+          <div class="sm-lim">
+            <div class="sm-ck"><label><input type="checkbox">绑定收款方式</label><label><input type="checkbox">完成首充可申领</label><label><input type="checkbox">同姓名只能申领1次</label><label><input type="checkbox">同登录IP只能申领1次</label><label><input type="checkbox">同注册IP只能申领1次</label></div>
+            <div><label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox">最近</label> <input class="f-input" placeholder="1-90" disabled> 天内充值次数 ≥ <input class="f-input" placeholder="次数" disabled> 次才能申领</div>
+            <div><label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox">最近</label> <input class="f-input" placeholder="90" disabled> 天内充值金额 ≥ <input class="f-input" placeholder="0表示不限制" disabled> 才能申领</div>
+          </div>
+        </div>
+        <div class="sm-row"><label><span style="color:#ff4d4f">* </span>稽核限定平台：</label><div class="sm-rd"><label><input type="radio" name="sm-c-ap" checked>不限制</label><label><input type="radio" name="sm-c-ap">仅限以下平台</label></div></div>
+        <div class="sm-row" style="align-items:flex-start"><label><span style="color:#ff4d4f">* </span>参与层级：</label>
+          <div><div class="sm-ck" id="sm-c-lv"></div><div style="font-size:12px;color:#8c8c8c;margin-top:6px">注：未勾选的层级会员仍可见此活动，但无法参与。</div></div>
+        </div>
+        <h4>推广赚钱说明</h4>
+        <textarea id="sm-c-desc" rows="5" maxlength="2000" oninput="smCnt(this,'sm-c-descn',2000)"></textarea>
+        <div class="sm-cnt" id="sm-c-descn"></div>
+        <h4>分享文案</h4>
+        <textarea id="sm-c-share" rows="4" maxlength="30" oninput="smCnt(this,'sm-c-sharen',30)"></textarea>
+        <div class="sm-cnt" id="sm-c-sharen"></div>
         <div class="sm-save"><button class="btn btn-white" onclick="smCfgFill();toast('已重置')">重 置</button><button class="btn btn-query" onclick="smCfgSave()">保 存</button></div>
       </div>
 
@@ -10112,7 +10171,15 @@ function rtLinkSave(){
 (function(){
   var PLATS = ['CQ9电子','JDB电子','MG电子','PG电子','PP电子','FC电子','MyPG电子','EVO真人'];
   // 当前活动配置（推广有效人数规则，BRL）；统计限制为演示值，0 表示不限制
-  var CFG = {dep:50, bet:100, pm:'pick', plats:['PG电子','FC电子','MyPG电子'], cond:'and', ipLimit:2, devLimit:1};
+  var CFG = {dep:50, bet:100, pm:'pick', plats:['PG电子','FC电子','MyPG电子'], cond:'and', ipLimit:2, devLimit:1,
+    on:true, audit:1, clr:false, depOn:true, betOn:true, dl:'all',
+    // t106399：活动时间（永久/自定义）与开启时间；永久=改为永久并保存的时间（已有站点为配置创建时间），自定义=开始时间
+    tm:'perm', ts:'', te:'', open:'2025-10-15 09:20:31',
+    tiers:[[1,65.88],[2,88.88],[3,118.88],[4,168.88],[5,188.88]],
+    terms:['苹果H5','安卓H5','PWA','APK','苹果包','苹果书签','APK上架包','电脑系统'],
+    levels:['默认层级','白银会员','黄金会员','铂金会员','钻石会员','VIP'],
+    desc:'Regras do evento\n\n1. Convide amigos para reivindicar bônus. Quanto mais pessoas você convidar, mais bônus você receberá;',
+    share:'分享渠道文案测试'};
   var PROMO = {
     '80010001':{acc:'138****1001'},
     '80010002':{acc:'138****1002'},
@@ -10164,9 +10231,18 @@ function rtLinkSave(){
   }
   // 充值/投注是否达标
   function meets(s){
-    var a=s.dep>=CFG.dep, b=vBet(s)>=CFG.bet;
-    return CFG.cond==='and' ? (a&&b) : (a||b);
+    var c=[];
+    if(CFG.depOn) c.push(s.dep>=CFG.dep);
+    if(CFG.betOn) c.push(vBet(s)>=CFG.bet);
+    if(!c.length) return false;
+    return CFG.cond==='and' ? c.every(Boolean) : c.some(Boolean);
   }
+  // 直属限制「仅限新注册」：注册时间不早于开启时间才算新注册；「所有会员」不看注册时间
+  function eligible(s){ return CFG.dl!=='new' || s.reg>=CFG.open; }
+  // 活动时间为自定义时，开始前、结束后不判定有效下级
+  function inTime(t){ return CFG.tm==='perm' || (t>=CFG.ts && t<=CFG.te); }
+  function dtIn(v){ return v ? v.replace('T',' ')+(v.length===16?':00':'') : ''; }
+  function dtOut(v){ return v ? v.replace(' ','T') : ''; }
   // 推广统计展示：有效会员取生效时间点的数据，无效会员取最新数据（投注按最新配置的限定平台）
   // 触发同注册IP/设备上限的会员永久无效，不再统计充值投注，显示「-」
   function showDep(s){ return s.lim ? '-' : m2(s.valid ? s.vdep : s.dep); }
@@ -10193,35 +10269,94 @@ function rtLinkSave(){
 
   /* ── 活动配置 ── */
   window.smCfgFill=function(){
+    document.querySelector('input[name="sm-c-tm"][value="'+CFG.tm+'"]').checked=true;
+    document.getElementById('sm-c-ts').value=dtOut(CFG.ts);
+    document.getElementById('sm-c-te').value=dtOut(CFG.te);
+    document.getElementById('sm-c-open').textContent=CFG.open;
+    smTgSet(document.getElementById('sm-c-on'),CFG.on);
+    smTgSet(document.getElementById('sm-c-clr'),CFG.clr);
+    smTgSet(document.getElementById('sm-c-depon'),CFG.depOn);
+    smTgSet(document.getElementById('sm-c-beton'),CFG.betOn);
+    document.getElementById('sm-c-audit').value=CFG.audit;
     document.getElementById('sm-c-dep').value=m2(CFG.dep);
     document.getElementById('sm-c-bet').value=m2(CFG.bet);
     document.getElementById('sm-c-ip').value=CFG.ipLimit;
     document.getElementById('sm-c-dev').value=CFG.devLimit;
     document.querySelector('input[name="sm-c-pm"][value="'+CFG.pm+'"]').checked=true;
     document.querySelector('input[name="sm-c-cond"][value="'+CFG.cond+'"]').checked=true;
+    document.querySelector('input[name="sm-c-dl"][value="'+CFG.dl+'"]').checked=true;
     document.getElementById('sm-c-plat').innerHTML=PLATS.map(function(p){
       return '<label><input type="checkbox" value="'+p+'"'+(CFG.plats.indexOf(p)>=0?' checked':'')+'>'+p+'</label>';
     }).join('');
-    smPlatMode();
+    document.getElementById('sm-c-tier').innerHTML=CFG.tiers.map(function(t){
+      return '<tr><td><input value="'+t[0]+'"></td><td><input value="'+t[1]+'"></td><td style="text-align:center;white-space:nowrap"><span class="sm-link" onclick="smTierAdd(this)">增加</span> <span style="color:#ff4d4f;cursor:pointer;margin-left:8px" onclick="smTierDel(this)">减少</span></td></tr>';
+    }).join('');
+    document.getElementById('sm-c-term').innerHTML=CFG.terms.map(function(t){ return '<label><input type="checkbox" checked>'+t+'</label>'; }).join('');
+    document.getElementById('sm-c-lv').innerHTML='<label style="width:100%"><input type="checkbox" checked>全部层级</label>'+CFG.levels.map(function(t){ return '<label><input type="checkbox" checked>'+t+'</label>'; }).join('');
+    document.getElementById('sm-c-desc').value=CFG.desc;
+    document.getElementById('sm-c-share').value=CFG.share;
+    smCnt(document.getElementById('sm-c-desc'),'sm-c-descn',2000);
+    smCnt(document.getElementById('sm-c-share'),'sm-c-sharen',30);
+    smPlatMode(); smTimeMode(); smCondOn();
+  };
+  function smTgSet(el,on){ el.classList.toggle('off',!on); el.textContent=on?el.dataset.t:el.dataset.f; }
+  function smTgOn(id){ return !document.getElementById(id).classList.contains('off'); }
+  window.smTg=function(el){ smTgSet(el, el.classList.contains('off')); };
+  window.smCondOn=function(){
+    [['sm-c-depon','sm-c-dep'],['sm-c-beton','sm-c-bet']].forEach(function(p){
+      var on=smTgOn(p[0]), i=document.getElementById(p[1]);
+      i.disabled=!on; i.style.background=on?'#fff':'#f5f5f5';
+    });
+  };
+  window.smCnt=function(el,id,max){ document.getElementById(id).textContent=el.value.length+' / '+max; };
+  window.smTierAdd=function(el){
+    var tr=el.closest('tr'), n=tr.cloneNode(true);
+    n.querySelectorAll('input').forEach(function(i){ i.value=''; });
+    tr.parentNode.insertBefore(n,tr.nextSibling);
+  };
+  window.smTierDel=function(el){
+    var tb=document.getElementById('sm-c-tier');
+    if(tb.rows.length<=1){ toast('至少保留一个档位',true); return; }
+    el.closest('tr').remove();
   };
   window.smPlatMode=function(){
     var all=document.querySelector('input[name="sm-c-pm"]:checked').value==='all';
     document.getElementById('sm-c-plat').style.display=all?'none':'';
   };
+  window.smTimeMode=function(){
+    var c=document.querySelector('input[name="sm-c-tm"]:checked').value==='custom';
+    document.getElementById('sm-c-trange').style.display=c?'':'none';
+  };
   // 保存：已生效下级不受影响；原本无效的下级立即按新配置重算，满足即转为有效；触发同注册IP/设备上限的下级永久无效，不参与重算
+  // 直属限制为「仅限新注册」时，注册时间早于开启时间的下级不计入；自定义活动时间外不判定
   window.smCfgSave=function(){
-    var d=val('sm-c-dep'), b=val('sm-c-bet'), ip=val('sm-c-ip'), dv=val('sm-c-dev');
-    if(d===''||isNaN(+d)){ toast('请输入累计充值',true); return; }
-    if(b===''||isNaN(+b)){ toast('请输入累计有效投注',true); return; }
+    var tm=document.querySelector('input[name="sm-c-tm"]:checked').value;
+    var ts=dtIn(val('sm-c-ts')), te=dtIn(val('sm-c-te'));
+    if(tm==='custom'){
+      if(!ts||!te){ toast('请选择活动时间',true); return; }
+      if(te<=ts){ toast('结束时间需晚于开始时间',true); return; }
+    }
+    var au=val('sm-c-audit'), d=val('sm-c-dep'), b=val('sm-c-bet'), ip=val('sm-c-ip'), dv=val('sm-c-dev');
+    if(!/^\d+$/.test(au)){ toast('请填写奖励稽核倍数（整数）',true); return; }
+    var depOn=smTgOn('sm-c-depon'), betOn=smTgOn('sm-c-beton');
+    if(depOn && (d===''||isNaN(+d))){ toast('请输入累计充值',true); return; }
+    if(betOn && (b===''||isNaN(+b))){ toast('请输入累计有效投注',true); return; }
     if(!/^\d+$/.test(ip)||!/^\d+$/.test(dv)){ toast('请输入统计限制（0表示不限制）',true); return; }
     var pm=document.querySelector('input[name="sm-c-pm"]:checked').value;
     var plats=[].slice.call(document.querySelectorAll('#sm-c-plat input:checked')).map(function(i){return i.value;});
     if(pm==='pick' && !plats.length){ toast('请选择平台',true); return; }
-    CFG={dep:+d, bet:+b, pm:pm, plats:plats, cond:document.querySelector('input[name="sm-c-cond"]:checked').value, ipLimit:+ip, devLimit:+dv};
-    var t=nowStr(), n=0;
-    SUBS.slice().sort(function(a,b){ return a.reg.localeCompare(b.reg); }).forEach(function(s){
-      if(!s.valid && !s.lim && meets(s)){ s.valid=true; s.vt=t; s.vdep=s.dep; s.vbet=vBet(s); n++; }
-    });
+    var tiers=[].slice.call(document.querySelectorAll('#sm-c-tier tr')).map(function(tr){ var i=tr.querySelectorAll('input'); return [i[0].value,i[1].value]; });
+    var t=nowStr();
+    var open = tm==='custom' ? ts : (CFG.tm==='perm' ? CFG.open : t);
+    CFG={dep:+d||0, bet:+b||0, pm:pm, plats:plats, cond:document.querySelector('input[name="sm-c-cond"]:checked').value, ipLimit:+ip, devLimit:+dv,
+      on:smTgOn('sm-c-on'), audit:+au, clr:smTgOn('sm-c-clr'), depOn:depOn, betOn:betOn, dl:document.querySelector('input[name="sm-c-dl"]:checked').value,
+      tm:tm, ts:ts, te:te, open:open, tiers:tiers, terms:CFG.terms, levels:CFG.levels, desc:val('sm-c-desc'), share:val('sm-c-share')};
+    var n=0;
+    if(CFG.on && inTime(t)){
+      SUBS.slice().sort(function(a,b){ return a.reg.localeCompare(b.reg); }).forEach(function(s){
+        if(!s.valid && !s.lim && eligible(s) && meets(s)){ s.valid=true; s.vt=t; s.vdep=s.dep; s.vbet=vBet(s); n++; }
+      });
+    }
     smCfgFill(); smStatRender();
     toast(n ? '保存成功，'+n+' 名无效下级按新配置转为有效' : '保存成功');
   };
