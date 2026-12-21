@@ -282,6 +282,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <div class="seg" id="seg-dcount"><button class="on" data-v="1">1 个（PIX）</button><button data-v="3">3 个</button></div></div>
     <div class="grp"><div class="lb">PIX 的标签（单选）</div>
       <div class="seg" id="seg-dtag"><button data-v="none">无</button><button class="on" data-v="give">赠送（标签值 10%）</button><button data-v="rec">推荐（Rápido）</button></div></div>
+    <div class="grp"><div class="lb">PIX 优惠比例(%)</div>
+      <div class="seg" id="seg-dratio"><button class="on" data-v="10">10（每笔送 10%）</button><button data-v="0">0（不送）</button></div></div>
     <div class="grp"><div class="lb">限时充值返利</div>
       <div class="seg" id="seg-act"><button class="on" data-v="off">未生效</button><button data-v="on">生效中（PIX 为生效方式）</button></div></div>
     <div class="grp"><div class="lb">首笔充值活动 · 在充值页展示金额</div>
@@ -298,7 +300,9 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <div class="seg" id="seg-wg2"><button data-v="off">未配置</button><button class="on" data-v="on">已配置（手机里点按钮切换）</button></div></div>
     <div class="sec" style="margin-top:6px">以下为提现大类 PIX 的配置</div>
     <div class="grp"><div class="lb">PIX 的标签（单选）</div>
-      <div class="seg" id="seg-wtag"><button data-v="none">无</button><button data-v="give">赠送（提款返现 5%）</button><button class="on" data-v="rec">推荐（Rápido）</button></div></div>
+      <div class="seg" id="seg-wtag"><button data-v="none">无</button><button data-v="give">赠送</button><button class="on" data-v="rec">推荐（Rápido）</button></div></div>
+    <div class="grp"><div class="lb">PIX 提款返现比例(%)</div>
+      <div class="seg" id="seg-wratio"><button class="on" data-v="0">0（不返现）</button><button data-v="5">5</button></div></div>
     <div class="grp"><div class="lb">是否允许金额自定义</div>
       <div class="seg" id="seg-custom"><button class="on" data-v="on">开启</button><button data-v="off">关闭（只能点按钮金额）</button></div></div>
     <div class="grp"><div class="lb">提现文案</div>
@@ -401,13 +405,13 @@ var UI={
   navMine:'data:image/webp;base64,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',
 };
 // ── 演示配置 ──
-var C={fd:'off',dmax:'off',wmax:'off',dg2:'on',wg2:'on',gtag:'none',dcount:'1',dtag:'give',act:'off',dcustom:'on',dtext:'on',wtag:'rec',fee:'tier',custom:'on',text:'on',entry:'open'};
+var C={fd:'off',dmax:'off',wmax:'off',dg2:'on',wg2:'on',gtag:'none',dcount:'1',dtag:'give',dratio:'10',wratio:'0',act:'off',dcustom:'on',dtext:'on',wtag:'rec',fee:'tier',custom:'on',text:'on',entry:'open'};
 var S={tab:'dep',dg:0,dm:0,damt:'',wg:0,wamt:'',rules:false,optin:true,fdClaim:true};   // fdClaim：首笔奖励领取选择，每次进入充值页默认「领取」
 // 首笔充值活动（是否在充值页展示金额 = 是）示例：档位 充值金额(≥)→奖励，稽核 本金+赠送 1 倍
 var FD_TIERS=[[50,3],[100,8],[500,50],[1000,120]], FD_AUDIT=1, FD_BOTH=true;
 function fdOn(){return C.fd==='on'&&S.tab==='dep'&&S.dg===0&&!actOn()}   // 限时充值返利生效时不显示领取选择
 function fdBonus(a){var v=0;FD_TIERS.forEach(function(x){if(a>=x[0])v=x[1]});return v}   // 匹配 ≥ 档位金额的最高一档，低于最低档 = 0
-function giftOf(a){var cur=methods()[S.dm]; if(!a||!cur||cur.tag!=='give') return 0; var v=a*DEP_RATIO/100; return depMax()>0?Math.min(v,depMax()):v}   // 方式赠送金额 = 金额 × 优惠比例（有每日上限时封顶）
+function giftOf(a){var cur=methods()[S.dm]; if(!a||!cur||DEP_RATIO<=0) return 0; var v=a*DEP_RATIO/100; return depMax()>0?Math.min(v,depMax()):v}   // 方式赠送金额 = 金额 × 优惠比例（有每日上限时封顶）
 function fdOf(a){return fdOn()&&S.fdClaim?fdBonus(a):0}   // 开关打开且达到最低档才有首笔奖励
 function quickBonus(q){return giftOf(q)+fdOf(q)}   // 快捷金额第二行：本次可得奖励合计（方式赠送 + 首笔奖励）   // optin：限时充值返利「参加」勾选，UAT 默认勾选
 var NG_QUICK=[10,20,50,100,1000,5000], NG_LIMIT=[1,500000];   // 第二个大类 NewGPay：存款按 NGC 计（1 NGC = 1 R$），示例取自 UAT
@@ -450,7 +454,7 @@ function depBadge(m){
   return null;
 }
 function wdBadge(){
-  if(C.wtag==='give') return {kind:'give',text:'+'+WD_RATIO+'%'};
+  if(C.wtag==='give') return WD_RATIO>0?{kind:'give',text:'+'+WD_RATIO+'%'}:null;
   if(C.wtag==='rec') return {kind:'rec',text:REC_TEXT};
   return null;
 }
@@ -566,11 +570,11 @@ function renderDep(){
     '</div>';
   renderDepBar();
 }
-// 奖励卡片：列出本次充值的奖励来源；方式赠送（标签为赠送）一行，首笔充值奖励（活动在充值页展示）一行带开关
+// 奖励卡片：列出本次充值的奖励来源；方式赠送（优惠比例 > 0）一行，首笔充值奖励（活动在充值页展示）一行带开关
 var IC_COIN='<svg class="bn-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>';
 var IC_GIFT='<svg class="bn-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></svg>';
 function bonusCard(cur,amt){
-  var give=cur&&cur.tag==='give', fd=fdOn();
+  var give=DEP_RATIO>0, fd=fdOn();   // 方式赠送按优惠比例判断：0 = 不送
   if(!give&&!fd) return '';   // 没有任何奖励来源不显示卡片
   var g=giftOf(amt), min=FD_TIERS[0][0], below=amt>0&&amt<min, on=S.fdClaim&&!below, f=on?fdBonus(amt):0, rows='', n=0;
   if(give){
@@ -593,7 +597,7 @@ function depBonus(){
   if(S.dg===1) return null;
   var ms=methods(),cur=ms[S.dm],b=depBadge(cur),amt=num(S.damt);
   if(!amt) return null;
-  if(b&&b.kind==='give'){var v=amt*DEP_RATIO/100;   // 方式标签为赠送才有充值返现
+  if(!(b&&b.kind==='act')&&DEP_RATIO>0){var v=amt*DEP_RATIO/100;   // 优惠比例 > 0 才有方式赠送（与标签无关）
    return depMax()>0?Math.min(v,depMax()):v;}
   return null;   // 限时充值返利的奖励按活动现有逻辑另行发放，结算栏沿用现状
 }
@@ -619,8 +623,8 @@ function renderWd(){
   var bp=wdBadge(), b=S.wg===1?null:bp, amt=num(S.wamt);   // 标签演示只配在 PIX 上，NewGPay 大类为「无」
   var tall=S.wg!==1&&WD_QUICK.some(function(q){return !!feeTier(q)});   // 有手续费（第二行或右上角标）时，全部按钮统一拉高
   var quick=WD_QUICK.map(function(q){
-    // 角标：提款返现 = +比例（标签为赠送，浮出按钮的橙底角标，同现网）；手续费按该金额所在档位还原：比例 = 右上角「-比例% taxa」，固额 = 金额下方一行「-R$ 金额 taxa」；两者不会同时配置
-    var ft=S.wg===1?null:feeTier(q), badge=b&&b.kind==='give'?'+'+WD_RATIO+'%':(ft&&ft.type==='ratio'?'-'+String(ft.value).replace('.',',')+'%':''), sub=ft&&ft.type==='fixed'?'-R$ '+fmt(ft.value)+' '+t('taxa'):'';
+    // 角标：提款返现 = +比例（返现比例 > 0，浮出按钮的橙底角标，同现网）；手续费按该金额所在档位还原：比例 = 右上角「-比例% taxa」，固额 = 金额下方一行「-R$ 金额 taxa」；两者不会同时配置
+    var ft=S.wg===1?null:feeTier(q), badge=WD_RATIO>0?'+'+WD_RATIO+'%':(ft&&ft.type==='ratio'?'-'+String(ft.value).replace('.',',')+'%':''), sub=ft&&ft.type==='fixed'?'-R$ '+fmt(ft.value)+' '+t('taxa'):'';
     if(badge.charAt(0)==='-') badge+=' '+t('taxa');
     return '<button class="wd-quick__item'+(amt===q?' wd-quick__item--active':'')+'" onclick="pickWamt('+q+')"><span>R$ '+fmt(q)+'</span>'+(sub?'<span class="wd-quick__sub">'+sub+'</span>':'')+(badge?'<span class="wd-cashback-badge'+(badge.charAt(0)==='-'?' wd-fee-badge':'')+'">'+badge+'</span>':'')+'</button>';
   }).join('');
@@ -637,7 +641,7 @@ function renderWd(){
       '<div id="feeTip"></div>'+
       '<div class="wd-amount'+(S.wamt?' has-val':'')+'"><span class="wd-amount__prefix">R$</span><input id="wamt" inputmode="decimal" placeholder="'+fmt(WD_LIMIT[0])+'-'+fmt(WD_LIMIT[1])+'" value="'+S.wamt+'"'+(C.custom==='off'?' readonly':'')+' oninput="S.wamt=this.value;renderWdBar();renderFeeTip();renderQuickActive(\'wd\');renderData();this.parentNode.classList.toggle(\x27has-val\x27,!!this.value)"><button class="wd-clear" onclick="clearAmt(\x27wd\x27)"><img src="'+UI.wdClear+'"></button>'+(C.custom==='off'?'':'<button class="wd-amount__all" onclick="allIn()">'+t('all')+'</button>')+'</div>'+
       (C.text==='on'?'<p class="wd-remind">'+t('wdText')+'</p>':'')+
-      '<div class="wd-quick'+(b&&b.kind==='give'?' wd-quick--tagged':'')+(tall?' wd-quick--tall':'')+'" id="wquick">'+quick+'</div>'+
+      '<div class="wd-quick'+(WD_RATIO>0?' wd-quick--tagged':'')+(tall?' wd-quick--tall':'')+'" id="wquick">'+quick+'</div>'+
     '</section>';
   renderFeeTip(); renderWdBar();
 }
@@ -648,7 +652,7 @@ function renderFeeTip(){
   el.innerHTML='<p class="wd-fee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5" stroke-linecap="round"/><circle cx="12" cy="7.8" r=".9" fill="currentColor"/></svg><span>'+t('fee').replace('{fee}',fmt(f.fee))+'</span></p>';
 }
 function wdBonus(){
-  var amt=num(S.wamt); if(!amt||C.wtag!=='give'||S.wg===1) return null;   // 提现大类标签为赠送才有提款返现
+  var amt=num(S.wamt); if(!amt||WD_RATIO<=0||S.wg===1) return null;   // 返现比例 > 0 才有提款返现（与标签无关）
   var v=amt*WD_RATIO/100;   // 按提款金额（扣手续费前）计算
   return wdMax()>0?Math.min(v,wdMax()):v;
 }
@@ -699,7 +703,7 @@ function renderData(){
       ['充值按钮','「Recarregar agora」','选了金额后改为「Depositar R$ {金额}」；未选金额仍为「Recarregar agora」（置灰）']
     ]);
     h+='<h3>二、奖励卡片</h3><div class="blk">标题「{n} bônus neste depósito」，n = 本次实际能拿到的奖励项数；一项都没有时显示「Sem bônus neste depósito」。</div>'+tb(['行','显示条件','右侧金额','下方小字'],[
-      ['方式赠送：币堆图标 +「{优惠比例}% em todo depósito」+ 问号','当前方式标签为赠送','+R$ {充值金额 × 优惠比例}（有每日最高优惠时封顶）；未选金额不显示','点问号展开：配置了每日最高优惠时先显示「Bônus máximo diário」，再显示提现所需流水'],
+      ['方式赠送：币堆图标 +「{优惠比例}% em todo depósito」+ 问号','当前方式优惠比例 > 0','+R$ {充值金额 × 优惠比例}（有每日最高优惠时封顶）；未选金额不显示','点问号展开：配置了每日最高优惠时先显示「Bônus máximo diário」，再显示提现所需流水'],
       ['首笔奖励：礼物图标 +「Bônus do 1º depósito」+ 开关','首笔充值活动「是否在充值页展示金额 = 是」且会员符合条件（见「五」）','开关打开且达到档位：橙字 +R$ {档位奖励}；关闭或低于最低档：灰字 R$ 0,00','打开：「Aposta {n}× (incl. depósito)」；关闭：「Não receber」；低于最低档：「A partir de R$ {最低档金额}」，开关置灰不能打开']
     ]);
     h+='<ul><li>开关默认打开，每次进入充值页重置为打开；切换后快捷金额第二行、卡片金额、结算栏「Você recebe」同步变化。</li><li>输入或选择金额后卡片实时更新。</li></ul>';
@@ -715,7 +719,7 @@ function renderData(){
       ['标签 = 推荐','推荐文案（运营自定义）'],
       ['标签 = 无','不显示']
     ]);
-    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>只有标签为赠送的方式有充值赠送：方式角标 +N% 取标签值(%)，只做展示；快捷金额第二行、奖励卡片、结算栏的赠送金额按优惠比例(%)计算。</li></ul>';
+    h+='<ul><li>标签单选，一个方式同时只有一种标签。</li><li>大类角标与方式角标各自显示，互不影响。</li><li>标签只决定方式角标：赠送时显示 +{标签值}%，只做展示。</li><li>充值赠送按支付方式「优惠比例(%)」：大于 0 时快捷金额第二行、奖励卡片、结算栏按该比例计算；为 0 时不送，与标签无关。</li></ul>';
     h+='<h3>四、取值位置</h3>'+tb(['前台内容','读取的配置'],[
       ['大类页签（名称、顺序、角标）','支付管理 › 编辑支付大类 › 状态、排序、标签、标签值(%)、推荐文案'],
       ['方式按钮（名称、顺序）','支付管理 › 大类下启用的支付方式；编辑支付方式 › 前台显示名称、排序'],
@@ -771,7 +775,7 @@ function renderData(){
       ['推荐','角标文案','按提款手续费显示（见下）'],
       ['无','不显示','按提款手续费显示（见下）']
     ]);
-    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>只有标签为赠送的提现大类有提款返现：快捷金额显示 +{比例}% 角标，结算栏「Bônus extra」按提款返现比例计算；推荐 / 无时不显示。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}% taxa」（如 -1,5% taxa）；落在固额档位，按钮金额下方显示「-R$ {金额} taxa」（如 -R$ 2,00 taxa）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>手续费与赠送样式区分：比例角标<b>贴在按钮右上角内侧</b>（右上、左下圆角，淡橙底橙字），返现角标为浮出按钮的橙底黑字；固额第二行为橙字。充提页橙色统一用线上返现角标的橙色 rgb(230,150,27)（#E6961B）。</li><li><b>快捷金额卡片（充提统一）</b>：每行 3 个，间距 .2rem（有浮出的返现角标时行距 .28rem）；高 .88rem，有第二行或手续费角标时全部 1.16rem；圆角 .16rem。未选中：深色底 rgb(23,22,22)、边框 rgb(51,47,28)、金额白字；选中：亮黄边框、淡黄底、金额亮黄字；第二行在两种状态下都保持橙色。点按钮选中并填入输入框；输入的金额与某个按钮相同时，该按钮自动变为选中。</li><li>控制台「提现大类 PIX 的提款手续费」可切换：综合（固额 + 比例）、全部比例、全部固额、未配置。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。后台「提现设置」保存时，两者都已配置则提示先关闭其中一项。</li></ul>';
+    h+='<ul><li>标签单选，一个按钮最多 1 个角标。</li><li>提款返现按提现大类「返现比例」：大于 0 时快捷金额显示 +{比例}% 角标（沿用现网），结算栏「Bônus extra」按返现比例计算；为 0 时不返现，与标签无关。</li><li>手续费与返现互斥：提现设置保存时，配置了手续费阶梯且返现比例 > 0，提示「提款手续费与提款返现不能同时配置，请删除手续费阶梯或将返现比例设为 0」。</li><li>提款手续费：按钮金额落在比例档位，右上角显示「-{比例}% taxa」（如 -1,5% taxa）；落在固额档位，按钮金额下方显示「-R$ {金额} taxa」（如 -R$ 2,00 taxa）；未配置手续费、不在任何档位、或该档为 0 时不显示。</li><li>手续费与赠送样式区分：比例角标<b>贴在按钮右上角内侧</b>（右上、左下圆角，淡橙底橙字），返现角标为浮出按钮的橙底黑字；固额第二行为橙字。充提页橙色统一用线上返现角标的橙色 rgb(230,150,27)（#E6961B）。</li><li><b>快捷金额卡片（充提统一）</b>：每行 3 个，间距 .2rem（有浮出的返现角标时行距 .28rem）；高 .88rem，有第二行或手续费角标时全部 1.16rem；圆角 .16rem。未选中：深色底 rgb(23,22,22)、边框 rgb(51,47,28)、金额白字；选中：亮黄边框、淡黄底、金额亮黄字；第二行在两种状态下都保持橙色。点按钮选中并填入输入框；输入的金额与某个按钮相同时，该按钮自动变为选中。</li><li>控制台「提现大类 PIX 的提款手续费」可切换：综合（固额 + 比例）、全部比例、全部固额、未配置。</li><li>同一个提现大类不能同时配置提款手续费和提款返现，所以快捷金额上不会同时出现两种显示。（保存校验见上一条）</li></ul>';
     h+='<h3>三、手续费提示</h3><ul>'+
       '<li>输入金额后，金额输入框上方显示一行橙色提示「para saques {手续费} Taxa de Manuseio」，手续费只显示数字（如 2,00）；未输入金额不显示。</li>'+
       '<li>手续费金额由后台返回，前台只展示；为 0 时也显示，金额为 0,00。</li>'+
@@ -805,13 +809,14 @@ function bindSeg(id,key){
       b.classList.add('on');
       if(key==='lang') LANG=b.dataset.v; else C[key]=b.dataset.v;
       if(key==='dcount'||key==='dtag'||key==='act'||key==='lang'){}
-      if(['fd','dg2','gtag','dcount','dtag','act','dcustom','dtext','dmax'].indexOf(key)>-1) S.tab='dep';
+      if(['fd','dg2','gtag','dcount','dtag','dratio','act','dcustom','dtext','dmax'].indexOf(key)>-1) S.tab='dep';
       if(key==='fd') S.fdClaim=true;
-      // 提款手续费与提款返现不能同时配置：打开一项时另一项自动关闭（后台保存时提示先关闭另一项）
-      if(key==='wtag'&&C.wtag==='give'&&C.fee!=='none'){C.fee='none';segOn('seg-fee','none');ftoast('提款返现与提款手续费不能同时配置，已关闭手续费')}
-      if(key==='fee'&&C.fee!=='none'&&C.wtag==='give'){C.wtag='none';segOn('seg-wtag','none');ftoast('提款手续费与提款返现不能同时配置，已把标签改为无')}
+      // 提款手续费与提款返现不能同时配置：演示时配置一项会清掉另一项（后台保存时拦截并提示）
+      if(key==='wratio'&&C.wratio!=='0'&&C.fee!=='none'){C.fee='none';segOn('seg-fee','none');ftoast('提款手续费与提款返现不能同时配置，已删除手续费阶梯')}
+      if(key==='fee'&&C.fee!=='none'&&C.wratio!=='0'){C.wratio='0';segOn('seg-wratio','0');ftoast('提款手续费与提款返现不能同时配置，已将返现比例设为 0')}
+      DEP_RATIO=+C.dratio; WD_RATIO=+C.wratio;
       if(key==='dcustom'&&C.dcustom==='off'&&DEP_QUICK.indexOf(num(S.damt))<0) S.damt='';
-      if(['wg2','wtag','fee','custom','text','wmax'].indexOf(key)>-1&&C.entry==='open') S.tab='wd';
+      if(['wg2','wtag','wratio','fee','custom','text','wmax'].indexOf(key)>-1&&C.entry==='open') S.tab='wd';
       if(key==='entry'&&C.entry==='close') S.tab='dep';
       if(key==='custom'&&C.custom==='off'&&WD_QUICK.indexOf(num(S.wamt))<0) S.wamt='';
       S.rules=false; render();
@@ -819,7 +824,7 @@ function bindSeg(id,key){
   });
 }
 bindSeg('seg-fd','fd');bindSeg('seg-lang','lang');bindSeg('seg-dg2','dg2');bindSeg('seg-wg2','wg2');bindSeg('seg-gtag','gtag');bindSeg('seg-dcount','dcount');bindSeg('seg-dtag','dtag');bindSeg('seg-act','act');bindSeg('seg-dcustom','dcustom');bindSeg('seg-dtext','dtext');bindSeg('seg-dmax','dmax');bindSeg('seg-wmax','wmax');
-bindSeg('seg-wtag','wtag');bindSeg('seg-fee','fee');bindSeg('seg-custom','custom');bindSeg('seg-text','text');bindSeg('seg-entry','entry');
+bindSeg('seg-wtag','wtag');bindSeg('seg-dratio','dratio');bindSeg('seg-wratio','wratio');bindSeg('seg-fee','fee');bindSeg('seg-custom','custom');bindSeg('seg-text','text');bindSeg('seg-entry','entry');
 render();
 </script>
 </body>

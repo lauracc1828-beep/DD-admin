@@ -200,7 +200,7 @@ a.lk{color:#0961BD;text-decoration:none}
 <table>
 <thead><tr><th style="width:26%">触发操作</th><th style="width:26%">判断条件</th><th style="width:12%">结果</th><th>提示文案</th></tr></thead>
 <tbody>
-<tr><td class="wrap">保存提现设置</td><td class="wrap">该提现大类同时配置了提现手续费和提款返现</td><td class="wrap">拦截，不保存</td><td class="wrap msg">提款手续费与提款返现不能同时配置，请先关闭其中一项</td></tr>
+<tr><td class="wrap">保存提现设置</td><td class="wrap">该提现大类配置了手续费阶梯，且返现比例 &gt; 0</td><td class="wrap">拦截，不保存</td><td class="wrap msg">提款手续费与提款返现不能同时配置，请删除手续费阶梯或将返现比例设为 0</td></tr>
 </tbody>
 </table>
 <p class="rest">因此取款页同一个提现大类的快捷金额上，手续费（<a class="lk" href="#p10">10</a>）和返现角标不会同时出现。</p>
@@ -220,7 +220,7 @@ a.lk{color:#0961BD;text-decoration:none}
 <tr><td class="c"><span class="no">9</span></td><td>限时充值返利生效时</td><td>页面沿用现有显示，不改动</td></tr>
 </tbody>
 </table>
-<p class="rest">其余不变。下文示例：PIX 标签 = 赠送、优惠比例 10%；首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍。</p>
+<p class="rest">其余不变。下文示例：PIX 优惠比例 10%；首笔档位 50→3 / 100→8 / 500→50 / 1000→120，稽核本金+赠送 1 倍。</p>
 
 <div class="pt" id="p5">
 <h3><span class="no">5</span>快捷金额：标题行 + 两行按钮</h3>
@@ -230,7 +230,7 @@ a.lk{color:#0961BD;text-decoration:none}
 <tr><td>标题行</td><td class="wrap">左「Escolha o valor」，右「+ bônus total」；有任一按钮显示第二行时才显示</td></tr>
 <tr><td>按钮第一行</td><td class="wrap">「R$ {金额}」</td></tr>
 <tr><td>按钮第二行</td><td class="wrap">「+R$ {奖励合计}」，奖励合计 = 方式赠送 + 首笔奖励；合计为 0 时不显示；只要有一个按钮显示第二行，全部按钮统一拉高</td></tr>
-<tr><td>方式赠送</td><td class="wrap">按钮金额 × 当前方式优惠比例；配置了每日最高优惠时不超过该金额；只有方式标签 = 赠送时计算，否则为 0</td></tr>
+<tr><td>方式赠送</td><td class="wrap">按钮金额 × 当前方式优惠比例；配置了每日最高优惠（大于 0）时不超过该金额；优惠比例为 0 时方式赠送为 0</td></tr>
 <tr><td>首笔奖励</td><td class="wrap">首笔奖励行显示且开关打开时，取按钮金额对应的首笔档位奖励（≥ 档位金额的最高一档）；低于最低档、开关关闭、不显示首笔奖励行时为 0</td></tr>
 <tr><td>示例</td><td class="wrap">开关打开：R$ 100,00 第二行 +R$ 18,00（10,00 + 8,00）；开关关闭：+R$ 10,00</td></tr>
 </tbody>
@@ -242,10 +242,10 @@ a.lk{color:#0961BD;text-decoration:none}
 <table>
 <thead><tr><th style="width:20%">项目</th><th>规则</th></tr></thead>
 <tbody>
-<tr><td>显示条件</td><td class="wrap">当前方式标签 = 赠送，或显示首笔奖励行（<a class="lk" href="#p7">7</a>）；两者都没有时不显示卡片</td></tr>
+<tr><td>显示条件</td><td class="wrap">当前方式优惠比例 &gt; 0，或显示首笔奖励行（<a class="lk" href="#p7">7</a>）；两者都没有时不显示卡片</td></tr>
 <tr><td>标题</td><td class="wrap">「{n} bônus neste depósito」，n = 本次实际能拿到的奖励项数；n = 0 时显示「Sem bônus neste depósito」</td></tr>
-<tr><td>方式赠送行</td><td class="wrap">方式标签 = 赠送时显示：图标 +「{优惠比例}% em todo depósito」+ 问号，右侧「+R$ {方式赠送}」</td></tr>
-<tr><td>方式赠送行 · 问号</td><td class="wrap">点击在行下展开「Requisito de apostas para saque: {n}× o valor do bônus」（{n} = 方式的提现所需流水倍数）；配置了每日最高优惠时上方多一行「Bônus máximo diário: R$ {上限}」；再点收起</td></tr>
+<tr><td>方式赠送行</td><td class="wrap">当前方式优惠比例 &gt; 0 时显示：图标 +「{优惠比例}% em todo depósito」+ 问号，右侧「+R$ {方式赠送}」</td></tr>
+<tr><td>方式赠送行 · 问号</td><td class="wrap">点击在行下展开「Requisito de apostas para saque: {n}× o valor do bônus」（{n} = 方式的提现所需流水倍数）；配置了每日最高优惠（大于 0）时上方多一行「Bônus máximo diário: R$ {上限}」；再点收起</td></tr>
 <tr><td>首笔奖励行</td><td class="wrap">见 <a class="lk" href="#p7">7</a></td></tr>
 <tr><td>金额更新</td><td class="wrap">输入或选择金额后实时更新；未输入金额时各行不显示金额</td></tr>
 </tbody>
@@ -336,7 +336,7 @@ a.lk{color:#0961BD;text-decoration:none}
 </table>
 <ul>
 <li>只要有一个按钮显示手续费，全部按钮统一拉高。</li>
-<li>提款返现仍为「+{比例}%」角标；同一提现大类不会同时配置手续费和返现（<a class="lk" href="#p4">4</a>）。</li>
+<li>提款返现角标沿用现网（返现比例 &gt; 0 时显示「+{返现比例}%」）；同一提现大类不会同时配置手续费阶梯和返现（<a class="lk" href="#p4">4</a>）。</li>
 </ul>
 <div class="fig">
 <div class="fig-cap"><b>修改：</b>快捷金额手续费、结算栏 · <b>位置：</b>取款页（示例：PIX 手续费 0–100,00 固额 2,00，100,01 以上比例 1,5%）</div>
