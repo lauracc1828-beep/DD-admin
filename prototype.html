@@ -10200,6 +10200,8 @@ function rtLinkSave(){
     // 同注册IP：IP 上限 2，80020008 为该 IP 第 3 个注册，触发上限永久无效（充值投注未达标）
     {id:'80020008',acc:'138****2008',pid:'80010003',reg:'2026-10-27 06:05:10',ip:'192.0.2.10',dev:'D08',term:'安卓H5', dep:30, bets:{'PG电子':400},valid:false,vt:'',lim:{ip:2}},
     {id:'80020006',acc:'138****2006',pid:'80010003',reg:'2026-10-27 06:01:24',ip:'192.0.2.10',dev:'D06',term:'电脑系统',dep:100,bets:{'MyPG电子':180},valid:true, vdep:100, vbet:120, vt:'2026-10-27 06:40:02'},
+    // 拉线到其他上级后又拉回原上级：新增一条记录，已计入过该上级领奖，不再计为有效
+    {id:'80020006',acc:'138****2006',pid:'80010003',reg:'2026-10-27 06:01:24',ip:'192.0.2.10',dev:'D06',term:'电脑系统',dep:100,bets:{'MyPG电子':180},valid:false,vt:'',back:true},
     {id:'80020007',acc:'138****2007',pid:'80010003',reg:'2026-10-27 06:00:59',ip:'192.0.2.10',dev:'D07',term:'电脑系统',dep:100,bets:{'PG电子':150},valid:true, vdep:100, vbet:110, vt:'2026-10-27 06:30:11'},
     {id:'80020009',acc:'138****2009',pid:'80010004',reg:'2026-10-08 02:08:29',ip:'192.0.2.26',dev:'D09',term:'电脑系统',dep:20, bets:{'PP电子':60},valid:false,vt:''},
     {id:'80020010',acc:'138****2010',pid:'80010004',reg:'2026-10-05 07:59:16',ip:'192.0.2.27',dev:'D10',term:'电脑系统',dep:0,  bets:{},valid:false,vt:''},
@@ -10222,7 +10224,7 @@ function rtLinkSave(){
     return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds());
   }
   function val(id){ return document.getElementById(id).value.trim(); }
-  function subsOf(pid){ return SUBS.filter(function(s){ return s.pid===pid; }); }
+  function subsOf(pid){ return SUBS.filter(function(s){ return s.pid===pid && !s.back; }); }
   // 按最新配置的限定平台统计有效投注
   function vBet(s){
     var sum=0;
@@ -10252,6 +10254,7 @@ function rtLinkSave(){
   function sameFlag(s){ return (sameIp(s).length>1 || sameDev(s).length>1) ? '是' : '否'; }
   // 备注：触发同注册IP/设备上限的下级说明原因（上限取触发时的配置值）
   function remark(s){
+    if(s.back) return '已计入该推广者领奖';
     if(!s.lim) return '-';
     var r=[];
     if(s.lim.ip) r.push('超过同注册IP上限（'+s.lim.ip+'）');
@@ -10347,14 +10350,17 @@ function rtLinkSave(){
     if(pm==='pick' && !plats.length){ toast('请选择平台',true); return; }
     var tiers=[].slice.call(document.querySelectorAll('#sm-c-tier tr')).map(function(tr){ var i=tr.querySelectorAll('input'); return [i[0].value,i[1].value]; });
     var t=nowStr();
-    var open = tm==='custom' ? ts : (CFG.tm==='perm' ? CFG.open : t);
+    // 开关由禁用改为启用：开启时间更新为本次保存时间；自定义且未到开始时间的仍取开始时间
+    var reopen = !CFG.on && smTgOn('sm-c-on'), open;
+    if(tm==='custom') open = (reopen && t>ts) ? t : ((CFG.tm==='custom' && CFG.ts===ts) ? CFG.open : ts);
+    else open = (reopen || CFG.tm!=='perm') ? t : CFG.open;
     CFG={dep:+d||0, bet:+b||0, pm:pm, plats:plats, cond:document.querySelector('input[name="sm-c-cond"]:checked').value, ipLimit:+ip, devLimit:+dv,
       on:smTgOn('sm-c-on'), audit:+au, clr:smTgOn('sm-c-clr'), depOn:depOn, betOn:betOn, dl:document.querySelector('input[name="sm-c-dl"]:checked').value,
       tm:tm, ts:ts, te:te, open:open, tiers:tiers, terms:CFG.terms, levels:CFG.levels, desc:val('sm-c-desc'), share:val('sm-c-share')};
     var n=0;
     if(CFG.on && inTime(t)){
       SUBS.slice().sort(function(a,b){ return a.reg.localeCompare(b.reg); }).forEach(function(s){
-        if(!s.valid && !s.lim && eligible(s) && meets(s)){ s.valid=true; s.vt=t; s.vdep=s.dep; s.vbet=vBet(s); n++; }
+        if(!s.valid && !s.lim && !s.back && eligible(s) && meets(s)){ s.valid=true; s.vt=t; s.vdep=s.dep; s.vbet=vBet(s); n++; }
       });
     }
     smCfgFill(); smStatRender();
