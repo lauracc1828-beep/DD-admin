@@ -239,7 +239,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <div class="grp"><div class="lb">PIX 的标签（单选）</div>
       <div class="seg" id="seg-dtag"><button data-v="none">无</button><button class="on" data-v="give">赠送（标签值 10%）</button><button data-v="rec">推荐（Rápido）</button></div></div>
     <div class="grp"><div class="lb">限时充值返利</div>
-      <div class="seg" id="seg-act"><button class="on" data-v="off">未生效</button><button data-v="on">生效中（PIX 为生效方式）</button></div></div>
+      <div class="seg" id="seg-act"><button class="on" data-v="off">未生效</button><button data-v="on">PIX 生效 · 推荐开启</button><button data-v="norec">PIX 生效 · 推荐关闭</button></div></div>
     <div class="grp"><div class="lb">PIX 金额是否可输入</div>
       <div class="seg" id="seg-dcustom"><button class="on" data-v="on">开启</button><button data-v="off">关闭（只能点按钮金额）</button></div></div>
     <div class="grp"><div class="lb">PIX 说明</div>
@@ -358,13 +358,13 @@ function actDigitsHtml(){return actDigits().map(function(d,i){return (i?'<img cl
 var FEE_TIERS=[{min:0,max:100,type:'fixed',value:2},{min:100.01,max:50000,type:'ratio',value:1.5}];
 
 function methods(){
-  var a=[{name:'PIX',tag:C.dtag,act:C.act==='on'}];
+  var a=[{name:'PIX',tag:C.dtag,act:C.act!=='off',actRec:C.act==='on'}];
   if(C.dcount==='3'){a.push({name:'PIX Rápido',tag:'rec',act:false});a.push({name:'PIX 2',tag:'none',act:false});}
   return a;
 }
 // 方式按钮角标：限时充值返利（活动）＞ 方式标签（单选：赠送 / 推荐 / 无）
 function depBadge(m){
-  if(m.act) return {kind:'act',text:t('actBadge')};
+  if(m.act) return m.actRec?{kind:'act',text:t('actBadge')}:null;   // 活动生效且推荐关闭：不显示角标，也不显示方式标签
   if(m.tag==='give') return {kind:'give',text:'+'+DEP_TAGVAL+'%'};
   if(m.tag==='rec') return {kind:'rec',text:REC_TEXT};
   return null;
@@ -591,7 +591,7 @@ function renderData(){
       ['无','不显示']
     ]);
     h+='<h4>方式按钮与快捷金额</h4>'+tb(['当前方式','方式按钮角标','快捷金额角标'],[
-      ['限时充值返利生效中','活动里该方式配置的角标文案；未配置时按方式标签显示','沿用活动现有显示'],
+      ['限时充值返利生效中','活动里该方式「推荐」开启：显示活动配置的角标文案；「推荐」关闭：不显示角标，也不显示方式标签；倒计时结束后恢复方式标签','沿用活动现有显示'],
       ['标签 = 赠送','+{标签值}%','全部显示 +{标签值}%'],
       ['标签 = 推荐','推荐文案（运营自定义）','不显示'],
       ['标签 = 无','不显示','不显示']
