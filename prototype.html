@@ -10204,11 +10204,15 @@ function rtLinkSave(){
     {id:'80020005',acc:'138****2005',pid:'80010002',reg:'2026-10-27 14:22:31',ip:'192.0.2.25',dev:'D05',term:'PWA',   dep:200,bets:{'FC电子':80,'PP电子':500},valid:false,vt:''},
     // 同注册IP：IP 上限 2，80020008 为该 IP 第 3 个注册，触发上限永久无效（充值投注未达标）
     {id:'80020008',acc:'138****2008',pid:'80010003',reg:'2026-10-27 06:05:10',ip:'192.0.2.10',dev:'D08',term:'安卓H5', dep:30, bets:{'PG电子':400},valid:false,vt:'',lim:{ip:2}},
-    // 拉线到其他上级后又拉回原上级：三条记录，最新一条因已计入过该上级领奖，不再计为有效
+    // 拉线回到原上级、之前已被「清除奖励」清除：新增一条记录，不再计为有效
     {id:'80020006',acc:'138****2006',pid:'80010003',reg:'2026-10-27 06:01:24',ip:'192.0.2.10',dev:'D06',term:'电脑系统',dep:100,bets:{'MyPG电子':180},valid:false,vt:'',back:true},
     {id:'80020006',acc:'138****2006',pid:'80010005',reg:'2026-10-27 06:01:24',ip:'192.0.2.10',dev:'D06',term:'电脑系统',dep:100,bets:{'MyPG电子':150},valid:true, vdep:100, vbet:150, vt:'2026-11-10 09:12:44',moved:true},
     {id:'80020006',acc:'138****2006',pid:'80010003',reg:'2026-10-27 06:01:24',ip:'192.0.2.10',dev:'D06',term:'电脑系统',dep:100,bets:{'MyPG电子':180},valid:true, vdep:100, vbet:120, vt:'2026-10-27 06:40:02',moved:true},
     {id:'80020007',acc:'138****2007',pid:'80010003',reg:'2026-10-27 06:00:59',ip:'192.0.2.10',dev:'D07',term:'电脑系统',dep:100,bets:{'PG电子':150},valid:true, vdep:100, vbet:110, vt:'2026-10-27 06:30:11'},
+    // 拉线回到原上级、之前计入过且没有被清除：新增一条记录，按当前配置重新计入（ret），原记录保留
+    {id:'80020016',acc:'138****2016',pid:'80010005',reg:'2026-10-12 09:14:27',ip:'192.0.2.33',dev:'D15',term:'安卓H5', dep:90, bets:{'PG电子':230},valid:true, vdep:90, vbet:230, vt:'2026-11-12 13:05:41',ret:true},
+    {id:'80020016',acc:'138****2016',pid:'80010002',reg:'2026-10-12 09:14:27',ip:'192.0.2.33',dev:'D15',term:'安卓H5', dep:60, bets:{'PG电子':150},valid:true, vdep:60, vbet:150, vt:'2026-11-01 10:22:18',moved:true},
+    {id:'80020016',acc:'138****2016',pid:'80010005',reg:'2026-10-12 09:14:27',ip:'192.0.2.33',dev:'D15',term:'安卓H5', dep:60, bets:{'PG电子':130},valid:true, vdep:60, vbet:130, vt:'2026-10-12 10:02:09',moved:true},
     {id:'80020009',acc:'138****2009',pid:'80010004',reg:'2026-10-08 02:08:29',ip:'192.0.2.26',dev:'D09',term:'电脑系统',dep:20, bets:{'PP电子':60},valid:false,vt:''},
     {id:'80020010',acc:'138****2010',pid:'80010004',reg:'2026-10-05 07:59:16',ip:'192.0.2.27',dev:'D10',term:'电脑系统',dep:0,  bets:{},valid:false,vt:''},
     // 旧配置下已生效：保持有效，充值/投注停留在生效时间点
@@ -10221,8 +10225,10 @@ function rtLinkSave(){
     {pid:'80010001',amt:88.88,t:'2026-11-05 15:05:11',v:2,iv:0,dep:155,bet:250},
     {pid:'80010001',amt:65.88,t:'2026-11-03 01:42:15',v:1,iv:0,dep:95, bet:120},
     {pid:'80010002',amt:65.88,t:'2026-10-28 11:25:40',v:1,iv:1,dep:250,bet:600},
-    {pid:'80010003',amt:88.88,t:'2026-10-27 06:41:30',v:2,iv:0,dep:200,bet:230},
+    // 80010003 两次领奖时「清除奖励」为启用：每次领取后有效人数清零，再从 1 人档领取
+    {pid:'80010003',amt:65.88,t:'2026-10-27 06:41:30',v:1,iv:0,dep:100,bet:120},
     {pid:'80010003',amt:65.88,t:'2026-10-27 06:31:02',v:1,iv:0,dep:100,bet:110},
+    {pid:'80010005',amt:88.88,t:'2026-10-12 10:06:52',v:2,iv:1,dep:440,bet:1070},
     {pid:'80010005',amt:65.88,t:'2026-09-18 03:12:09',v:1,iv:1,dep:380,bet:940}
   ];
   var curPid = '';
@@ -10232,7 +10238,7 @@ function rtLinkSave(){
     return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds());
   }
   function val(id){ return document.getElementById(id).value.trim(); }
-  function subsOf(pid){ return SUBS.filter(function(s){ return s.pid===pid && !s.back; }); }
+  function subsOf(pid){ return SUBS.filter(function(s){ return s.pid===pid && !s.back && !s.ret; }); }
   // 按最新配置的限定平台统计有效投注
   function vBet(s){
     var sum=0;
