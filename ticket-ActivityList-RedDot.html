@@ -28,7 +28,7 @@ td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break
 <div class="card">
 <h2>一、红点口径</h2>
 <p>会员进入活动详情页后，如果有「点击后能直接领取奖励或进行一次抽奖」的操作，活动卡片右上角就显示红点；这些操作全部用完后，红点消失。</p>
-<p>只引导充值、提交申请、提示差额、弹出登录框的按钮，不算在内。红包雨例外，按「三、各活动判断」的条件判断。</p>
+<p>只引导充值、提交申请、提示差额、弹出登录框的按钮，不算在内。</p>
 </div>
 
 <div class="card">
@@ -60,7 +60,7 @@ td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break
 <thead><tr><th style="width:14%">活动</th><th style="width:50%">显示红点</th><th>红点消失</th></tr></thead>
 <tbody>
 <tr><td>签到</td><td>当天还没签到，且会员签到等级在 V1 及以上（当天有可签到的奖励）</td><td>当天签到后；第二天重新判断</td></tr>
-<tr><td>红包雨</td><td>当前时间在某一波的开放时段内，这一波还没领取，且当天领取次数未达到「单用户每日领取上限次数」（0 为不限制）。不判断「派奖用户」资格，会员没达到充值或投注门槛时也显示</td><td>这一波领取后，或这一波结束</td></tr>
+<tr><td>红包雨</td><td>当前时间在某一波的开放时段内，会员满足「派奖用户」资格，且这一波还没领取</td><td>这一波领取后，或这一波结束</td></tr>
 <tr><td>幸运转盘</td><td>剩余 Spins &gt; 0，或者当前可兑换套数（集齐 H·A·P·P·Y）≥ 1</td><td>次数用完，且没有可兑换的套数</td></tr>
 <tr><td>注册引导转盘</td><td>会员在活动有效期（倒计时）内，且剩余转动次数 &gt; 0</td><td>次数用完，或倒计时结束</td></tr>
 </tbody>
@@ -79,9 +79,7 @@ td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break
 <tr><td>签到当天可签到，会员没有绑定收款方式（申领限制）</td><td>显示</td></tr>
 <tr><td>助力转盘次数用完、进度已满额，当前客户端不在申领终端范围内</td><td>显示</td></tr>
 <tr><td>签到会员为 V0</td><td>不显示</td></tr>
-<tr><td>红包雨这一波开放中，会员没达到充值或投注门槛</td><td>显示</td></tr>
-<tr><td>红包雨这一波开放中，会员已领取这一波</td><td>不显示</td></tr>
-<tr><td>红包雨这一波开放中，会员当天领取次数已达到每日上限</td><td>不显示</td></tr>
+<tr><td>红包雨这一波开放中，会员没达到充值或投注门槛</td><td>不显示</td></tr>
 </tbody>
 </table>
 </div>

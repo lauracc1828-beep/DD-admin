@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【H5】活动列表-红包雨红点规则优化</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Helvetica Neue',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:#f0f0f5;line-height:1.7}
+.page{max-width:1200px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:22px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.meta{color:#888;font-size:13px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:600;color:#0961BD;margin:26px 0 12px;padding-left:10px;border-left:3px solid #0961BD}
+h3{font-size:14px;font-weight:600;color:#1a1a2e;margin:16px 0 8px}
+.card{background:#fff;border-radius:10px;padding:24px 28px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+p{margin-bottom:8px;color:#333}ol,ul{padding-left:20px;margin-bottom:8px}li{margin-bottom:4px;color:#333}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+thead tr{background:#e8f0fb}
+th{padding:9px 12px;text-align:left;font-weight:600;color:#0961BD;border:1px solid #ddd}
+td{padding:8px 12px;border:1px solid #e0e0e0;vertical-align:top;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>【H5】活动列表-红包雨红点规则优化</h1>
+<div class="meta"><span>入口：优惠 → 活动（Eventos）活动列表</span></div>
+<div class="card">
+<table><thead><tr><th style="width:32%">位置</th><th>改动</th></tr></thead><tbody>
+<tr><td>红包雨活动卡片 · 红点显示条件</td><td>去掉「派奖用户」资格判断：会员没达到充值或投注门槛时，也显示红点</td></tr>
+<tr><td>红包雨活动卡片 · 每日领取上限</td><td>会员当天领取次数达到「单用户每日领取上限次数」后，当天后续各波不显示红点；上限为 0 时不限制</td></tr>
+</tbody></table>
+<p>其余保持不变。</p>
+<h3>示例</h3>
+<table><thead><tr><th style="width:70%">场景</th><th>红点</th></tr></thead><tbody>
+<tr><td>开放时段内，本波未领取，会员已达到充值或投注门槛</td><td>显示</td></tr>
+<tr><td>开放时段内，本波未领取，会员没达到充值或投注门槛</td><td>显示</td></tr>
+<tr><td>开放时段内，本波已领取</td><td>不显示</td></tr>
+<tr><td>开放时段内，本波未领取，当天领取次数已达到每日上限</td><td>不显示</td></tr>
+<tr><td>不在开放时段内</td><td>不显示</td></tr>
+</tbody></table>
+</div>
+</div>
+</body>
+</html>
