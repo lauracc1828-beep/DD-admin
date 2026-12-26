@@ -1437,7 +1437,7 @@ select.fs.ph{color:#bfbfbf}
         </div>
         <div class="action-bar" style="display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-bottom:12px">
           <span class="dm-tip-wrap"><span class="dm-tip-link">说明提示</span>
-            <div class="dm-tip-pop">1. 域名池与马甲包：打包时，池内全部已加入、有效且访问正常的域名都会写入安装包；玩家每次打开马甲包时，随机使用其中一条可用域名。域名池变更后，需重新打包才会生效。<br>2. 防封：部分域名被封时，马甲包会自动使用包内其他可用域名；包内域名全部被封后马甲包将无法访问，请及时补充新域名并重新打包。<br>3. 建议数量：建议打包前至少加入 5 条可用域名，包内可用域名越多，访问越稳定。域名建议随机注册（如 qwe.com、asd.com、zxc.com），只解析一个前缀，不建议使用 www 或 @。</div>
+            <div class="dm-tip-pop">1. 域名池与马甲包：打包时，池内全部已加入、有效且访问正常的域名都会写入安装包；玩家每次打开马甲包时，自动轮询包内域名，使用可用的一条打开站点。域名池变更后，需重新打包才会生效。<br>2. 防封：部分域名被封时，马甲包会自动使用包内其他可用域名；包内域名全部被封后马甲包将无法访问，请及时补充新域名并重新打包。<br>3. 建议数量：建议打包前至少加入 5 条可用域名，包内可用域名越多，访问越稳定。域名建议随机注册（如 qwe.com、asd.com、zxc.com），只解析一个前缀，不建议使用 www 或 @。</div>
           </span>
           <span class="dm-batch">
             <button class="btn btn-blue" onclick="dmOpenBatch()">批量操作</button>
