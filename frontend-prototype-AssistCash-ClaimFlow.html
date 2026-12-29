@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>助力领现金-满额领取流程优化 · H5 前台原型</title>
+<style>
+:root{--page-bg:#171616;--surface:#24221F;--surface-raised:#38342F;--primary:#F7FB44;--on-primary:#121317;--text-secondary:#9A9A9E;--text-tertiary:#888;--green:#22C55E;--green-deep:#0E9F4A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:13px;padding:26px 20px 60px}
+.hd{text-align:center;margin-bottom:20px}
+.hd h1{font-size:19px;color:#fff;margin:0 0 6px;font-weight:600}
+.hd p{font-size:12.5px;color:#8d8d8d;margin:0;line-height:1.8}
+.rail{display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+
+/* 演示控制面板 */
+.panel{width:300px;background:#242426;border:1px solid #333;border-radius:12px;padding:16px 18px;font-size:13px}
+.panel h3{margin:0 0 12px;font-size:14px;color:#fff;font-weight:600}
+.panel .grp{margin-bottom:16px}
+.panel .lb{color:#9a9a9a;font-size:12px;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#1b1b1d;color:#cfcfcf;border:1px solid #3d3d40;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#F5C542;color:#1a1a1a;border-color:#F5C542;font-weight:600}
+.reload{margin-top:4px;width:100%;background:#2a2a2a;border:1px solid #444;color:#ddd;border-radius:6px;padding:6px;font-size:12px;cursor:pointer;font-family:inherit}
+.panel .tip{font-size:12px;color:#8d8d8d;line-height:1.75;border-top:1px dashed #3a3a3d;padding-top:12px;margin-top:14px}
+.panel .tip b{color:#e6e6e6;font-weight:600}
+
+/* 手机：内容区 390 × 844 */
+.phone{width:408px;height:862px;border-radius:38px;background:var(--page-bg);border:9px solid #000;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden;position:relative}
+.pg{height:100%;display:flex;flex-direction:column;color:#fff;font-size:12px;line-height:1.5}
+.bar{height:40px;flex-shrink:0;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;font-size:16px}
+.bar svg{position:absolute;left:14px;width:14px;height:14px}
+.body{flex:1;overflow-y:auto;padding:0 14px 20px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 12px 8px}
+.top .cash{font-size:26px}
+.top .amt{font-size:26px;font-weight:700;color:var(--green)}
+.saque{display:flex;align-items:center;gap:4px;background:var(--green-deep);color:#fff;border:none;border-radius:12px;height:24px;padding:0 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.saque i{width:12px;height:12px;border-radius:50%;background:#F0C040;display:inline-block}
+.pct{text-align:right;font-size:11px;padding:0 14px 2px}
+.track{height:8px;border-radius:4px;background:var(--green-deep);margin:0 12px;position:relative;overflow:hidden}
+.track b{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:4px;transition:width .5s}
+.need{text-align:center;font-size:13px;padding:8px 0 4px}
+.need em{font-style:normal;color:var(--green)}
+.need.full{color:var(--green);font-weight:600}
+.wheel-wrap{display:flex;justify-content:center;padding:18px 0 14px}
+.wheel{width:200px;height:200px;border-radius:50%;border:8px solid #C8102E;box-shadow:0 0 0 3px #F0C040,0 0 40px rgba(240,160,40,.45);background:conic-gradient(#12A150 0 45deg,#D4202C 45deg 90deg,#12A150 90deg 135deg,#D4202C 135deg 180deg,#12A150 180deg 225deg,#D4202C 225deg 270deg,#12A150 270deg 315deg,#D4202C 315deg 360deg);position:relative;cursor:pointer;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.hub{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#C8102E;border:3px solid #F0C040;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#F7D768;pointer-events:none;z-index:2}
+.wheel-box{position:relative;width:200px;height:200px}
+.exp{text-align:center;font-size:11px;color:var(--text-tertiary)}
+.exp span{color:#fff}
+.invite{margin:8px 40px 14px;height:30px;background:var(--surface);border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px;cursor:pointer}
+.tabs{display:flex;background:var(--surface);border-radius:6px;height:30px}
+.tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-secondary);cursor:pointer}
+.tabs div.on{color:var(--primary)}
+.list{background:var(--surface);border-radius:6px;margin-top:8px;padding:8px 12px;min-height:138px;font-size:11px}
+.list .r{display:flex;justify-content:space-between;padding:3px 0;color:var(--text-secondary)}
+.list .r b{color:var(--green);font-weight:400}
+.rules h4{margin:16px 0 8px;font-size:13px}
+.rules div{background:var(--surface);border-radius:6px;padding:10px 12px;color:var(--text-secondary);font-size:11px;line-height:1.9}
+
+/* 弹层 */
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.mask.on{display:flex}
+.pop{width:300px;background:var(--surface);border-radius:14px;padding:16px 16px 18px;position:relative;text-align:center}
+.pop .x{position:absolute;right:12px;top:10px;width:24px;height:24px;border:none;background:none;color:#fff;font-size:18px;cursor:pointer;line-height:24px;padding:0}
+.pop h5{margin:0 28px 12px;font-size:15px;font-weight:600;color:#fff}
+.pop .box{background:var(--surface-raised);border-radius:10px;padding:14px 10px}
+.pop .cap{font-size:12px;color:var(--text-secondary)}
+.pop .big{font-size:30px;font-weight:700;color:var(--green);margin:4px 0 2px}
+.pop .line{font-size:13px;color:#fff;margin-top:10px;line-height:1.6}
+.pop .line em{font-style:normal;color:var(--green);font-weight:600}
+.pop .sub{font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+.pop .mini{height:6px;border-radius:3px;background:#1d1b19;margin-top:12px;overflow:hidden}
+.pop .mini b{display:block;height:100%;background:var(--green);border-radius:3px}
+.cta{margin-top:14px;width:100%;height:42px;border:none;border-radius:21px;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.cta.green{background:#5FDC3C;color:#0c2a05}
+.pop.ok .msg{font-size:14px;color:#fff;line-height:1.7;padding:14px 6px 2px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:14px 14px 0 0;padding:14px 16px 20px;display:none;z-index:25}
+.sheet.on{display:block}
+.sheet .hh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:12px}
+.sheet .hh span{cursor:pointer}
+.sheet .ic{display:flex;gap:8px;margin-bottom:12px}
+.sheet .ic i{width:28px;height:28px;border-radius:50%;background:#3a3a3d;display:block}
+.sheet .lk{background:#fff;color:#888;border-radius:4px;height:30px;line-height:30px;padding:0 10px;font-size:11px;overflow:hidden;white-space:nowrap}
+.ftoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:20px;padding:8px 12px;border-radius:8px;z-index:30;display:none;max-width:70%;text-align:center}
+.ftoast.on{display:block}
+
+/* 右侧说明 */
+.data{width:360px;background:#242426;border:1px solid #333;border-radius:12px;padding:16px 18px;font-size:12.5px}
+.data h3{margin:0 0 8px;font-size:14px;color:#fff;font-weight:600}
+.data .d{color:#a8a8a8;font-size:12px;margin-bottom:12px;line-height:1.8}
+.data .d b{color:#e6e6e6}
+.data table{width:100%;border-collapse:collapse}
+.data td,.data th{border-bottom:1px solid #333;padding:7px 4px;color:#ddd;line-height:1.5;text-align:left;vertical-align:top}
+.data th{color:#9a9a9a;font-weight:400;border-bottom:1px solid #444}
+.data td:first-child{color:#9a9a9a}
+.data .log{margin-top:6px;color:#8d8d8d;font-size:12px;line-height:1.8;max-height:170px;overflow-y:auto}
+.data .log div{border-bottom:1px dashed #333;padding:4px 0}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>【H5】助力领现金-满额领取流程优化 · 前台原型</h1>
+  <p>入口：活动 → 助力领现金（活动详情页）。满额时改弹领取弹窗，可直接领取；进度弹窗重新设计。转盘、SAQUE、页签、弹窗按钮直接在手机页面里点。页面视觉为示意，样式以 UI 稿为准。</p>
+</div>
+
+<div class="rail">
+  <div class="panel">
+    <h3>演示条件</h3>
+    <div class="grp"><div class="lb">界面语言</div>
+      <div class="seg" id="seg-lang"><button class="on" data-v="pt">Português</button><button data-v="zh">中文</button></div></div>
+    <div class="grp"><div class="lb">进度状态</div>
+      <div class="seg" id="seg-st"><button class="on" data-v="near">直属已达标（下一抽满额）</button><button data-v="low">直属未达标（抽奖不满额）</button><button data-v="full">已满额未领取</button></div></div>
+    <div class="grp"><div class="lb">剩余抽奖次数</div>
+      <div class="seg" id="seg-sp"><button data-v="1">1 次</button><button class="on" data-v="3">3 次</button></div></div>
+    <button class="reload" onclick="enterPage()">重新进入活动页</button>
+    <button class="reload" onclick="resetData()" style="margin-top:8px">重置演示数据</button>
+    <div class="tip">
+      <b>满额</b>：累计金额达到奖励金额（进度 100%）且奖励未领取。<br>
+      <b>领取弹窗弹出时机</b>：满额的那一次抽奖结束；满额时进入活动页；满额时点转盘中心（不抽奖、不消耗次数）。<br>
+      <b>领取弹窗</b>：点「Sacar agora」直接领取，与右上角 SAQUE 同一逻辑；可关闭，关闭后进入页面或点转盘会再弹。<br>
+      <b>进度弹窗</b>：只在未满额时弹（每次抽奖结束、点 SAQUE），满额时不再弹。<br>
+      <b>不变</b>：满额时点 SAQUE 直接领取；领取成功提示、到账、进入新一期。
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="pg">
+      <div class="bar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3-9 9 9 9"/></svg><span id="title"></span></div>
+      <div class="body">
+        <div class="top"><span class="cash">💵</span><span class="amt" id="amt"></span><button class="saque" onclick="clickSaque()"><i></i><span id="saque-t"></span></button></div>
+        <div class="pct" id="pct"></div>
+        <div class="track"><b id="fill"></b></div>
+        <div class="need" id="need"></div>
+        <div class="wheel-wrap"><div class="wheel-box"><div class="wheel" id="wheel" onclick="clickWheel()"></div><div class="hub" id="hub"></div></div></div>
+        <div class="exp"><span id="exp-l"></span> <span>0DAY 22:50:34</span></div>
+        <div class="invite" onclick="openShare()"><span id="inv-t"></span><span>⤴</span></div>
+        <div class="tabs"><div id="tb0" class="on" onclick="goTab(0)"></div><div id="tb1" onclick="goTab(1)"></div></div>
+        <div class="list" id="list"></div>
+        <div class="rules"><h4 id="rule-h"></h4><div id="rule-b"></div></div>
+      </div>
+    </div>
+
+    <!-- 领取弹窗（本次新增） -->
+    <div class="mask" id="m-claim"><div class="pop">
+      <button class="x" onclick="closeClaim()">✕</button>
+      <h5 id="c-title"></h5>
+      <div class="box"><div class="big" id="c-amt"></div><div class="sub" id="c-desc"></div></div>
+      <button class="cta" id="c-btn" onclick="doClaim('popup')"></button>
+    </div></div>
+
+    <!-- 进度弹窗（本次重新设计） -->
+    <div class="mask" id="m-prog"><div class="pop">
+      <button class="x" onclick="hide('m-prog')">✕</button>
+      <h5 id="p-title"></h5>
+      <div class="box"><div class="cap" id="p-cap"></div><div class="big" id="p-amt"></div><div class="mini"><b id="p-bar"></b></div><div class="line" id="p-left"></div><div class="sub" id="p-desc"></div></div>
+      <button class="cta green" id="p-btn" onclick="hide('m-prog');openShare()"></button>
+    </div></div>
+
+    <!-- 领取成功提示（现有） -->
+    <div class="mask" id="m-ok"><div class="pop ok">
+      <div class="msg" id="ok-msg"></div>
+      <button class="cta" id="ok-btn" onclick="afterClaim()"></button>
+    </div></div>
+
+    <div class="sheet" id="sheet"><div class="hh"><b id="sh-t"></b><span onclick="document.getElementById('sheet').classList.remove('on')">✕</span></div><div class="ic"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lk">https://example.com/?pid=00000000&amp;target=register</div></div>
+    <div class="ftoast" id="ftoast"></div>
+  </div>
+
+  <div class="data">
+    <h3>流程</h3>
+    <table>
+      <tr><th>时机</th><th>表现</th></tr>
+      <tr><td>未满额 · 抽奖结束</td><td>弹进度弹窗</td></tr>
+      <tr><td>未满额 · 点 SAQUE</td><td>弹进度弹窗</td></tr>
+      <tr><td>满额的那一次抽奖结束</td><td>弹领取弹窗</td></tr>
+      <tr><td>满额 · 进入活动页</td><td>弹领取弹窗</td></tr>
+      <tr><td>满额 · 点转盘中心</td><td>弹领取弹窗，不抽奖，不消耗次数</td></tr>
+      <tr><td>领取弹窗 · Sacar agora</td><td>领取成功：关闭弹窗，弹领取成功提示；失败：弹窗不关闭，弹现有失败提示</td></tr>
+      <tr><td>领取弹窗 · 关闭</td><td>停留在活动页，进度保持 100%</td></tr>
+      <tr><td>满额 · 点 SAQUE</td><td>直接领取（不变）</td></tr>
+    </table>
+    <h3 style="margin-top:18px">操作记录</h3>
+    <div class="log" id="log"></div>
+    <h3 style="margin-top:18px">文案对照</h3>
+    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
+  </div>
+</div>
+
+<script>
+// 界面文案：[中文, 葡语]。原型默认葡语（项目原则：设计优先按葡语规划）
+var LANG='pt';
+var I18N={
+  title:['免费赢取 R$ 100,00','Ganhe R$ 100,00 Grátis'],
+  saque:['提现','SAQUE'],
+  need:['您还需 <em>{x}</em> 才能提现','Você ainda precisa <em>{x}</em> para fazer um saque'],
+  needFull:['已达成目标！立即提现。','Meta atingida! Saque agora.'],
+  exp:['过期时间','Tempo de Expiração'],
+  inv:['邀请好友助力提现','Convide amigos para ajudar com saques'],
+  tb0:['报表','Relatório'], tb1:['我的推荐','Minha Referência'],
+  just:['刚刚提现','Acabou de saca'],
+  ruleH:['活动规则','Regras do evento'],
+  ruleB:['1. 每天登录有抽奖机会，累计金额达到奖励金额即可提现，邀请好友获得更多抽奖机会；<br>2. 每个活动有效期为 1 天，过期后彩金将作废。','1. Você tem chances de sorteio todos os dias. Saque quando o valor acumulado atingir a recompensa. Convide amigos para ter mais chances;<br>2. Cada evento é válido por 1 dia. Após o vencimento, o bônus será cancelado.'],
+  cTitle:['恭喜！','Parabéns!'],
+  cDesc:['您已达成目标，奖金可以提现了。','Você atingiu a meta. Seu bônus já pode ser sacado.'],
+  cBtn:['立即提现','Sacar agora'],
+  pTitle:['还差一点就能提现','Falta pouco para sacar'],
+  pCap:['已累计金额','Valor acumulado'],
+  pLeft:['还差 <em>R$ {x}</em> 即可提现 R$ {y}','Faltam <em>R$ {x}</em> para sacar R$ {y}'],
+  pDesc:['邀请好友助力，更快达成。','Convide amigos para completar mais rápido.'],
+  pBtn:['邀请好友助力','Convide amigos para ajudar'],
+  okMsg:['恭喜您获得了价值 R$ {y} 的奖金筹码。','Parabéns por ganhar R$ {y} em fichas de bônus'],
+  okBtn:['确定','Confirmar'],
+  shT:['1. 邀请好友助力提现','1. Convide amigos para ajudar com saques']
+};
+function t(k){return I18N[k][LANG==='pt'?1:0]}
+function money(n){return n.toFixed(2).replace('.',',')}
+var GOAL=100, S, LOG=[], TAB=0, ROT=0;
+function $(id){return document.getElementById(id)}
+function segVal(id){return document.querySelector('#'+id+' .on').dataset.v}
+function bindSeg(id,cb){
+  document.querySelectorAll('#'+id+' button').forEach(function(b){
+    b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset.v)};
+  });
+}
+function log(s){LOG.unshift(s);$('log').innerHTML=LOG.map(function(l){return '<div>'+l+'</div>'}).join('')}
+function isFull(){return S.amt>=GOAL}
+function resetData(){
+  var st=segVal('seg-st');
+  S={amt:st==='full'?100:94.14, spins:+segVal('seg-sp'), qualified:st!=='low', busy:false};
+  LOG=[];$('log').innerHTML='';
+  ['m-claim','m-prog','m-ok'].forEach(hide);$('sheet').classList.remove('on');
+  render(); enterPage();
+}
+function enterPage(){
+  ['m-prog','m-ok'].forEach(hide);
+  if(isFull()){log('进入活动页：满额未领取 → 弹领取弹窗');show('m-claim')}
+  else{hide('m-claim');log('进入活动页：未满额，不弹窗')}
+}
+function show(id){render();$(id).classList.add('on')}
+function hide(id){$(id).classList.remove('on')}
+function render(){
+  $('title').textContent=t('title'); $('saque-t').textContent=t('saque');
+  $('amt').textContent='R$ '+money(S.amt);
+  var p=Math.min(100,S.amt/GOAL*100);
+  $('pct').textContent=money(p)+'%'; $('fill').style.width=p+'%';
+  var nd=$('need');
+  if(isFull()){nd.className='need full';nd.textContent=t('needFull')}
+  else{nd.className='need';nd.innerHTML=t('need').replace('{x}',money(GOAL-S.amt))}
+  $('hub').textContent=S.spins;
+  $('exp-l').textContent=t('exp'); $('inv-t').textContent=t('inv');
+  $('tb0').textContent=t('tb0'); $('tb1').textContent=t('tb1');
+  $('tb0').className=TAB===0?'on':''; $('tb1').className=TAB===1?'on':'';
+  $('list').innerHTML=TAB===0
+    ? ['39**69','32**52','56**59','61**66','51**65','38**05'].map(function(n){return '<div class="r"><span>'+n+'</span><span>'+t('just')+'</span><b>+ 100,00</b></div>'}).join('')
+    : '<div class="r"><span>11**91</span><b>+ 5,66</b></div>';
+  $('rule-h').textContent=t('ruleH'); $('rule-b').innerHTML=t('ruleB');
+  $('c-title').textContent=t('cTitle'); $('c-amt').textContent='R$ '+money(GOAL); $('c-desc').textContent=t('cDesc'); $('c-btn').textContent=t('cBtn');
+  $('p-title').textContent=t('pTitle'); $('p-cap').textContent=t('pCap'); $('p-amt').textContent='R$ '+money(S.amt);
+  $('p-bar').style.width=p+'%';
+  $('p-left').innerHTML=t('pLeft').replace('{x}',money(Math.max(0,GOAL-S.amt))).replace('{y}',money(GOAL));
+  $('p-desc').textContent=t('pDesc'); $('p-btn').textContent=t('pBtn');
+  $('ok-msg').textContent=t('okMsg').replace('{y}',money(GOAL)); $('ok-btn').textContent=t('okBtn');
+  $('sh-t').textContent=t('shT');
+}
+function goTab(i){TAB=i;render()}
+function clickWheel(){
+  if(S.busy) return;
+  if(isFull()){log('满额时点转盘中心：不抽奖，次数保持 '+S.spins+' → 弹领取弹窗');show('m-claim');return}
+  if(S.spins<=0){log('未满额、次数为 0 时点转盘：沿用现有表现（本需求不涉及）');return}
+  S.busy=true; S.spins--; ROT+=1440+Math.floor(Math.random()*360); $('wheel').style.transform='rotate('+ROT+'deg)'; render();
+  setTimeout(function(){
+    S.busy=false;
+    if(S.qualified){S.amt=GOAL;log('抽奖结束：补满到 R$ 100,00 → 弹领取弹窗');show('m-claim')}
+    else{S.amt=Math.min(99.99,S.amt+0.06);log('抽奖结束：累计 R$ '+money(S.amt)+' → 弹进度弹窗');show('m-prog')}
+  },1700);
+}
+function clickSaque(){
+  if(isFull()){log('满额时点 SAQUE：直接领取（不变）');doClaim('saque')}
+  else{log('未满额时点 SAQUE → 弹进度弹窗');show('m-prog')}
+}
+function closeClaim(){hide('m-claim');log('关闭领取弹窗：停留在活动页，进度保持 100%；再进入页面或点转盘会重新弹出')}
+function doClaim(from){
+  if(from==='popup') log('领取弹窗点「'+t('cBtn')+'」：领取成功，关闭领取弹窗 → 领取成功提示');
+  hide('m-claim'); show('m-ok');
+}
+function afterClaim(){
+  hide('m-ok'); S.amt=0; S.qualified=false;
+  log('领取完成：R$ 100,00 到账，进入新一期（进度归 0，剩余次数 '+S.spins+' 保留）'); render();
+}
+function openShare(){render();$('sheet').classList.add('on')}
+bindSeg('seg-lang',function(v){LANG=v;render()});
+bindSeg('seg-st',resetData);
+bindSeg('seg-sp',resetData);
+resetData();
+</script>
+</body>
+</html>
