@@ -60,7 +60,11 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .rules div{background:var(--surface);border-radius:6px;padding:10px 12px;color:var(--text-secondary);font-size:11px;line-height:1.9}
 
 /* 弹层 */
-.mask{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding-top:150px;z-index:20}
+.mask.on .pop{animation:popIn .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.pop .cta{animation:pulse 1.6s ease-in-out infinite}
 .mask.on{display:flex}
 .pop{width:300px;background:var(--surface);border-radius:14px;padding:16px 16px 18px;position:relative;text-align:center}
 .pop .x{position:absolute;right:12px;top:10px;width:24px;height:24px;border:none;background:none;color:#fff;font-size:18px;cursor:pointer;line-height:24px;padding:0}
@@ -90,6 +94,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .pop.prog .sub{margin-top:4px}
 .pop.prog .cta{margin-top:16px;height:44px;border-radius:22px;background:linear-gradient(180deg,#7BEA4C,#3FC42A);box-shadow:0 6px 16px rgba(63,196,42,.35);font-size:15px}
 .pop .lnk{display:none;width:100%;margin-top:10px;border:none;background:none;color:var(--text-secondary);font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:2px 0}
+.hub.gain{font-size:13px;letter-spacing:-.3px}
+.hub.claim{width:66px;height:66px;margin:-33px 0 0 -33px;font-size:15px;color:#121317;background:linear-gradient(180deg,#FCFF6B,#F0E81F);border-color:#fff;box-shadow:0 0 16px rgba(247,251,68,.6);animation:pulse 1.2s ease-in-out infinite}
 /* 领取弹窗版式 */
 .pop.claim .box{background:radial-gradient(120% 90% at 50% 0%,rgba(255,210,63,.18),rgba(255,210,63,0) 60%),#1B1917}
 .pop.claim .badge{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#7BEA4C,#22A53A);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(95,220,60,.14)}
@@ -211,6 +217,9 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <tr><th>时机</th><th>表现</th></tr>
       <tr><td>未满额 · 抽奖结束</td><td>弹进度弹窗</td></tr>
       <tr><td>未满额 · 点 SAQUE</td><td>弹进度弹窗</td></tr>
+      <tr><td>每次抽奖结束</td><td>转盘中心先显示本次获得金额，再弹对应弹窗</td></tr>
+      <tr><td>未满额 · 次数为 0 时点转盘</td><td>弹进度弹窗</td></tr>
+      <tr><td>满额未领取 · 转盘中心</td><td>不论剩余次数，数字换成领取按钮</td></tr>
       <tr><td>进度弹窗 · 主按钮</td><td>还有剩余次数：继续抽奖；次数为 0：邀请好友</td></tr>
       <tr><td>满额的那一次抽奖结束</td><td>弹领取弹窗</td></tr>
       <tr><td>满额 · 进入活动页</td><td>弹领取弹窗</td></tr>
@@ -222,7 +231,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <h3 style="margin-top:18px">操作记录</h3>
     <div class="log" id="log"></div>
     <h3 style="margin-top:18px">文案对照</h3>
-    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮（还有剩余次数）</td><td>继续抽奖</td><td>Girar novamente</td></tr><tr><td>进度弹窗 · 按钮（次数为 0）、文字入口</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
+    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>转盘中心 · 领取按钮（满额未领取）</td><td>领取</td><td>Sacar</td></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮（还有剩余次数）</td><td>继续抽奖</td><td>Girar novamente</td></tr><tr><td>进度弹窗 · 按钮（次数为 0）、文字入口</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
   </div>
 </div>
 
@@ -243,6 +252,7 @@ var I18N={
   cTitle:['恭喜！','Parabéns!'],
   cDesc:['您已达成目标，奖金可以提现了。','Você atingiu a meta. Seu bônus já pode ser sacado.'],
   cBtn:['立即提现','Sacar agora'],
+  hubClaim:['领取','Sacar'],
   pTitle:['还差一点就能提现','Falta pouco para sacar'],
   pCap:['已累计金额','Valor acumulado'],
   pLeft:['还差 <em>R$ {x}</em> 即可提现 R$ {y}','Faltam <em>R$ {x}</em> para sacar R$ {y}'],
@@ -287,7 +297,7 @@ function render(){
   var nd=$('need');
   if(isFull()){nd.className='need full';nd.textContent=t('needFull')}
   else{nd.className='need';nd.innerHTML=t('need').replace('{x}',money(GOAL-S.amt))}
-  $('hub').textContent=S.spins;
+  $('hub').textContent=isFull()?t('hubClaim'):S.spins; $('hub').classList.toggle('claim',isFull());
   $('exp-l').textContent=t('exp'); $('inv-t').textContent=t('inv');
   $('tb0').textContent=t('tb0'); $('tb1').textContent=t('tb1');
   $('tb0').className=TAB===0?'on':''; $('tb1').className=TAB===1?'on':'';
@@ -307,12 +317,17 @@ function goTab(i){TAB=i;render()}
 function clickWheel(){
   if(S.busy) return;
   if(isFull()){log('满额时点转盘中心：不抽奖，次数保持 '+S.spins+' → 弹领取弹窗');show('m-claim');return}
-  if(S.spins<=0){log('未满额、次数为 0 时点转盘：沿用现有表现（本需求不涉及）');return}
+  if(S.spins<=0){log('未满额、次数为 0 时点转盘 → 弹进度弹窗');show('m-prog');return}
   S.busy=true; S.spins--; ROT+=1440+Math.floor(Math.random()*360); $('wheel').style.transform='rotate('+ROT+'deg)'; render();
   setTimeout(function(){
-    S.busy=false;
-    if(S.qualified){S.amt=GOAL;log('抽奖结束：补满到 R$ 100,00 → 弹领取弹窗');show('m-claim')}
-    else{S.amt=Math.min(99.99,S.amt+0.06);log('抽奖结束：累计 R$ '+money(S.amt)+' → 弹进度弹窗');show('m-prog')}
+    var prev=S.amt; S.amt=S.qualified?GOAL:Math.min(99.99,S.amt+0.06); render();
+    var h=$('hub'); h.textContent='+'+money(S.amt-prev); h.classList.remove('claim'); h.classList.add('gain');
+    log('抽奖结束：转盘中心显示本次获得 +'+money(S.amt-prev));
+    setTimeout(function(){
+      S.busy=false; h.classList.remove('gain'); render();
+      if(isFull()){log('补满到 R$ 100,00 → 弹领取弹窗');show('m-claim')}
+      else{log('累计 R$ '+money(S.amt)+' → 弹进度弹窗');show('m-prog')}
+    },1300);
   },1700);
 }
 function progMain(){
