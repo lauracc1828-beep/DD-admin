@@ -109,13 +109,23 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .cta{margin-top:14px;width:100%;height:42px;border:none;border-radius:21px;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .cta.green{background:#5FDC3C;color:#0c2a05}
 .pop.ok .msg{font-size:14px;color:#fff;line-height:1.7;padding:14px 6px 2px}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:14px 14px 0 0;padding:14px 16px 20px;display:none;z-index:25}
-.sheet.on{display:block}
-.sheet .hh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:12px}
-.sheet .hh span{cursor:pointer}
-.sheet .ic{display:flex;flex-wrap:wrap;gap:12px 14px;margin-bottom:14px}
-.sheet .ic i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
-.sheet .lk{background:#fff;color:#888;border-radius:4px;height:30px;line-height:30px;padding:0 10px;font-size:11px;overflow:hidden;white-space:nowrap}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.7);display:none;z-index:24}
+.sheet-bg.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#29251D;border-radius:16px 16px 0 0;padding:8px 16px 22px;display:none;z-index:25;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.sheet.on{display:block;animation:sheetUp .28s ease}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet .grip{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 12px}
+.sheet .hh{position:relative;text-align:center;font-size:13px;font-weight:600;line-height:22px;padding:0 26px;white-space:nowrap;margin-bottom:18px;color:#fff}
+.sheet .hh b{font-weight:600}
+.sheet .hh span{position:absolute;right:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:11px;line-height:22px;cursor:pointer}
+.sheet .ic{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 4px;margin-bottom:18px}
+.sheet .ic a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:rgba(255,255,255,.75);cursor:pointer}
+.sheet .ic i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sheet .ic svg{width:24px;height:24px}
+.sheet .lkrow{display:flex;align-items:center;gap:8px;background:#1B1814;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:5px 5px 5px 12px}
+.sheet .lk{flex:1;min-width:0;color:rgba(255,255,255,.6);font-size:12px;line-height:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sheet .cp{flex-shrink:0;width:34px;height:34px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sheet .cp svg{width:18px;height:18px}
 .ftoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:20px;padding:8px 12px;border-radius:8px;z-index:30;display:none;max-width:70%;text-align:center}
 .ftoast.on{display:block}
 
@@ -223,7 +233,18 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <button class="cta" id="ok-btn" onclick="afterClaim()"></button>
     </div></div>
 
-    <div class="sheet" id="sheet"><div class="hh"><b id="sh-t"></b><span onclick="document.getElementById('sheet').classList.remove('on')">✕</span></div><div class="ic"><i style="background:#25D366">WA</i><i style="background:#D62976">IG</i><i style="background:#1877F2">FB</i><i style="background:#111;border:1px solid #444">TT</i><i style="background:#FF4906">KW</i><i style="background:#29A9EB">TG</i><i style="background:#FF0000">YT</i><i style="background:#000;border:1px solid #444">X</i><i style="background:#3B82F6">@</i></div><div class="lk">https://example.com/?pid=00000000&amp;target=register</div></div>
+    <div class="sheet-bg" id="sheet-bg" onclick="closeShare()"></div>
+    <div class="sheet" id="sheet"><div class="grip"></div><div class="hh"><b id="sh-t"></b><span onclick="closeShare()">✕</span></div><div class="ic">
+<a><i style="background:#25D366"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.500 8.500 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z" fill="none" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/><path d="M9.200 8.200c-.500 1 .100 2.700 1.600 4.200s3.200 2.200 4.200 1.600l.500-1.100-1.700-.900-.700.700c-.700-.300-1.900-1.500-2.200-2.200l.700-.700-.900-1.700z" fill="#fff"/></svg></i>WhatsApp</a>
+<a><i style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800"><rect x="4.500" y="4.500" width="15" height="15" rx="4.500"/><circle cx="12" cy="12" r="3.500"/><circle cx="16.300" cy="7.700" r=".900" fill="#fff" stroke="none"/></svg></i>Instagram</a>
+<a><i style="background:#1877F2"><svg viewBox="0 0 24 24"><path d="M13.500 21v-7h2.400l.400-3h-2.800V9.200c0-.900.300-1.400 1.500-1.400h1.400V5.100c-.300 0-1.100-.100-2.100-.100-2.100 0-3.500 1.300-3.500 3.600V11H8.400v3h2.400v7z" fill="#fff"/></svg></i>Facebook</a>
+<a><i style="background:#000;border:1px solid #3a3a3a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"><path d="M14 4.500v9.500a3.200 3.200 0 1 1-2.800-3.200"/><path d="M14 4.500c.400 2.200 1.900 3.600 4 3.900"/></svg></i>TikTok</a>
+<a><i style="background:#FF4906"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="8.800" cy="8" r="2.500"/><circle cx="14.300" cy="8" r="2.500"/><rect x="5" y="11.500" width="10.500" height="7" rx="2"/><path d="M16 14l3.500-2v6L16 16z"/></svg></i>Kwai</a>
+<a><i style="background:#29A9EB"><svg viewBox="0 0 24 24"><path d="M20 5L3.500 11.300l4.500 1.700 1.700 5 2.600-3.200 4.200 3.200z" fill="#fff"/></svg></i>Telegram</a>
+<a><i style="background:#FF0000"><svg viewBox="0 0 24 24"><rect x="3.500" y="6.500" width="17" height="11" rx="3.500" fill="#fff"/><path d="M10.500 9.500v5l4.500-2.500z" fill="#FF0000"/></svg></i>YouTube</a>
+<a><i style="background:#000;border:1px solid #3a3a3a"><svg viewBox="0 0 24 24"><path d="M6 5l12 14M18 5L6 19" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/></svg></i>X</a>
+<a><i style="background:#3B82F6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"><rect x="4" y="6.500" width="16" height="11" rx="2"/><path d="M4.500 7.500l7.500 5.500 7.500-5.500"/></svg></i>E-mail</a>
+</div><div class="lkrow"><div class="lk">https://example.com/?pid=00000000&amp;target=register</div><div class="cp"><svg viewBox="0 0 24 24" fill="none" stroke="#30210A" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="10.500" height="10.500" rx="2"/><path d="M15 5.500H7a2 2 0 0 0-2 2V15"/></svg></div></div></div>
     <div class="ftoast" id="ftoast"></div>
   </div>
 
@@ -364,7 +385,8 @@ function afterClaim(){
   hide('m-ok'); S.amt=0; S.qualified=false;
   log('领取完成：R$ 100,00 到账，进入新一期（进度归 0，剩余次数 '+S.spins+' 保留）'); render();
 }
-function openShare(){render();$('sheet').classList.add('on');setTimeout(function(){$('sheet').scrollIntoView({block:'end'})},120)}
+function closeShare(){$('sheet').classList.remove('on');$('sheet-bg').classList.remove('on')}
+function openShare(){render();$('sheet').classList.add('on');$('sheet-bg').classList.add('on');setTimeout(function(){$('sheet').scrollIntoView({block:'end'})},120)}
 bindSeg('seg-lang',function(v){LANG=v;render()});
 bindSeg('seg-st',resetData);
 bindSeg('seg-sp',resetData);
