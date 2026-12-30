@@ -126,6 +126,18 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .data td:first-child{color:#9a9a9a}
 .data .log{margin-top:6px;color:#8d8d8d;font-size:12px;line-height:1.8;max-height:170px;overflow-y:auto}
 .data .log div{border-bottom:1px dashed #333;padding:4px 0}
+/* 按 DESIGN-h5 消息确认弹框对齐（2026-12-30） */
+.mask{background:rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none;align-items:flex-start;padding-top:0}
+.mask .pop{position:absolute;left:50%;top:45%;margin-left:-160px;transform:translateY(-50%);width:320px;border-radius:12px;background:#29251D;border:none;box-shadow:none;padding:26px 15px 15px}
+.mask.on .pop{animation:dlgIn .3s ease}
+@keyframes dlgIn{from{transform:translateY(-50%) scale(.7);opacity:0}to{transform:translateY(-50%) scale(1);opacity:1}}
+.mask .pop h5{margin:0 30px 16px;text-align:center;font-size:16px;font-weight:600;line-height:24px;color:#fff}
+.mask .pop .x{top:12px;right:12px}
+.mask .pop .cta{animation:none;height:50px;border-radius:8px;background:#FFBC07;color:#30210A;box-shadow:none;font-size:14px;font-weight:600;margin-top:20px}
+.mask .pop .line{color:rgba(255,255,255,.85)}
+.mask .pop.prog .line{color:#fff}
+.mask .pop.ok{padding-top:30px}
+.mask .pop.ok .msg{color:rgba(255,255,255,.85);font-size:14px;font-weight:400;line-height:21px;margin-bottom:10px}
 </style>
 </head>
 <body>
