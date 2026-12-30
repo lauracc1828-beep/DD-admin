@@ -89,6 +89,13 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .pop.prog .line em{color:#FFD23F}
 .pop.prog .sub{margin-top:4px}
 .pop.prog .cta{margin-top:16px;height:44px;border-radius:22px;background:linear-gradient(180deg,#7BEA4C,#3FC42A);box-shadow:0 6px 16px rgba(63,196,42,.35);font-size:15px}
+/* 领取弹窗版式 */
+.pop.claim .box{background:radial-gradient(120% 90% at 50% 0%,rgba(255,210,63,.18),rgba(255,210,63,0) 60%),#1B1917}
+.pop.claim .badge{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#7BEA4C,#22A53A);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(95,220,60,.14)}
+.pop.claim .badge i{display:block;width:20px;height:11px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(2px,-2px)}
+.pop.claim .big{font-size:38px}
+.pop.claim .line{font-weight:400;font-size:13px;line-height:1.6;color:#E8E6E3}
+.pop.claim .cta{background:linear-gradient(180deg,#FCFF6B,#F0E81F);color:#121317;box-shadow:0 6px 16px rgba(247,251,68,.28)}
 .cta{margin-top:14px;width:100%;height:42px;border:none;border-radius:21px;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .cta.green{background:#5FDC3C;color:#0c2a05}
 .pop.ok .msg{font-size:14px;color:#fff;line-height:1.7;padding:14px 6px 2px}
@@ -160,10 +167,16 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     </div>
 
     <!-- 领取弹窗（本次新增） -->
-    <div class="mask" id="m-claim"><div class="pop">
+    <div class="mask" id="m-claim"><div class="pop prog claim">
       <button class="x" onclick="closeClaim()">✕</button>
       <h5 id="c-title"></h5>
-      <div class="box"><div class="big" id="c-amt"></div><div class="sub" id="c-desc"></div></div>
+      <div class="box">
+        <div class="badge"><i></i></div>
+        <div class="big" id="c-amt"></div>
+        <div class="mini"><b style="width:100%"></b></div>
+        <div class="ends"><span>100,00%</span><span id="c-goal"></span></div>
+      </div>
+      <div class="hint"><div class="line" id="c-desc"></div></div>
       <button class="cta" id="c-btn" onclick="doClaim('popup')"></button>
     </div></div>
 
@@ -279,7 +292,7 @@ function render(){
     ? ['39**69','32**52','56**59','61**66','51**65','38**05'].map(function(n){return '<div class="r"><span>'+n+'</span><span>'+t('just')+'</span><b>+ 100,00</b></div>'}).join('')
     : '<div class="r"><span>11**91</span><b>+ 5,66</b></div>';
   $('rule-h').textContent=t('ruleH'); $('rule-b').innerHTML=t('ruleB');
-  $('c-title').textContent=t('cTitle'); $('c-amt').textContent='R$ '+money(GOAL); $('c-desc').textContent=t('cDesc'); $('c-btn').textContent=t('cBtn');
+  $('c-title').textContent=t('cTitle'); $('c-amt').textContent='R$ '+money(GOAL); $('c-goal').textContent='R$ '+money(GOAL); $('c-desc').textContent=t('cDesc'); $('c-btn').textContent=t('cBtn');
   $('p-title').textContent=t('pTitle'); $('p-cap').textContent=t('pCap'); $('p-amt').textContent='R$ '+money(S.amt);
   $('p-bar').style.width=p+'%'; $('p-pct').textContent=money(S.amt)+'%'; $('p-goal').textContent='R$ '+money(GOAL);
   $('p-left').innerHTML=t('pLeft').replace('{x}',money(Math.max(0,GOAL-S.amt))).replace('{y}',money(GOAL));
