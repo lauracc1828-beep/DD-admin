@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>助力领现金-满额领取流程优化 · H5 前台原型</title>
 <style>
-:root{--page-bg:#171616;--surface:#24221F;--surface-raised:#38342F;--primary:#F7FB44;--on-primary:#121317;--text-secondary:#9A9A9E;--text-tertiary:#888;--green:#22C55E;--green-deep:#0E9F4A}
+:root{--page-bg:#171616;--surface:#24221F;--surface-raised:#38342F;--primary:#FFBC07;--on-primary:#30210A;--text-secondary:#9A9A9E;--text-tertiary:#888;--green:#22C55E;--green-deep:#0E9F4A}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:13px;padding:26px 20px 60px}
 .hd{text-align:center;margin-bottom:20px}
@@ -52,7 +52,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .invite{margin:8px 40px 14px;height:30px;background:var(--surface);border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px;cursor:pointer}
 .tabs{display:flex;background:var(--surface);border-radius:6px;height:30px}
 .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-secondary);cursor:pointer}
-.tabs div.on{color:var(--primary)}
+.tabs div.on{color:#F7FB44}
 .list{background:var(--surface);border-radius:6px;margin-top:8px;padding:8px 12px;min-height:138px;font-size:11px}
 .list .r{display:flex;justify-content:space-between;padding:3px 0;color:var(--text-secondary)}
 .list .r b{color:var(--green);font-weight:400}
@@ -95,13 +95,13 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .pop.prog .cta{margin-top:16px;height:44px;border-radius:22px;background:linear-gradient(180deg,#7BEA4C,#3FC42A);box-shadow:0 6px 16px rgba(63,196,42,.35);font-size:15px}
 .pop .lnk{display:none;width:100%;margin-top:10px;border:none;background:none;color:var(--text-secondary);font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:2px 0}
 .hub.gain{font-size:13px;letter-spacing:-.3px}
-.hub.claim{width:66px;height:66px;margin:-33px 0 0 -33px;font-size:15px;color:#121317;background:linear-gradient(180deg,#FCFF6B,#F0E81F);border-color:#fff;box-shadow:0 0 16px rgba(247,251,68,.6);animation:pulse 1.2s ease-in-out infinite}
+.hub.claim{width:66px;height:66px;margin:-33px 0 0 -33px;font-size:15px;color:#30210A;background:#FFBC07;border-color:#fff;box-shadow:0 0 16px rgba(255,188,7,.6);animation:pulse 1.2s ease-in-out infinite}
 /* 领取弹窗版式 */
 .pop.claim .box{background:radial-gradient(120% 90% at 50% 0%,rgba(255,210,63,.18),rgba(255,210,63,0) 60%),#1B1917}
 .pop.claim .badge{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#7BEA4C,#22A53A);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(95,220,60,.14)}
 .pop.claim .badge i{display:block;width:20px;height:11px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(2px,-2px)}
 .pop.claim .line{font-weight:400;font-size:13px;line-height:1.6;color:#E8E6E3}
-.pop.claim .cta{background:linear-gradient(180deg,#FCFF6B,#F0E81F);color:#121317;box-shadow:0 6px 16px rgba(247,251,68,.28)}
+
 .cta{margin-top:14px;width:100%;height:42px;border:none;border-radius:21px;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .cta.green{background:#5FDC3C;color:#0c2a05}
 .pop.ok .msg{font-size:14px;color:#fff;line-height:1.7;padding:14px 6px 2px}
