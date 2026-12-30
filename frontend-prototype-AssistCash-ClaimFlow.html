@@ -113,8 +113,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .sheet.on{display:block}
 .sheet .hh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:12px}
 .sheet .hh span{cursor:pointer}
-.sheet .ic{display:flex;gap:8px;margin-bottom:12px}
-.sheet .ic i{width:28px;height:28px;border-radius:50%;background:#3a3a3d;display:block}
+.sheet .ic{display:flex;flex-wrap:wrap;gap:12px 14px;margin-bottom:14px}
+.sheet .ic i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff}
 .sheet .lk{background:#fff;color:#888;border-radius:4px;height:30px;line-height:30px;padding:0 10px;font-size:11px;overflow:hidden;white-space:nowrap}
 .ftoast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;line-height:20px;padding:8px 12px;border-radius:8px;z-index:30;display:none;max-width:70%;text-align:center}
 .ftoast.on{display:block}
@@ -223,7 +223,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <button class="cta" id="ok-btn" onclick="afterClaim()"></button>
     </div></div>
 
-    <div class="sheet" id="sheet"><div class="hh"><b id="sh-t"></b><span onclick="document.getElementById('sheet').classList.remove('on')">✕</span></div><div class="ic"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lk">https://example.com/?pid=00000000&amp;target=register</div></div>
+    <div class="sheet" id="sheet"><div class="hh"><b id="sh-t"></b><span onclick="document.getElementById('sheet').classList.remove('on')">✕</span></div><div class="ic"><i style="background:#25D366">WA</i><i style="background:#D62976">IG</i><i style="background:#1877F2">FB</i><i style="background:#111;border:1px solid #444">TT</i><i style="background:#FF4906">KW</i><i style="background:#29A9EB">TG</i><i style="background:#FF0000">YT</i><i style="background:#000;border:1px solid #444">X</i><i style="background:#3B82F6">@</i></div><div class="lk">https://example.com/?pid=00000000&amp;target=register</div></div>
     <div class="ftoast" id="ftoast"></div>
   </div>
 
@@ -247,7 +247,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <h3 style="margin-top:18px">操作记录</h3>
     <div class="log" id="log"></div>
     <h3 style="margin-top:18px">文案对照</h3>
-    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>转盘中心 · 领取按钮（满额未领取）</td><td>领取</td><td>Sacar</td></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮（还有剩余次数）</td><td>继续抽奖</td><td>Girar novamente</td></tr><tr><td>进度弹窗 · 按钮（次数为 0）、文字入口</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
+    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>转盘中心 · 领取按钮（满额未领取）</td><td>领取</td><td>Sacar</td></tr><tr><td>分享面板 · 标题</td><td>邀请好友助力提现</td><td>Convide amigos para ajudar com saques</td></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮（还有剩余次数）</td><td>继续抽奖</td><td>Girar novamente</td></tr><tr><td>进度弹窗 · 按钮（次数为 0）、文字入口</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
   </div>
 </div>
 
@@ -277,7 +277,7 @@ var I18N={
   pSpin:['继续抽奖','Girar novamente'],
   okMsg:['恭喜您获得了价值 R$ {y} 的奖金筹码。','Parabéns por ganhar R$ {y} em fichas de bônus'],
   okBtn:['确定','Confirmar'],
-  shT:['1. 邀请好友助力提现','1. Convide amigos para ajudar com saques']
+  shT:['邀请好友助力提现','Convide amigos para ajudar com saques']
 };
 function t(k){return I18N[k][LANG==='pt'?1:0]}
 function money(n){return n.toFixed(2).replace('.',',')}
