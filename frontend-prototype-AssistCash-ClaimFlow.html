@@ -89,6 +89,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
 .pop.prog .line em{color:#FFD23F}
 .pop.prog .sub{margin-top:4px}
 .pop.prog .cta{margin-top:16px;height:44px;border-radius:22px;background:linear-gradient(180deg,#7BEA4C,#3FC42A);box-shadow:0 6px 16px rgba(63,196,42,.35);font-size:15px}
+.pop .lnk{display:none;width:100%;margin-top:10px;border:none;background:none;color:var(--text-secondary);font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:2px 0}
 /* 领取弹窗版式 */
 .pop.claim .box{background:radial-gradient(120% 90% at 50% 0%,rgba(255,210,63,.18),rgba(255,210,63,0) 60%),#1B1917}
 .pop.claim .badge{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#7BEA4C,#22A53A);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(95,220,60,.14)}
@@ -143,7 +144,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <b>满额</b>：累计金额达到奖励金额（进度 100%）且奖励未领取。<br>
       <b>领取弹窗弹出时机</b>：满额的那一次抽奖结束；满额时进入活动页；满额时点转盘中心（不抽奖、不消耗次数）。<br>
       <b>领取弹窗</b>：点「Sacar agora」直接领取，与右上角 SAQUE 同一逻辑；可关闭，关闭后进入页面或点转盘会再弹。<br>
-      <b>进度弹窗</b>：只在未满额时弹（每次抽奖结束、点 SAQUE），满额时不再弹。<br>
+      <b>进度弹窗</b>：只在未满额时弹（每次抽奖结束、点 SAQUE），满额时不再弹。还有剩余次数时主按钮为「继续抽奖」（关闭弹窗并直接抽下一次），邀请改为按钮下方的文字入口；次数为 0 时主按钮为邀请。<br>
       <b>不变</b>：满额时点 SAQUE 直接领取；领取成功提示、到账、进入新一期。
     </div>
   </div>
@@ -190,7 +191,8 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
         <div class="ends"><span id="p-pct"></span><span id="p-goal"></span></div>
       </div>
       <div class="hint"><div class="line" id="p-left"></div><div class="sub" id="p-desc"></div></div>
-      <button class="cta green" id="p-btn" onclick="hide('m-prog');openShare()"></button>
+      <button class="cta green" id="p-btn" onclick="progMain()"></button>
+      <button class="lnk" id="p-lnk" onclick="hide('m-prog');openShare()"></button>
     </div></div>
 
     <!-- 领取成功提示（现有） -->
@@ -209,6 +211,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
       <tr><th>时机</th><th>表现</th></tr>
       <tr><td>未满额 · 抽奖结束</td><td>弹进度弹窗</td></tr>
       <tr><td>未满额 · 点 SAQUE</td><td>弹进度弹窗</td></tr>
+      <tr><td>进度弹窗 · 主按钮</td><td>还有剩余次数：继续抽奖；次数为 0：邀请好友</td></tr>
       <tr><td>满额的那一次抽奖结束</td><td>弹领取弹窗</td></tr>
       <tr><td>满额 · 进入活动页</td><td>弹领取弹窗</td></tr>
       <tr><td>满额 · 点转盘中心</td><td>弹领取弹窗，不抽奖，不消耗次数</td></tr>
@@ -219,7 +222,7 @@ body{margin:0;background:#1b1b1d;color:#e6e6e6;font-family:-apple-system,BlinkMa
     <h3 style="margin-top:18px">操作记录</h3>
     <div class="log" id="log"></div>
     <h3 style="margin-top:18px">文案对照</h3>
-    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
+    <table class="copy"><tr><th>位置</th><th>中文</th><th>葡语</th></tr><tr><td>领取弹窗 · 标题</td><td>恭喜！</td><td>Parabéns!</td></tr><tr><td>领取弹窗 · 说明</td><td>您已达成目标，奖金可以提现了。</td><td>Você atingiu a meta. Seu bônus já pode ser sacado.</td></tr><tr><td>领取弹窗 · 按钮</td><td>立即提现</td><td>Sacar agora</td></tr><tr><td>进度条下方 · 满额</td><td>已达成目标！立即提现。</td><td>Meta atingida! Saque agora.</td></tr><tr><td>进度弹窗 · 标题</td><td>还差一点就能提现</td><td>Falta pouco para sacar</td></tr><tr><td>进度弹窗 · 金额标题</td><td>已累计金额</td><td>Valor acumulado</td></tr><tr><td>进度弹窗 · 差额</td><td>还差 R$ {还需金额} 即可提现 R$ {奖励金额}</td><td>Faltam R$ {还需金额} para sacar R$ {奖励金额}</td></tr><tr><td>进度弹窗 · 说明</td><td>邀请好友助力，更快达成。</td><td>Convide amigos para completar mais rápido.</td></tr><tr><td>进度弹窗 · 按钮（还有剩余次数）</td><td>继续抽奖</td><td>Girar novamente</td></tr><tr><td>进度弹窗 · 按钮（次数为 0）、文字入口</td><td>邀请好友助力</td><td>Convide amigos para ajudar</td></tr></table>
   </div>
 </div>
 
@@ -245,6 +248,7 @@ var I18N={
   pLeft:['还差 <em>R$ {x}</em> 即可提现 R$ {y}','Faltam <em>R$ {x}</em> para sacar R$ {y}'],
   pDesc:['邀请好友助力，更快达成。','Convide amigos para completar mais rápido.'],
   pBtn:['邀请好友助力','Convide amigos para ajudar'],
+  pSpin:['继续抽奖','Girar novamente'],
   okMsg:['恭喜您获得了价值 R$ {y} 的奖金筹码。','Parabéns por ganhar R$ {y} em fichas de bônus'],
   okBtn:['确定','Confirmar'],
   shT:['1. 邀请好友助力提现','1. Convide amigos para ajudar com saques']
@@ -295,7 +299,7 @@ function render(){
   $('p-title').textContent=t('pTitle'); $('p-cap').textContent=t('pCap'); $('p-amt').textContent='R$ '+money(S.amt);
   $('p-bar').style.width=p+'%'; $('p-pct').textContent=money(S.amt)+'%'; $('p-goal').textContent='R$ '+money(GOAL);
   $('p-left').innerHTML=t('pLeft').replace('{x}',money(Math.max(0,GOAL-S.amt))).replace('{y}',money(GOAL));
-  $('p-desc').textContent=t('pDesc'); $('p-btn').textContent=t('pBtn');
+  $('p-desc').textContent=t('pDesc'); $('p-btn').textContent=S.spins>0?t('pSpin'):t('pBtn'); $('p-lnk').textContent=t('pBtn'); $('p-lnk').style.display=S.spins>0?'block':'none';
   $('ok-msg').textContent=t('okMsg').replace('{y}',money(GOAL)); $('ok-btn').textContent=t('okBtn');
   $('sh-t').textContent=t('shT');
 }
@@ -310,6 +314,11 @@ function clickWheel(){
     if(S.qualified){S.amt=GOAL;log('抽奖结束：补满到 R$ 100,00 → 弹领取弹窗');show('m-claim')}
     else{S.amt=Math.min(99.99,S.amt+0.06);log('抽奖结束：累计 R$ '+money(S.amt)+' → 弹进度弹窗');show('m-prog')}
   },1700);
+}
+function progMain(){
+  hide('m-prog');
+  if(S.spins>0){log('进度弹窗点「'+t('pSpin')+'」：关闭弹窗并直接抽下一次');clickWheel()}
+  else{log('进度弹窗点「'+t('pBtn')+'」：打开分享面板');openShare()}
 }
 function clickSaque(){
   if(isFull()){log('满额时点 SAQUE：直接领取（不变）');doClaim('saque')}
