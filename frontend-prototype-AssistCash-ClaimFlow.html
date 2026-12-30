@@ -364,7 +364,7 @@ function afterClaim(){
   hide('m-ok'); S.amt=0; S.qualified=false;
   log('领取完成：R$ 100,00 到账，进入新一期（进度归 0，剩余次数 '+S.spins+' 保留）'); render();
 }
-function openShare(){render();$('sheet').classList.add('on')}
+function openShare(){render();$('sheet').classList.add('on');setTimeout(function(){$('sheet').scrollIntoView({block:'end'})},120)}
 bindSeg('seg-lang',function(v){LANG=v;render()});
 bindSeg('seg-st',resetData);
 bindSeg('seg-sp',resetData);
