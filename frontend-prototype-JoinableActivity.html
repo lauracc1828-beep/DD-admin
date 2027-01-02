@@ -233,7 +233,7 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     <h3>演示条件</h3>
     <div class="grp"><div class="lb">界面语言</div><div class="seg" id="seg-lang"><button data-v="zh">中文</button><button class="on" data-v="pt">Português</button></div></div>
     <div class="grp"><div class="lb">已获得的奖励</div><div class="seg" id="seg-data"><button class="on" data-v="mix">三类都有</button><button data-v="ok">全部可领取</button><button data-v="nook">无可领取（有待解锁）</button><button data-v="empty">没有奖励</button></div></div>
-    <div class="grp"><div class="lb">限时充值返利</div><div class="seg" id="seg-tl"><button class="on" data-v="on">已触发，倒计时中</button><button data-v="end">停留在本页时倒计时结束</button><button data-v="off">未触发 / 已获得返利</button></div></div>
+    <div class="grp"><div class="lb">限时充值返利</div><div class="seg" id="seg-tl"><button class="on" data-v="on">已触发，倒计时中</button><button data-v="end">停留在本页时倒计时结束</button><button data-v="off">未触发 / 已获得返利 / 额度不足</button></div></div>
     <div class="grp"><div class="lb">首充返利</div><div class="seg" id="seg-fd"><button class="on" data-v="on">首次充值未到账</button><button data-v="off">首次充值已到账</button></div></div>
     <div class="grp"><div class="lb">充值 · 首笔充值</div><div class="seg" id="seg-r1"><button class="on" data-v="on">本周期未充值到账</button><button data-v="off">首笔已到账</button></div></div>
     <div class="grp"><div class="lb">充值 · 单笔充值</div><div class="seg" id="seg-r2"><button class="on" data-v="on">不限次数</button><button data-v="part">限 3 次，已获奖 1 次</button><button data-v="off">限 3 次，已获奖 3 次</button></div></div>
@@ -332,10 +332,10 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
     <p class="d">以下条件全部满足，再按各活动条件判断：</p>
     <ol>
       <li>会员已登录。</li>
-      <li>活动状态为进行中，且会员能在活动列表看到该活动。限时充值返利、首充返利不在活动列表显示，只要求活动进行中。</li>
-      <li>会员符合活动的参与层级和参与条件。</li>
+      <li>活动状态为进行中，且会员能在活动列表看到该活动。待生效、已结束的活动，即使仍在展示时间内，也不算可参与；已结束活动中还能领取的奖励，仍按现有规则显示在已获得奖励的分组。限时充值返利、首充返利不在活动列表显示，只要求活动进行中。</li>
+      <li>会员符合活动的参与层级和参与条件，限时充值返利、首充返利同样适用。</li>
     </ol>
-    <p class="d">申领终端、IP 限制及其他申领限制不影响判断，不满足时照样提醒。</p>
+    <p class="d">申领终端、IP 限制及其他申领限制不影响判断，不满足时照样提醒。活动的领取方式（手动领取、自动领取）也不影响判断。</p>
     <h4>各活动条件</h4>
     <table>
       <thead><tr><th style="width:19%">活动</th><th style="width:40%">可参与</th><th>不可参与</th></tr></thead>
@@ -343,9 +343,9 @@ body.frame .phone{border:0;border-radius:0;box-shadow:none}
         <tr><td>充值 · 首笔充值</td><td>本周期还没有充值到账</td><td>本周期第一笔充值已到账</td></tr>
         <tr><td>充值 · 单笔充值</td><td>不限次数：活动期间一直可参与<br>限 N 次：本周期已获奖次数 &lt; N</td><td>本周期已获奖次数 = N</td></tr>
         <tr><td>充值 · 累计充值</td><td>本周期还有未达到的档位</td><td>全部档位已达到</td></tr>
-        <tr><td>充值 · 连续天数充值</td><td>今天还没达到每日门槛，且剩余天数（含今天）够集齐 N 天</td><td>今天已达门槛，第二天重新判断；剩余天数不够集齐；本周期已集齐</td></tr>
-        <tr><td>限时充值返利</td><td>已触发活动，倒计时未结束，本次还没获得返利，且没有放弃本次机会。只关闭弹窗、没有勾选放弃时，仍算可参与</td><td>未触发；倒计时已结束；本次已获得返利；本次已勾选「放弃本次机会」；单会员每日、活动每日、活动总奖励任一上限已达到</td></tr>
-        <tr><td>首充返利</td><td>活动时间内注册的会员，首次充值还没有到账</td><td>首次充值已到账；不是活动时间内注册的会员</td></tr>
+        <tr><td>充值 · 连续天数充值</td><td>今天还没达到每日门槛，且剩余天数（含今天）够集齐 N 天。N 为后台配置的连续充值天数</td><td>今天已达门槛，第二天重新判断；剩余天数不够集齐；本周期已集齐</td></tr>
+        <tr><td>限时充值返利</td><td>已触发活动，倒计时未结束，本次还没获得返利，且没有放弃本次机会。只关闭弹窗、没有勾选放弃时，仍算可参与</td><td>未触发；倒计时已结束；本次已获得返利；本次已勾选「放弃本次机会」；单会员每日、活动每日、活动总奖励任一上限的剩余额度，不够发放本次触发条件下的最低一笔返利（各档位「充值金额 × 返奖比例」中最小的金额，不超过该档奖励上限）</td></tr>
+        <tr><td>首充返利</td><td>注册时间不早于活动发布时间的会员，首次充值还没有到账</td><td>首次充值已到账；注册时间早于活动发布时间</td></tr>
       </tbody>
     </table>
     <p class="d">救援金的奖励由上一周期亏损产生，按现有规则显示在奖励分组，不进入可参与分组。</p>
